@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi Cocina en familia</title>
+<link rel="stylesheet" href="estilos.css">
+<style>
+#application[data-start] :is(#sections,#sectionsPanel,#filters,#results,#reload,#backToTop,footer),
+#application:not([data-start]) #opening,
+#application:not([data-start="error"]) #retryOpen {display:none!important}
+#application[data-start] .status-row {display:block;text-align:center}
+#application[data-start] #status {margin:16px auto 10px;font:500 14px/1.5 system-ui,sans-serif;max-width:38ch}
+#opening {margin:clamp(18px,6vh,58px) auto 0;max-width:510px;text-align:center}
+#opening h2 {margin:0 0 15px;font:600 clamp(22px,5vw,30px)/1.15 Georgia,serif;color:var(--ink);text-wrap:balance}
+#firstDish {display:block;width:100%;height:auto;border-radius:22px}
+#application[data-start="loading"] #status::before {content:"";display:inline-block;width:12px;height:12px;border:2px solid #cfdbcc;border-top-color:var(--green);border-radius:50%;vertical-align:-3px;margin-right:8px}
+@media screen and (min-width:1101px) and (pointer:fine) {
+  #application[data-start] .hero {padding:12px 32px}
+  #application[data-start] .hero h1 {font-size:40px;margin:4px 0}
+  #application[data-start] .hero-art {width:76px}
+  #application[data-start] .hero :is(.subtitle,.app-signature) {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #application[data-start="loading"] #status::before {animation:turnDish 1s linear infinite}
+  @keyframes turnDish {to{transform:rotate(360deg)}}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Ir al contenido</a>
+<main id="application" data-start="loading">
+    <header id="appHeader" class="hero"><div><div class="eyebrow">Recetario familiar</div><span class="app-signature">by lelyliliana</span><h1 id="appHeading" tabindex="-1">Mi Cocina</h1><p class="subtitle">Las recetas de casa, para disfrutarlas juntos.</p></div><svg class="hero-art" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="83" fill="#fffaf0"/><circle cx="90" cy="90" r="62" fill="#e6e9c9" stroke="#bfc69a" stroke-width="2"/><path d="M45 98Q35 48 91 42Q98 80 45 98" fill="#63854b"/><path d="M76 112Q75 48 130 54Q137 102 76 112" fill="#88a75c"/><path d="M48 100L89 49M78 111L124 61" stroke="#426044" stroke-width="3" fill="none"/><circle cx="108" cy="113" r="21" fill="#cb6847"/><circle cx="108" cy="113" r="14" fill="#e88d68"/><path d="M104 94l4 8 10-4-5 8-10 1-6-8z" fill="#527a43"/><circle cx="65" cy="124" r="15" fill="#eac26d"/><path d="M64 114v20m-10-10h20" stroke="#fff4cd" stroke-width="2"/></svg>
+      <button type="button" id="sections" aria-controls="sectionsPanel" aria-expanded="false">Recetas</button>
+    </header>
+
+<p id="preview-notice" class="notice" hidden></p>
+<div id="sectionsPanel">
+      <nav id="nav" aria-label="Secciones"></nav>
+      <div class="menu-actions"></div>
+    </div>
+    <div id="opening"><h2>Crema de yogur, limón y perejil</h2><img id="firstDish" alt="" width="400" height="267" fetchpriority="high" src="img/yogur-limon-perejil.svg"></div>
+    <div class="status-row"><p id="status" role="status" aria-live="polite">Abriendo el recetario…</p><button id="retryOpen" type="button">Recargar recetario</button><button id="reload" type="button" class="secondary">Recargar recetario</button></div>
+    <div id="filters" class="filters">
+  <label class="search-label"><span>Buscar</span><input id="search" type="search" placeholder="Nombre, ingrediente o categoría"></label>
+  <label id="categoryLabel"><span>Categoría</span><select id="category"></select></label>
+  <button id="filterToggle" type="button" aria-label="Filtro de alérgenos" title="Filtro de alérgenos" aria-expanded="false" aria-controls="allergyPanel">
+        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+      </button>
+      <div id="allergyPanel">
+      <label id="allergenLabel">Excluir alérgeno<select id="allergen"></select></label>
+  <label id="strictLabel" class="check"><input type="checkbox" id="strict"> Excluir también perfiles inciertos</label>
+      </div>
+</div>
+<section id="results" tabindex="-1" aria-label="Recetario familiar" aria-busy="true"></section>
+<button type="button" id="backToTop" class="back-to-top" aria-controls="appHeading" hidden><span aria-hidden="true">↑</span> Volver arriba</button>
+<footer><details><summary>Hecho por lelyliliana</summary><p>Esta vista reúne el catálogo base; las recetas añadidas en el espacio personal no se comparten automáticamente. Cada ilustración se creó con IA para una ficha de MiCocina. Las cantidades estimadas y las revisiones pendientes se indican en cada ficha.</p></details><leli-cafe recetario></leli-cafe></footer>
+<script defer src="https://lelyliliana.com/assets/js/cafe-v2.js" integrity="sha384-0EBT7tECSTE17wgUopCqtWlYd4viOY2keA2rYOR3eVV3OXpwXP4Fq5Y6vq3JSpcl" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</main>
+<dialog id="detail" aria-label="Ficha del recetario"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
+<script src="logica.js"></script>
+<script src="familia.js"></script>
+</body>
+</html>
