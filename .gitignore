@@ -1,0 +1,47 @@
+# Configuración local y credenciales
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.p8
+*.keystore
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+*credentials*.json
+client_secret*.json
+application_default_credentials.json
+secrets/
+.firebase/
+.firebaserc
+*debug.log*
+
+# Apps Script, exportaciones y material de trabajo
+.clasp*.json
+*.gs
+appsscript.json
+.private-app/
+.family-app/
+private/
+privado/
+exports/
+backups/
+originals/
+*.[pP][dD][fF]
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.zip
+*.sqlite*
+*.db
+
+# Archivos del entorno local
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
