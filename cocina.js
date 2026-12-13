@@ -240,8 +240,9 @@ async function restore(){
   ready=true;
   status('Tu cocina está lista.');
   try {
-    cloud=await import('./nube.js');
-    owner=await cloud.session();
+    const service=await import('./nube.js');
+    owner=await service.session();
+    cloud=service;
   } catch {
     status('Puedes consultar el recetario. El acceso con Google no está disponible en este momento.',true);
     return;
@@ -253,9 +254,46 @@ async function restore(){
     status('Tu cocina está lista.');
   }
 }
+// Solo se muestra un código acotado. Los mensajes del proveedor pueden incluir datos privados.
+function loginFailure(error, pending){
+  const code = /^auth\/[a-z0-9-]{1,60}$/.test(error?.code) ? error.code :
+    error?.name==='SecurityError' ? 'auth/web-storage-unsupported' :
+    !cloud ? 'carga' : 'acceso';
+  const messages = {
+    'auth/popup-blocked':'El navegador bloqueó la ventana de Google. Permite ventanas emergentes para Mi Cocina y vuelve a intentarlo.',
+    'auth/popup-closed-by-user':'La ventana de Google se cerró antes de terminar.',
+    'auth/cancelled-popup-request':'Se interrumpió la solicitud. Intenta entrar de nuevo.',
+    'auth/web-storage-unsupported':'Google no pudo usar el almacenamiento del navegador. Prueba en una pestaña normal.',
+    'auth/operation-not-supported-in-this-environment':'Este navegador no admite la ventana de acceso. Abre el enlace en otro navegador.',
+    'auth/unauthorized-domain':'Falta habilitar esta dirección en Mi Cocina. Informa a la administradora.',
+    'auth/operation-not-allowed':'El acceso con Google está deshabilitado en Mi Cocina. Informa a la administradora.',
+    'auth/network-request-failed':'No se pudo conectar con Google. Comprueba tu conexión e inténtalo de nuevo.',
+    'auth/too-many-requests':'Hay demasiados intentos. Espera unos minutos antes de volver a entrar.',
+    'auth/user-disabled':'Esta cuenta no está habilitada para entrar.',
+    'carga':'No se pudo cargar el servicio de acceso. Vuelve a intentarlo.'
+  };
+  const android = /Android/i.test(navigator.userAgent);
+  const alternate = !['auth/unauthorized-domain','auth/operation-not-allowed','auth/user-disabled','auth/too-many-requests'].includes(code);
+  $('ayudaIngreso').hidden = !alternate;
+  $('abrirChrome').hidden = !android || /Chrome\//.test(navigator.userAgent) || location.hostname!=='lelyliliana.github.io';
+  $('consejoIngreso').textContent = 'Si el problema continúa, abre el enlace en otro navegador.' +
+    (pending ? ' El cambio sigue en esta pestaña y tendrás que repetirlo si cambias de navegador.' : '');
+  return (messages[code] || 'No se completó el acceso con Google. Inténtalo de nuevo.') + ' ('+code+')';
+}
+$('copiarEnlace').onclick=async()=>{
+  const url='https://lelyliliana.com/cocina';
+  try {
+    await navigator.clipboard.writeText(url);
+    $('enlaceCopiado').textContent='Enlace copiado.';
+  }catch{ $('enlaceCopiado').textContent=url; }
+};
 function askLogin(pending=false){
   const dialog=$('ingreso'), submit=$('entrar'), cancel=$('cancelarIngreso'), note=$('avisoIngreso');
   if(dialog.open || loading || saving) return Promise.resolve(false);
+  const help=$('ayudaIngreso');
+  help.hidden=true;
+  $('enlaceCopiado').textContent='';
+  submit.textContent='Continuar con Google';
   note.textContent=pending?'Al entrar se intentará guardar este cambio.':'';
   cancel.textContent=pending?'Seguir sin guardar':'Seguir explorando';
   dialog.showModal();
@@ -269,11 +307,24 @@ function askLogin(pending=false){
     cancel.onclick=()=>finish(false);
     submit.onclick=async()=>{
       loading=true; submit.disabled=cancel.disabled=true; updateControls();
+      help.hidden=true;
+      $('enlaceCopiado').textContent='';
       note.textContent='Conectando con Google…';
       let ok=false;
       try {
-        cloud ||= await import('./nube.js');
-        owner=await cloud.login();
+        // Tras un fallo de carga, prepara el módulo y reserva un toque directo para abrir Google.
+        if(!cloud){
+          const retry=await import('./nube.js?retry='+Date.now());
+          owner=await retry.session();
+          cloud=retry;
+          if(!owner){
+            note.textContent='Acceso listo. Pulsa «Continuar con Google».';
+            submit.textContent='Continuar con Google';
+            return;
+          }
+        }else{
+          owner=await cloud.login();
+        }
         ready=false;
         accountLabel();
         await loadPersonal();
@@ -283,9 +334,9 @@ function askLogin(pending=false){
         if(owner){
           status('No se pudieron cargar tus datos. Pulsa Recargar datos para reintentar.',true);
         }else{
-          note.textContent=e.code==='auth/popup-blocked'?'Permite las ventanas emergentes y vuelve a intentarlo.':
-            e.code==='auth/popup-closed-by-user'?'Cerraste la ventana de Google. Puedes volver a intentarlo.':
-            'No se pudo iniciar sesión. Comprueba la conexión o prueba en el navegador del dispositivo.';
+          note.textContent=loginFailure(e,pending);
+          submit.textContent='Reintentar con Google';
+          dialog.scrollTop=0;
         }
       }finally{
         loading=false; submit.disabled=cancel.disabled=false; updateControls();

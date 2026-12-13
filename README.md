@@ -17,3 +17,9 @@ Antes de subir cambios, revisa los archivos incluidos con `git diff --cached`. L
 El catálogo admite consultas sin cuenta. Para guardar, se solicita acceso con Google. La sesión se conserva en la pestaña. Cierra sesión al terminar en equipos compartidos. Usa «Recargar datos» para consultar cambios de otro dispositivo.
 
 El cliente guarda cada sección en usuarios/{uid}/{seccion}/lista-v1 de Firestore. Valida los registros al leer y guardar. Cada documento contiene una revisión y una lista serializada con límite de 950 000 bytes. Una transacción comprueba la revisión para evitar sobrescribir cambios de otro dispositivo. El proyecto requiere autenticación con Google, el dominio de producción autorizado y reglas que limiten las siete secciones al UID autenticado. Los datos históricos de Sheets permanecen separados.
+
+### Acceso desde el celular
+
+El botón de Google se mantiene separado de los botones fijos para cerrar fichas. Si la carga del servicio falla, se vuelve a preparar antes de pedir un toque directo para abrir Google. Los errores de acceso muestran un código breve sin imprimir mensajes internos del proveedor. Si falla un intento, se puede volver a intentar en el mismo diálogo. Al cambiar de navegador solo se abre el enlace público, sin transferir el formulario ni la sesión.
+
+Para comprobar el flujo en un dispositivo, abre Compras como invitado, añade un extra y cancela el acceso. Comprueba que el formulario conserva la cantidad. Repite la acción, entra con Google y recarga los datos para comprobar que aparece un único artículo. La prueba con un proveedor simulado cubre el reintento, pero no sustituye la comprobación real de Google y Firestore.

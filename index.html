@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css">
+  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=20261213b">
 </head>
 <body>
   <a class="skip" href="#results">Ir al contenido</a>
@@ -53,16 +53,24 @@
   </main>
 <dialog id="ingreso" aria-labelledby="tituloIngreso">
 <h2 id="tituloIngreso">Guarda en tu cocina</h2>
-<p>Usa tu cuenta de Google para guardar tus cambios en Firebase y recuperarlos en otro dispositivo. Tus recetas y listas no se publican en el recetario.</p>
-<p>En un equipo compartido, cierra la sesión al terminar.</p>
+<p>Entra con Google para guardar tus recetas y listas y consultarlas en otros dispositivos. Solo tú podrás verlas en tu cuenta.</p>
+<p class="muted">Si compartes el equipo, cierra la sesión al terminar.</p>
 <p id="avisoIngreso" role="status"></p>
+<div class="acciones-ingreso">
 <button type="button" id="entrar">Continuar con Google</button>
 <button type="button" class="secondary" id="cancelarIngreso">Seguir sin guardar</button>
+</div>
+<div id="ayudaIngreso" hidden>
+<p id="consejoIngreso"></p>
+<a id="abrirChrome" hidden href="intent://lelyliliana.github.io/MiCocinaWeb/#Intent;scheme=https;package=com.android.chrome;end">Abrir Mi Cocina en Chrome</a>
+<button type="button" class="secondary" id="copiarEnlace">Copiar enlace de Mi Cocina</button>
+<span id="enlaceCopiado" role="status"></span>
+</div>
 </dialog>
   <dialog id="detail"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
   <dialog id="recipeEditor" aria-labelledby="recipeEditorTitle"><button type="button" id="closeRecipeEditor" class="secondary">Cerrar editor</button><div id="recipeEditorContent"></div></dialog>
   <script src="logica.js"></script>
-  <script src="cocina.js"></script>
+  <script src="cocina.js?v=20261213b"></script>
 </body>
 </html>
 

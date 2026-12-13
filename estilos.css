@@ -219,6 +219,15 @@ footer summary::after { margin-left:8px; width:4px; height:4px }
 .cuenta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:12px auto;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .cuenta button,#ingreso button{padding:9px 14px;font-size:14px}
 #ingreso{width:min(92vw,430px);padding:24px}
-#ingreso button{margin:4px 0}
+#ingreso button{margin:0;width:100%;min-height:46px;font-size:16px}
+.acciones-ingreso{display:grid;gap:10px;margin-top:16px}
+#ingreso #entrar{background:var(--green);color:#fff;font-weight:600}
+#ingreso button:disabled{opacity:1;background:#e2e7df;color:#36493e}
+#ingreso #entrar:disabled{background:#526858}
+#ingreso .muted,#ayudaIngreso{font-size:14px}
+#ayudaIngreso{margin-top:14px;border-top:1px solid var(--border)}
+#abrirChrome:not([hidden]){display:block;text-align:center;color:var(--green);padding:10px 0;font-weight:600}
+#enlaceCopiado:not(:empty){display:block;margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:480px){#ingreso{padding:18px;line-height:1.4}#ingreso h2{font-size:25px;margin-bottom:12px}}
 #avisoIngreso{color:#874023}
 #ingreso h2{margin-top:0}
