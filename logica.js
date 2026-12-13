@@ -517,7 +517,7 @@ function guidesView(parent) {
     el('p','No encontramos esa técnica. Prueba con un corte, un ingrediente o un utensilio.',parent,'empty');
     button('Ver todas las técnicas',parent,()=>{ $('techCategory').value=''; navigate('Técnicas'); },{secondary:true});
   }
-  deck.show(parent,matches,(g,host)=>techniqueCard(g,host),{label:'Técnicas',prepare:prepareCards});
+  deck.show(parent,matches,(g,host)=>techniqueCard(g,host),{label:'Técnicas'});
 }
 function techniqueCard(g,host,popup=false) {
   const card=el('article',null,host,'guide technique');
