@@ -215,3 +215,10 @@ footer summary::after { margin-left:8px; width:4px; height:4px }
 .deck .technique .card-intro .artwork{max-width:420px;margin:auto}
 .deck .technique .card-intro .artwork img{max-height:230px}
 @media(max-width:350px){#filters.tech-filters:has(#techCategory){grid-template-columns:minmax(0,1fr)}}
+
+.cuenta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:12px auto;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.cuenta button,#ingreso button{padding:9px 14px;font-size:14px}
+#ingreso{width:min(92vw,430px);padding:24px}
+#ingreso button{margin:4px 0}
+#avisoIngreso{color:#874023}
+#ingreso h2{margin-top:0}
