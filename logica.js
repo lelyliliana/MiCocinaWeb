@@ -90,6 +90,7 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^pescados?$/.test(term) && (recipe.category==='Pescados' || recipe.additionalCategories?.includes('Pescados'))) return true;
     if (/^vinos?(?: artesanal(?:es)?| caseros?)?$/.test(term)) return recipe.category==='Vinos artesanales';
     if (/^vinos?\s/.test(term) && recipe.category==='Vinos artesanales') {
       const words=term.split(/\s+/).slice(1).filter(t=>!['de','del','la','con','artesanal','artesanales','casero','caseros'].includes(t));

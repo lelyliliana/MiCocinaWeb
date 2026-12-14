@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 671 recetas, 495 ingredientes y 34 técnicas. Las 1200 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 683 recetas, 499 ingredientes y 34 técnicas. Las 1216 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 671 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 294 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 19 recetas.
+Comprobación con el catálogo público de 683 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 295 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 20 recetas.
 
 ## Portada y navegación
 
@@ -30,9 +30,24 @@ La portada muestra [Mi Cocina con la firma de lelyliliana](marca/mi-cocina.svg).
 
 El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en pestañas claras y oscuras. Las versiones PNG se usan en los accesos directos de la pantalla de inicio. El manifiesto conserva la navegación en el navegador.
 
+## Pescados
+
+[Ver las 28 recetas de pescado](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pescados). Se añadieron 12 preparaciones de cuatro porciones, de PES-001 a PES-012. Las 16 anteriores mantienen sus identificadores y categorías originales. Los dos términos de búsqueda «pescado» y «pescados» incluyen las recetas compartidas. El selector mantiene un único grupo de subsecciones, Bebidas por tipo.
+
+- Sabores de mi tierra incorpora bocachico en cabrito al horno, mojarra roja frita, pargo en leche de coco y sancocho de bocachico. El viudo de bagre se inspira en la cocina del Tolima.
+- También se incluyen salmón con naranja y miel, arroz con sardinas, croquetas de atún, albóndigas, tacos con mango, pargo en escabeche y tilapia en salsa de maracuyá. Los tacos enlazan con la tortilla de maíz BAS-002.
+- El diccionario suma bocachico, posta de bagre, pargo rojo y sardinas en salsa de tomate. Cada ficha nueva identifica el alérgeno pescado. Revisa la etiqueta de las conservas. Los filtros se basan en los ingredientes registrados.
+- Las 16 ilustraciones nuevas se generaron con IA. Las recetas son adaptaciones domésticas con asistencia de IA. Cantidades, tiempos y rendimientos estimados, pendientes de prueba en cocina. En la mojarra el aceite se calcula por olla. El escabeche es para consumo inmediato.
+
+### Referencias culinarias y de manipulación
+
+- [Gobernación del Atlántico, Atlántico sabe rico](https://www.atlantico.gov.co/images/stories/capital/Adultos/PalabrasMayores/atlanticosaberico82-192.pdf#page=31) y [Ministerio de Cultura, cocina del Tolima](https://patrimonio.mincultura.gov.co/SiteAssets/Paginas/Publicaciones-biblioteca-cocinas/Tolima.pdf#page=6).
+- [FoodSafety.gov, temperaturas internas](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures), [FDA, pescado relleno, sección 3-401.11](https://www.fda.gov/media/194741/download#page=91) y [FDA, selección y manejo de pescado](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely).
+- [FAO, preparación de la yuca](https://www.fao.org/4/x5425e/x5425e05.htm) y [Greater Manchester Fire and Rescue Service, fritura en aceite](https://manchesterfire.gov.uk/your-safety/home-fire-safety/cooking-safety/deep-frying-with-oil/).
+
 ## Sabores de mi tierra
 
-[Ver las 58 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+[Ver las 62 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
 
 - [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
 - [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.
@@ -124,7 +139,7 @@ Referencias de cocina y conservación
 
 ## Tacos
 
-[Ver las 12 recetas de tacos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tacos). Las diez fichas TAC-001 a TAC-010 proponen dos tacos por persona, con cantidades iniciales para cuatro. Los tacos de pollo desmechado (AIR-016) y los dulces de chocolate y frutos rojos (RES-001) se comparten con sus categorías de origen y conservan sus porciones, ingredientes e identificadores.
+[Ver las 13 recetas de tacos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tacos). Las diez fichas TAC-001 a TAC-010 proponen dos tacos por persona, con cantidades iniciales para cuatro. Los tacos de pollo desmechado (AIR-016) y los dulces de chocolate y frutos rojos (RES-001) se comparten con sus categorías de origen y conservan sus porciones, ingredientes e identificadores.
 
 Las tortillas caseras (BAS-002) y el pico de gallo (MIC-002) tienen fichas independientes en Bases y Aderezos. Los enlaces permiten consultar su preparación sin duplicar la compra del producto terminado y de sus ingredientes. Se añaden al diccionario la harina de maíz nixtamalizado y el pico de gallo. Una técnica enseña a calentar y doblar tortillas. Se incluyen 15 ilustraciones nuevas generadas con IA.
 
@@ -156,7 +171,7 @@ Referencias para el método y la conservación
 
 ## Sopas
 
-[Ver las 20 sopas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sopas). Las 14 fichas SOP-001 a SOP-014 son adaptaciones caseras redactadas con asistencia de IA y calculadas para cuatro porciones. COM-007, crema de auyama y jengibre, conserva su identificación, sus cantidades para una porción y su categoría Cenas. También aparece en Sopas mediante una categoría adicional, sin duplicar favoritos, compras ni registros.
+[Ver las 21 sopas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sopas). Las 14 fichas SOP-001 a SOP-014 son adaptaciones caseras redactadas con asistencia de IA y calculadas para cuatro porciones. COM-007, crema de auyama y jengibre, conserva su identificación, sus cantidades para una porción y su categoría Cenas. También aparece en Sopas mediante una categoría adicional, sin duplicar favoritos, compras ni registros.
 
 Se añadieron ñame espino, mazorca, guascas secas, costilla de res y papa pastusa. Se incluyen 20 ilustraciones generadas con IA y la técnica «Espesar una sopa sin harina». Los tiempos son orientativos y se refieren a ollas convencionales. Las legumbres se miden cocidas y escurridas y el arroz se pesa crudo. En el sancocho la yuca dulce se hierve por separado. Las recetas no se han probado en cocina.
 
@@ -233,7 +248,7 @@ Las recetas no se han probado en cocina. Referencias de FoodSafety.gov para [tem
 
 ## Arroces
 
-[Ver los 11 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La selección inicial incluía 17 platos de carnes y aves, 10 arroces, 10 ensaladas y 16 bebidas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
+[Ver los 12 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La selección inicial incluía 17 platos de carnes y aves, 10 arroces, 10 ensaladas y 16 bebidas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
 
 Los enlaces entre platos son sugerencias independientes, respetan el filtro de alérgenos y no se suman a las compras. Los arroces enlazan con la técnica de enfriamiento y conservación. El arroz blanco se mide crudo. Los intervalos de 6 a 8, 8 a 10 y 20 a 25 usan 7, 9 y 22 porciones como base. Los tiempos son orientativos y las recetas no se han probado en cocina.
 
