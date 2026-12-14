@@ -4,7 +4,15 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 519 recetas, 454 ingredientes y 28 técnicas. Las 1001 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 535 recetas, 466 ingredientes y 28 técnicas. Las 1029 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Bebidas navideñas
+
+[Ver las 16 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
+
+Cuando hay un intervalo de porciones, el cálculo parte del punto medio y muestra el rendimiento original. Ambos extremos de las cantidades cambian al ajustar las porciones. La lista usa el extremo inferior y la primera opción de cada alternativa. Por defecto excluye el licor opcional. Las recetas personales editadas mantienen el formato de cantidad única y no heredan la clasificación de alcohol.
+
+El masato y la chicha se preparan sin fermentación. En el sabajón se incorporó la leche condensada antes de templar las yemas. Para la avena y el sabajón se usaron los intervalos de cocción que se obtienen al sumar los pasos. Los tiempos son orientativos y las recetas no se han probado en cocina. Se consultaron las pautas de la [FDA sobre bebidas con huevo](https://www.fda.gov/food/people-risk-foodborne-illness/holiday-goodies-food-safety-moms-be) y las de [FoodSafety.gov sobre refrigeración](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).
 
 ## Ensaladas navideñas
 
@@ -16,7 +24,7 @@ Las recetas no se han probado en cocina. Referencias de FoodSafety.gov para [tem
 
 ## Arroces
 
-[Ver los 10 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La colección de Navidad reúne 17 platos de carnes y aves, 10 arroces y 10 ensaladas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
+[Ver los 10 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La colección de Navidad reúne 17 platos de carnes y aves, 10 arroces, 10 ensaladas y 16 bebidas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
 
 Los enlaces entre platos son sugerencias independientes, respetan el filtro de alérgenos y no se suman a las compras. Los arroces enlazan con la técnica de enfriamiento y conservación. El arroz blanco se mide crudo. Los intervalos de 6 a 8, 8 a 10 y 20 a 25 usan 7, 9 y 22 porciones como base. Los tiempos son orientativos y las recetas no se han probado en cocina.
 
@@ -26,7 +34,7 @@ Los enlaces entre platos son sugerencias independientes, respetan el filtro de a
 
 ## Navidad en Mi Cocina
 
-[Ver las 37 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
+[Ver las 53 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
 
 Las porciones de 6 a 8 y de 8 a 10 usan 7 y 9 como base para escalar. En la lasaña se parte de 12 láminas y se indica el rango de 12 a 15. Los tiempos orientativos no se escalan con las cantidades. Las compras agrupan ingredientes de las distintas etapas por unidad y dejan por fuera acompañamientos y decoración. Los opcionales solo se incluyen al seleccionarlos. Las recetas no han sido probadas en cocina.
 

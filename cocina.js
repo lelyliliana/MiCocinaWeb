@@ -414,6 +414,11 @@ function refreshRecipes() {
   const category = $('category').value, allergen = $('allergen').value;
   $('category').replaceChildren(); el('option','Todas',$('category')).value = '';
   [...new Set(catalog.recipes.map(r => r.category))].sort().forEach(value => { el('option',value,$('category')).value = value; });
+  const drinks = el('optgroup',null,$('category'));
+  drinks.label = 'Bebidas por tipo';
+  for (const type of ['Sin alcohol','Alcohol opcional','Con alcohol']) {
+    el('option',type,drinks).value = 'bebidas:'+type;
+  }
   $('category').value = category;
   $('allergen').replaceChildren(); el('option','No excluir',$('allergen')).value = '';
   [...new Set(catalog.recipes.flatMap(r => [...(r.allergenProfile?.knownIds || []),...(r.allergenProfile?.possibleIds || [])]))].sort().forEach(value => { el('option',Kitchen.allergenName(value),$('allergen')).value = value; });
@@ -606,7 +611,7 @@ function openRecipeEditor(recipe) {
 function recipeCard(recipe,parent,open = false) {
   const card = el('article',null,parent);
   const illustrated = artwork(recipe,card,'recipes');
-  el('span',recipe.category,card,'badge');
+  el('span',recipe.alcohol ? recipe.category+' · '+recipe.alcohol : recipe.category,card,'badge');
   if (recipe.personal) el('span','Mi receta',card,'badge');
   if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
     el('span',recipe.difficulty,card,'badge');
@@ -632,6 +637,9 @@ function recipeCard(recipe,parent,open = false) {
   const matchText = el('p',ready ? '' : 'Carga tu despensa para comprobar los ingredientes.',card,'muted');
   const details = el('details',null,card); details.open = open; details.dataset.key = 'recipe-'+recipe.id;
   el('summary','Ingredientes y preparación',details);
+  if (recipe.alcohol === 'Con alcohol') el('p','Contiene alcohol. Solo para adultos.',details,'notice');
+  if (recipe.alcohol === 'Alcohol opcional') el('p','El licor es opcional y solo para adultos. Se omite de las compras salvo que incluyas los ingredientes opcionales.',details,'notice');
+  if (recipe.ingredients.some(i => i.quantityMax)) el('small','Para las compras se usa la cantidad menor de cada rango.',details);
   const base = Number(recipe.servings);
   const portions = field(details,'Porciones'+(recipe.servingUnit ? ' ('+recipe.servingUnit+')' : ''),'number',base > 0 ? base : '');
   portions.className = 'quantity-input'; portions.min = '1'; portions.max = '100'; portions.step = '1'; portions.disabled = !(base > 0);
@@ -893,10 +901,11 @@ function render() {
     draw = ingredientCard;
     if (view === 'Despensa') { el('h2','Lo que tienes en casa',parent); button('Añadir ingredientes',parent,() => navigate('Ingredientes')); }
   } else {
+    const category = $('category').value;
     const favorites = new Set(state.Favoritos.map(i => i.id));
     rows = catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
       && Kitchen.allergenAllowed(recipe,$('allergen').value,$('strict').checked)
-      && (!$('category').value || recipe.category === $('category').value)
+      && (!category || recipe.category === category || (recipe.alcohol && category === 'bebidas:'+recipe.alcohol))
       && (!ingredientFilter || recipe.ingredients.some(i => i.canonicalId === ingredientFilter))
       && Kitchen.searchRecipe(recipe,query,byId));
     componentFirst(rows,query);
@@ -920,13 +929,17 @@ function render() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
-let initialCollection = collections.get(new URLSearchParams(location.search).get('coleccion'));
+const drinkCategories = new Map([
+  ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
+  ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
+]);
+let initialCollection = new URLSearchParams(location.search).get('coleccion');
 async function init() {
   if (loading || saving) return;
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=ensaladas1');
+    const response = await fetch('catalogo.json?v=bebidas1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
@@ -935,8 +948,9 @@ async function init() {
     byId = new Map(catalog.ingredients.map(i => [i.id,i])); recipeById = new Map(catalog.recipes.map(r => [r.id,r]));
     enableWelcome();
     refreshRecipes();
-    if(initialCollection){
-      $('search').value=initialCollection;
+    if (collections.has(initialCollection) || drinkCategories.has(initialCollection)) {
+      if (drinkCategories.has(initialCollection)) $('category').value = drinkCategories.get(initialCollection);
+      else $('search').value = collections.get(initialCollection);
       initialCollection=null;
       $('welcome').hidden=true;
       $('application').hidden=false;

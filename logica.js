@@ -130,7 +130,7 @@ const Kitchen = (() => {
     return String(Number(n.toFixed(n>0 && n<0.001 ? 6 : 3))).replace('.',',');
   }
   const measures = new Map();
-  for (const pair of ['filete filetes','cda cdas','cdta cdtas','pizca pizcas','taza tazas','unidad unidades','lata latas','hoja hojas','diente dientes','rebanada rebanadas','loncha lonchas','tallo tallos','ramita ramitas','manojo manojos','rodaja rodajas','cabeza cabezas','mitad mitades','sobre sobres','caja cajas','medida medidas']) {
+  for (const pair of ['filete filetes','cda cdas','cdta cdtas','pizca pizcas','taza tazas','unidad unidades','lata latas','hoja hojas','diente dientes','rebanada rebanadas','loncha lonchas','tallo tallos','ramita ramitas','manojo manojos','rodaja rodajas','cabeza cabezas','mitad mitades','sobre sobres','caja cajas','medida medidas','astilla astillas','pastilla pastillas','pieza piezas']) {
     const forms = pair.split(' ');
     for (const form of forms) measures.set(form,forms);
   }
@@ -147,6 +147,13 @@ const Kitchen = (() => {
     if (item.toTaste && !amount(quantity)) return ['Al gusto · ',name];
     if (!amount(quantity)) return ['Sin cantidad indicada · ',name];
     const n = quantity*factor;
+    if (item.canonicalId==='clavos-de-olor' && u==='pieza') {
+      const range = item.quantityMax ? quantityText(n)+' a ' : '';
+      const end = (item.quantityMax || quantity)*factor;
+      return [range+quantityText(end)+' ',end>1 ? name : 'clavo de olor'];
+    }
+    if (amount(item.quantityMax) && item.quantityMax>quantity)
+      return [quantityText(n)+' a '+measure(item.quantityMax*factor,u)+' de ',name];
     if (unit(u)!=='unidad') return [measure(n,u)+' de ',name];
     if (name==='láminas de lasaña') return [quantityText(n)+' ',n<=1?'lámina de lasaña':name];
     if (n<=1 && name==='aceitunas') return [quantityText(n)+' ','aceituna'];
