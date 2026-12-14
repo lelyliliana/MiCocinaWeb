@@ -11,7 +11,7 @@ const Kitchen = (() => {
       if (ingredient.optional && !includeOptional) continue;
       const item = {id: ingredient.canonicalId, unit: unit(ingredient.unit)};
       const existing = grouped.get(key(item)) || {...item, quantity: 0, unknown: false};
-      if (amount(ingredient.quantity) && item.unit) existing.quantity += ingredient.quantity * factor;
+      if (amount(ingredient.quantity) && item.unit) existing.quantity += ingredient.quantity * (ingredient.fixedBatch ? 1 : factor);
       else existing.unknown = true;
       grouped.set(key(item), existing);
     }
@@ -89,7 +89,13 @@ const Kitchen = (() => {
     return rows.filter(x => x.date >= start && x.date < end).sort((a,b) => a.date.localeCompare(b.date) || order.indexOf(a.meal)-order.indexOf(b.meal));
   }
   function searchRecipe(recipe, query, ingredients) {
-    const term = norm(query);
+    const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^motes?$/.test(term)) return /^motes?\b/.test(norm(recipe.title));
+    if (/^bunuelos?(?:\s|$)/.test(term) && recipe.category === 'Buñuelos') {
+      const words = term.split(/\s+/).slice(1).filter(w=>!['de','con','y','en','al'].includes(w));
+      const keys = norm([recipe.title,...(recipe.searchAliases || []),...recipe.ingredients.map(i=>i.name)].join(' ')).split(/[^a-z0-9]+/);
+      return words.every(w=>keys.includes(w));
+    }
     if (/^tacos?(?:\s|$)/.test(term) && /^tacos?\b/.test(norm(recipe.title))) {
       const flavor = norm([recipe.title,...(recipe.searchAliases || []),...recipe.ingredients.map(i=>i.name.split(' ')[0])].join(' ')).split(/[^a-z0-9]+/);
       return term.split(/\s+/).slice(1).filter(t=>!['de','con','y','al'].includes(t)).every(t=>flavor.includes(t));
@@ -151,6 +157,7 @@ const Kitchen = (() => {
     const {name,quantity,unit:u} = item;
     if (item.toTaste && !amount(quantity)) return ['Al gusto · ',name];
     if (!amount(quantity)) return ['Sin cantidad indicada · ',name];
+    if (item.fixedBatch) factor = 1;
     const n = quantity*factor;
     if (item.canonicalId==='clavos-de-olor' && u==='pieza') {
       const range = item.quantityMax ? quantityText(n)+' a ' : '';

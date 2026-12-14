@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 592 recetas, 481 ingredientes y 31 técnicas. Las 1104 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 608 recetas, 489 ingredientes y 31 técnicas. Las 1128 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Portada y navegación
 
@@ -17,6 +17,25 @@ El historial contiene únicamente el nivel de navegación. Las posiciones y los 
 La portada muestra [Mi Cocina con la firma de lelyliliana](marca/mi-cocina.svg). La cabecera usa el [símbolo](marca/simbolo.svg) y el [nombre](marca/nombre.svg) por separado para ajustarlos al ancho de la pantalla. Los trazos del gorro evocan el vapor y las pistas de un circuito. El diseño adapta la imagen aportada por Leli con asistencia de IA y se sirve como SVG sin fuentes externas.
 
 El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en pestañas claras y oscuras. Las versiones PNG se usan en los accesos directos de la pantalla de inicio. El manifiesto conserva la navegación en el navegador.
+
+## Sabores de mi tierra
+
+[Ver las 17 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. Se incorporan 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+
+- [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
+- [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.
+- [Mazamorras](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=mazamorras). POS-133 a POS-135 usan grano trillado entero después de cocido, maíz tierno licuado o maíz cocido y molido. El buscador también reconoce nasamorra y masamorra.
+- [Motes](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=motes). SOP-001 y SOP-015 a SOP-019. El de palmitos utiliza conserva de cultivo con queso y el de guandú usa el grano ya cocido. Se evita que buscar mote incluya recetas de camote.
+
+Referencias de cocina y seguridad
+
+- [Ministerio de Cultura, Paseo de olla, páginas 93, 109 y 473](https://mng.mincultura.gov.co/Sitios/patrimonio/bibliotecas-de-cocinas/tomos/tomo10.pdf#page=109)
+- [Fondo Mixto de Sucre, Sucre sabe diferente, páginas 33 y 81](https://fondomixtodesucre.org/wp-content/uploads/2023/02/Sucre-sabe-diferente-27-FEB-Digital.pdf#page=33)
+- [Pastello, fritura de buñuelos de queso](https://www.pastello.com.co/recetas/bunuelos-colombianos) y [Pulzo, freidora de aire](https://www.pulzo.com/vivir-bien/bunuelos-freidora-aire-como-hacerlos-ingredientes-paso-paso-PP2393932A)
+- [Regañonas de maíz](https://cookpad.com/co/recetas/2804923) y [buñuelos de plátano maduro](https://www.mycolombianrecipes.com/es/bunuelos-de-platano-maduro/)
+- [Erica Dinho, peto costeño](https://www.mycolombianrecipes.com/es/peto-costeno/) y [mazamorra antioqueña](https://www.mycolombianrecipes.com/es/mazamorra-antioquena/)
+- [Mesa Colombiana, variedades de mote](https://cocinadecolombia.com/familias/motes) y [berenjenas con candia](https://cocinadecolombia.com/recetas/mote-de-berenjenas-con-candia)
+- [Greater Manchester Fire and Rescue Service, uso del aceite](https://manchesterfire.gov.uk/your-safety/home-fire-safety/cooking-safety/deep-frying-with-oil/) y [FoodSafety.gov, temperaturas](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 
 ## Fiesta sabanera
 
@@ -70,7 +89,7 @@ Referencias para el método y la conservación
 
 ## Sopas
 
-[Ver las 15 sopas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sopas). Las 14 fichas SOP-001 a SOP-014 son adaptaciones caseras redactadas con asistencia de IA y calculadas para cuatro porciones. COM-007, crema de auyama y jengibre, conserva su identificación, sus cantidades para una porción y su categoría Cenas. También aparece en Sopas mediante una categoría adicional, sin duplicar favoritos, compras ni registros.
+[Ver las 20 sopas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sopas). Las 14 fichas SOP-001 a SOP-014 son adaptaciones caseras redactadas con asistencia de IA y calculadas para cuatro porciones. COM-007, crema de auyama y jengibre, conserva su identificación, sus cantidades para una porción y su categoría Cenas. También aparece en Sopas mediante una categoría adicional, sin duplicar favoritos, compras ni registros.
 
 Se añadieron ñame espino, mazorca, guascas secas, costilla de res y papa pastusa. Se incluyen 20 ilustraciones generadas con IA y la técnica «Espesar una sopa sin harina». Los tiempos son orientativos y se refieren a ollas convencionales. Las legumbres se miden cocidas y escurridas y el arroz se pesa crudo. En el sancocho la yuca dulce se hierve por separado. Las recetas no se han probado en cocina.
 
@@ -101,7 +120,7 @@ El navegador inicia la descarga del catálogo desde el encabezado. En el carruse
 
 ## Bebidas navideñas
 
-[Ver las 16 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
+[Ver las 18 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
 
 Cuando hay un intervalo de porciones, el cálculo parte del punto medio y muestra el rendimiento original. Ambos extremos de las cantidades cambian al ajustar las porciones. La lista usa el extremo inferior y la primera opción de cada alternativa. Por defecto excluye el licor opcional. Las recetas personales editadas mantienen el formato de cantidad única y no heredan la clasificación de alcohol.
 
@@ -127,7 +146,7 @@ Los enlaces entre platos son sugerencias independientes, respetan el filtro de a
 
 ## Navidad en Mi Cocina
 
-[Ver las 67 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
+[Ver las 69 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
 
 Las porciones de 6 a 8 y de 8 a 10 usan 7 y 9 como base para escalar. En la lasaña se parte de 12 láminas y se indica el rango de 12 a 15. Los tiempos orientativos no se escalan con las cantidades. Las compras agrupan ingredientes de las distintas etapas por unidad y dejan por fuera acompañamientos y decoración. Los opcionales solo se incluyen al seleccionarlos. Las recetas no han sido probadas en cocina.
 

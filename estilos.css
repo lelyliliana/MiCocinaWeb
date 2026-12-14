@@ -240,3 +240,5 @@ footer summary::after { margin-left:8px; width:4px; height:4px }
 .dinner select{max-width:100%;width:100%;text-overflow:ellipsis}
 .dinner p{margin:4px 0 12px}
 .dinner .tech-link{white-space:normal;overflow-wrap:anywhere;text-align:left}
+
+.welcome button[data-collection]{width:min(100%,320px);margin-bottom:8px;white-space:normal}
