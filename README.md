@@ -45,7 +45,7 @@ La categoría reúne 14 preparaciones. Incluye las dos anteriores, AIR-040 de ma
 
 Las doce recetas nuevas (ARE-001 a ARE-012) se suman a Sabores de mi tierra. Tienen ilustraciones propias generadas con IA, ingredientes por etapa y porciones ajustables. Son versiones caseras con tiempos y cantidades estimados, pendientes de prueba en cocina.
 
-En «Arepas por tipo» una misma ficha puede figurar en más de un grupo.
+En «Categoría» hay una sola opción «Arepas». El único subgrupo del selector es «Bebidas por tipo». Para encontrar una variedad, usa el buscador o los enlaces siguientes.
 
 - [Rellenas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-rellenas) y [de queso](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-de-queso). Hay opciones con queso en la masa o en el centro, huevo, pollo con aguacate, carne desmechada con hogao y fríjoles negros.
 - [De anís](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-de-anis), [dulces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-dulces) y [saladas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-saladas). «Con sal» busca las saladas. La panela se filtra aparte del azúcar.
