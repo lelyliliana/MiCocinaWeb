@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 621 recetas, 492 ingredientes y 32 técnicas. Las 1145 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 637 recetas, 493 ingredientes y 33 técnicas. Las 1163 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Portada y navegación
 
@@ -20,12 +20,28 @@ El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en p
 
 ## Sabores de mi tierra
 
-[Ver las 30 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+[Ver las 46 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
 
 - [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
 - [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.
 - [Mazamorras](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=mazamorras). POS-133 a POS-135 usan grano trillado entero después de cocido, maíz tierno licuado o maíz cocido y molido. El buscador también reconoce nasamorra y masamorra.
 - [Motes](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=motes). SOP-001 y SOP-015 a SOP-019. El de palmitos utiliza conserva de cultivo con queso y el de guandú usa el grano ya cocido. Se evita que buscar mote incluya recetas de camote.
+
+### [Fritos costeños](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=fritos)
+
+Se incorporan 16 recetas, el chopo verde, una técnica de armado y 18 ilustraciones generadas con IA. Las cantidades y los tiempos son orientativos y están pendientes de prueba en cocina. El aceite para freír se calcula por olla y se mantiene al cambiar el número de unidades. El aceite para guisar y amasar sí cambia con la cantidad.
+
+- [Carimañolas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=carimanolas) con carne o queso y [papas rellenas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=papas-rellenas) con carne o pollo. La búsqueda también acepta carinañolas.
+- [Patacones con calducho](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=patacones). La receta familiar de doble fritura se adapta al plátano, el chopo y el guineo verde. El calducho lleva agua, ajo, cebolla morada, sal y vinagre o limón. La elección cambia la ficha y sus faltantes. El menú semanal usa vinagre y los filtros de alérgenos consideran las dos opciones. Se conserva aparte AIR-046, en freidora de aire.
+- [Empanadas de maíz](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=empanadas-de-maiz) con seis rellenos. Cada ficha incluye masa, preparación del relleno, cierre y fritura.
+- [Empanadas de trigo](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=empanadas-de-trigo) con carne o queso y [deditos de queso](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=deditos). Se conserva PAN-039, la masa para horno.
+
+Fuentes de consulta
+
+- [Semillas criollas del pueblo zenú, chopo o cuatro filos](https://www.swissaid.org.co/wp-content/uploads/2022/05/cartilla-zenu-semillas.pdf#page=70)
+- [FAO, cocción de la yuca](https://www.fao.org/4/x5425e/x5425e05.htm)
+- [Greater Manchester Fire and Rescue Service, precauciones al freír](https://manchesterfire.gov.uk/your-safety/home-fire-safety/cooking-safety/deep-frying-with-oil/)
+- [FoodSafety.gov, temperaturas internas mínimas](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 
 ### [Cabeza de gato](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=cabeza-de-gato)
 

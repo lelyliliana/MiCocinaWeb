@@ -90,6 +90,13 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (recipe.category === 'Fritos' && /^(empanadas?|carimanolas?|carinanolas?|caribanolas?|papas? rellenas?|patacon(?:es)?|deditos?)(?:\s|$)/.test(term)) {
+      const roots = word => word.replace(/^(carinanola|caribanola)/,'carimanola').replace(/^desmechad[ao]$/,'desmechado').replace(/^patacones$/,'patacon').replace(/^(empanada|carimanola|papa|rellena|dedito)s$/,'$1');
+      const keys = norm([recipe.title,...(recipe.searchAliases || [])].join(' ')).split(/[^a-z0-9]+/).map(roots);
+      const words = term.split(/\s+/).filter(w=>!['de','con','y','en','al'].includes(w)).map(roots);
+      if (words[0] !== keys[0]) return false;
+      return words.every(w=>keys.includes(w));
+    }
     if (/^bollos?(?:\s|$)/.test(term) && recipe.category === 'Bollos') {
       const tokens = term.split(/\s+/).slice(1).filter(w=>!['de','con','y','al','en'].includes(w));
       // Busca por la masa o el relleno. Una hoja de plátano puede envolver un bollo de yuca.

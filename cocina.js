@@ -751,7 +751,18 @@ function recipeCard(recipe,parent,open = false,servings) {
   const factor = () => { const n = Number(portions.value); return base > 0 && Number.isInteger(n) && n >= 1 && n <= 100 ? n/base : 1; };
   let includeOptional = false;
   const extras = recipe.separateOptionals ? new Set() : null;
-  if (extras) {
+  const acid = recipe.calducho && !recipe.personal
+    ? select(details,'Para el calducho',[['vinagre-blanco','Vinagre blanco'],['jugo-de-limon','Jugo de limón']]) : null;
+  function selectedRecipe() {
+    if (!acid) return recipe;
+    return {...recipe,ingredients:recipe.ingredients
+      .filter(i=>!['vinagre-blanco','jugo-de-limon'].includes(i.canonicalId) || i.canonicalId===acid.value)
+      .map(i=>i.canonicalId===acid.value?{...i,optional:false,note:undefined}:i)};
+  }
+  if (acid) {
+    el('small','Tu elección ajusta esta ficha y sus compras. El menú semanal usa vinagre.',details);
+    acid.onchange=()=>{ drawQuantities(); drawMissing(); };
+  } else if (extras) {
     el('p','Elige qué agregar a las compras de esta receta. Puedes marcar una opción, ambas o ninguna.',details,'muted');
     for (const item of recipe.ingredients.filter(i => i.optional)) {
       const label = el('label',null,details), checkbox = el('input',null,label);
@@ -785,7 +796,7 @@ function recipeCard(recipe,parent,open = false,servings) {
     }
     ingredientList.replaceChildren();
     let group, list = ingredientList;
-    for (const ingredient of recipe.ingredients) {
+    for (const ingredient of selectedRecipe().ingredients) {
       if (grouped && ingredient.group!==group) {
         group=ingredient.group;
         el('h3',group,ingredientList);
@@ -835,7 +846,7 @@ function recipeCard(recipe,parent,open = false,servings) {
   const missingPanel = el('div',null,details);
   function drawMissing() {
     missingPanel.replaceChildren(); if (!ready) return;
-    const selected = extras ? {...recipe,ingredients:recipe.ingredients.filter(i=>!i.optional || extras.has(i.canonicalId))} : recipe;
+    const selected = extras ? {...recipe,ingredients:recipe.ingredients.filter(i=>!i.optional || extras.has(i.canonicalId))} : selectedRecipe();
     const result = Kitchen.match(selected,state.Despensa,factor(),Boolean(extras) || includeOptional);
     matchText.textContent = result.missing.length ? 'Faltan o no alcanzan '+result.missing.length+' de '+result.total+' ingredientes' : result.uncertain.length ? 'Ingredientes presentes; cantidades por comprobar.' : 'Cantidades registradas suficientes en la misma unidad.';
     list(missingPanel,'Faltantes',result.missing.map(id => byId.get(id)?.name || id));
@@ -1112,9 +1123,9 @@ function drawView() {
   deck.show(parent,rows,draw,{label:view,prepare:prepareArtwork.bind(null,kind),limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
-const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['fiesta-sabanera','Fiesta sabanera'],['sabores-de-mi-tierra','Sabores de mi tierra'],['bollos-de-yuca','Bollos de yuca'],['bollos-de-maiz','Bollos de maíz'],['bollos-de-platano','Bollos de plátano'],['cabeza-de-gato','Cabeza de gato'],['motes','Motes'],['peto','Peto'],['mazamorras','Mazamorras'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
+const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['fiesta-sabanera','Fiesta sabanera'],['sabores-de-mi-tierra','Sabores de mi tierra'],['bollos-de-yuca','Bollos de yuca'],['bollos-de-maiz','Bollos de maíz'],['bollos-de-platano','Bollos de plátano'],['cabeza-de-gato','Cabeza de gato'],['carimanolas','Carimañolas'],['papas-rellenas','Papas rellenas'],['patacones','Calducho'],['empanadas-de-maiz','Empanadas de maíz'],['empanadas-de-trigo','Empanadas de trigo'],['deditos','Deditos de queso'],['motes','Motes'],['peto','Peto'],['mazamorras','Mazamorras'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 const categoryLinks = new Map([
-  ['bollos','Bollos'],['bunuelos','Buñuelos'],['tacos','Tacos'], ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
+  ['fritos','Fritos'],['bollos','Bollos'],['bunuelos','Buñuelos'],['tacos','Tacos'], ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
   ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
 ]);
@@ -1124,7 +1135,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=cabeza1');
+    const response = await fetch('catalogo.json?v=fritos1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
