@@ -4,7 +4,13 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 417 recetas, 404 ingredientes y 25 técnicas. Las 846 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 452 recetas, 416 ingredientes y 27 técnicas. Las 895 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Helados sin máquina
+
+[Ver las 35 recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=cremosos). Las fichas POS-066 a POS-100 incluyen dos sorbetes de agua. Todas enlazan a la técnica de helados y once enlazan también a la de goma guar. Las variantes se distinguen por sus bases y métodos. La búsqueda reconoce «cereza criolla», «cerecita» y «acerola» para la combinación con naranja. La cereza dulce tiene su propia ficha.
+
+Se incorporaron 12 ingredientes y 49 ilustraciones originales generadas con IA. La versión con maní tostado sustituye el dulce brasileño por una cantidad estimada de maní triturado. Las porciones son orientativas y las preparaciones están pendientes de prueba en cocina. Se mantienen las advertencias de xilitol, la distinción entre lactosa y proteínas lácteas y los avisos de posibles alérgenos según la marca.
 
 ## Bolis
 

@@ -96,7 +96,7 @@ const Kitchen = (() => {
       const flavor = norm(recipe.title);
       return words.every(word=>flavor.includes(word));
     }
-    return norm([recipe.title, recipe.category, recipe.collection || "", ...recipe.ingredients.flatMap(i => [i.name, ...(ingredients.get(i.canonicalId)?.aliases || [])])].join(' ')).includes(term);
+    return norm([recipe.title, recipe.category, recipe.collection || "", ...(recipe.searchAliases || []), ...recipe.ingredients.flatMap(i => [i.name, ...(ingredients.get(i.canonicalId)?.aliases || [])])].join(' ')).includes(term);
   }
   // A shared illustration can suggest ingredients that the dish does not contain.
   function illustrationFor(manifest, kind, item) {
