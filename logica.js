@@ -90,6 +90,11 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query);
+    if (/^tacos?(?:\s|$)/.test(term) && /^tacos?\b/.test(norm(recipe.title))) {
+      const flavor = norm([recipe.title,...(recipe.searchAliases || []),...recipe.ingredients.map(i=>i.name.split(' ')[0])].join(' ')).split(/[^a-z0-9]+/);
+      return term.split(/\s+/).slice(1).filter(t=>!['de','con','y','al'].includes(t)).every(t=>flavor.includes(t));
+    }
+    if (term === 'taco' || term === 'tacos') return recipe.category === 'Tacos' || recipe.additionalCategories?.includes('Tacos') || false;
     if (/^paletas?(?:\s|$)/.test(term) && /\bpaletas?\b/.test(norm(recipe.title))) {
       const words = term.split(/\s+/).slice(1).filter(word=>!['de','con','y','en'].includes(word));
       const flavor = norm([recipe.title, recipe.collection || '', ...(recipe.searchAliases || [])].join(' '));
@@ -220,7 +225,8 @@ function howToMake(id,parent,recipeId) {
   const ingredient = byId.get(id);
   const linked = recipeId || ingredient?.recipeId || catalog.recipes.find(r=>r.component===id)?.id;
   if (!linked || !recipeById.has(linked)) return;
-  const label = ingredient?.recipeId ? 'Cómo hacer el '+ingredient.name
+  const label = id==='tortilla-de-maiz' ? 'Cómo hacer las tortillas'
+    : ingredient?.recipeId ? 'Cómo hacer el '+ingredient.name
     : id==='guacamole' ? 'Cómo hacer guacamole' : 'Ver preparación';
   button(label,parent,()=>showRecipe(linked),{link:true});
 }

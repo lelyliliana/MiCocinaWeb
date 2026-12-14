@@ -786,7 +786,7 @@ function recipeCard(recipe,parent,open = false) {
       if (ingredient.addAtServing) el('small',' · añadir al servir',row);
       if (ingredient.note) el('small',' · '+ingredient.note,row);
       cubeLink(byId.get(ingredient.canonicalId),row);
-      if (ingredient.recipeId || ingredient.canonicalId==='guacamole') howToMake(ingredient.canonicalId,row,ingredient.recipeId);
+      if (ingredient.recipeId || ingredient.canonicalId==='guacamole' || ingredient.canonicalId==='tortilla-de-maiz') howToMake(ingredient.canonicalId,row,ingredient.recipeId);
     }
   }
   const preparation = [];
@@ -1046,7 +1046,7 @@ function drawView() {
 }
 const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 const categoryLinks = new Map([
-  ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
+  ['tacos','Tacos'], ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
   ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
 ]);
@@ -1056,7 +1056,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=cubitos1');
+    const response = await fetch('catalogo.json?v=tacos1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

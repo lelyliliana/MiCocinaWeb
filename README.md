@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 566 recetas, 475 ingredientes y 30 técnicas. Las 1071 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 578 recetas, 477 ingredientes y 31 técnicas. Las 1086 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Portada y navegación
 
@@ -17,6 +17,22 @@ El historial contiene únicamente el nivel de navegación. Las posiciones y los 
 La portada muestra [Mi Cocina con la firma de lelyliliana](marca/mi-cocina.svg). La cabecera usa el [símbolo](marca/simbolo.svg) y el [nombre](marca/nombre.svg) por separado para ajustarlos al ancho de la pantalla. Los trazos del gorro evocan el vapor y las pistas de un circuito. El diseño adapta la imagen aportada por Leli con asistencia de IA y se sirve como SVG sin fuentes externas.
 
 El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en pestañas claras y oscuras. Las versiones PNG se usan en los accesos directos de la pantalla de inicio. El manifiesto conserva la navegación en el navegador.
+
+## Tacos
+
+[Ver las 12 recetas de tacos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tacos). Las diez fichas TAC-001 a TAC-010 proponen dos tacos por persona, con cantidades iniciales para cuatro. Los tacos de pollo desmechado (AIR-016) y los dulces de chocolate y frutos rojos (RES-001) se comparten con sus categorías de origen y conservan sus porciones, ingredientes e identificadores.
+
+Las tortillas caseras (BAS-002) y el pico de gallo (MIC-002) tienen fichas independientes en Bases y Aderezos. Los enlaces permiten consultar su preparación sin duplicar la compra del producto terminado y de sus ingredientes. Se añaden al diccionario la harina de maíz nixtamalizado y el pico de gallo. Una técnica enseña a calentar y doblar tortillas. Se incluyen 15 ilustraciones nuevas generadas con IA.
+
+Las fórmulas son adaptaciones domésticas con asistencia de IA, pendientes de prueba en cocina. Los tiempos y rendimientos son orientativos. El cerdo estilo al pastor se cocina en sartén y la tinga utiliza chipotle molido. Las propuestas con maduro y queso costeño o huevos pericos son versiones colombianas.
+
+Referencias para métodos y temperaturas
+
+- [Pati Jinich en King Arthur Baking, tortillas de maíz](https://www.kingarthurbaking.com/recipes/tortillas-de-maiz-corn-tortillas-recipe)
+- [Pati Jinich, tinga de pollo](https://patijinich.com/chicken-tinga-2/)
+- [Organic Rancher México, tacos al pastor en casa](https://organicrancher.mx/es/recetas/tacos-al-pastor-caseros/)
+- [Mely Martínez, tacos dorados de papa](https://www.mexicoinmykitchen.com/tacos-de-papa-potato-tacos-mex/)
+- [FoodSafety.gov, temperaturas internas mínimas y reposo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 
 ## Cubitos de caldo
 
