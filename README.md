@@ -4,7 +4,13 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 452 recetas, 416 ingredientes y 27 técnicas. Las 895 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 472 recetas, 418 ingredientes y 28 técnicas. Las 918 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Paletas
+
+[Ver las 25 paletas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=paletas) o [solo las 20 nuevas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=paletas-caseras). Las fichas POS-101 a POS-120 usan la colección «Paletas caseras». Se conservaron las cinco anteriores y se enlazaron las 25 a la técnica de preparación y desmolde. El buscador reconoce «paleta» y «paletas», así como «patilla» en la nueva receta de sandía.
+
+Se añadieron dos jugos al diccionario y 23 ilustraciones originales generadas con IA. Se usaron los nombres banano, maní y mora. Los rendimientos se estiman para moldes de unos 100 ml y las preparaciones quedan pendientes de prueba en cocina. Los ingredientes opcionales se excluyen de las compras salvo indicación del usuario. La paleta de fresa al natural usa agua por defecto y explica la alternativa con leche de coco.
 
 ## Helados sin máquina
 

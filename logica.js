@@ -90,6 +90,11 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query);
+    if (/^paletas?(?:\s|$)/.test(term) && /\bpaletas?\b/.test(norm(recipe.title))) {
+      const words = term.split(/\s+/).slice(1).filter(word=>!['de','con','y','en'].includes(word));
+      const flavor = norm([recipe.title, recipe.collection || '', ...(recipe.searchAliases || [])].join(' '));
+      return words.every(word=>flavor.includes(word));
+    }
     if (term === 'boli' || term === 'bolis') return recipe.collection === 'Bolis' || /\bbolis?\b/.test(norm(recipe.title));
     if (recipe.collection === 'Bolis' && /^bolis? /.test(term)) {
       const words = term.replace(/^bolis? +/, "").split(/\s+/).filter(word=>!['de','con','y'].includes(word));
