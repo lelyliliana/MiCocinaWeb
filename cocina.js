@@ -1334,6 +1334,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['vinagres','Vinagres artesanales'], ['encurtidos','Encurtidos'], ['untables','Para untar'], ['aji-con-suero','Ají picante con suero'],
   // Los enlaces anteriores de arepas abren búsquedas sin añadir opciones al selector.
   ['arepas-rellenas','Arepas rellenas'],
   ['arepas-de-queso','Arepas de queso'],
@@ -1344,6 +1345,7 @@ const collections = new Map([
   ['arepas-asadas','Arepas asadas'],
   ['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['fiesta-sabanera','Fiesta sabanera'],['sabores-de-mi-tierra','Sabores de mi tierra'],['bollos-de-yuca','Bollos de yuca'],['bollos-de-maiz','Bollos de maíz'],['bollos-de-platano','Bollos de plátano'],['cabeza-de-gato','Cabeza de gato'],['carimanolas','Carimañolas'],['papas-rellenas','Papas rellenas'],['patacones','Calducho'],['empanadas-de-maiz','Empanadas de maíz'],['empanadas-de-trigo','Empanadas de trigo'],['deditos','Deditos de queso'],['motes','Motes'],['peto','Peto'],['mazamorras','Mazamorras'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 const categoryLinks = new Map([
+  ['conservas','Conservas y untables'], ['conservas-y-untables','Conservas y untables'],
   ['vinos','Vinos artesanales'], ['vinos-artesanales','Vinos artesanales'],
   ['pescados','Pescados'], ['pescado','Pescados'],
   ['arepas','Arepas'],
@@ -1358,7 +1360,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=pescado1');
+    const response = await fetch('catalogo.json?v=conservas1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

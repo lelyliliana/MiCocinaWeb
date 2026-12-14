@@ -90,6 +90,10 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (!recipe.personal && recipe.category === 'Conservas y untables') {
+      if (/^untables?$/.test(term)) return recipe.searchAliases?.includes('para untar') || false;
+      if (/^vinagres? (?:artesanal(?:es)?|caseros?)$/.test(term)) return recipe.searchAliases?.includes('vinagre artesanal') || false;
+    }
     if (/^pescados?$/.test(term) && (recipe.category==='Pescados' || recipe.additionalCategories?.includes('Pescados'))) return true;
     if (/^vinos?(?: artesanal(?:es)?| caseros?)?$/.test(term)) return recipe.category==='Vinos artesanales';
     if (/^vinos?\s/.test(term) && recipe.category==='Vinos artesanales') {

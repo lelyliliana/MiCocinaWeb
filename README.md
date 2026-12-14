@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 683 recetas, 499 ingredientes y 34 técnicas. Las 1216 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 698 recetas, 499 ingredientes y 35 técnicas. Las 1232 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 683 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 295 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 20 recetas.
+Comprobación con el catálogo público de 698 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 305 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 20 recetas.
 
 ## Portada y navegación
 
@@ -29,6 +29,25 @@ El historial contiene únicamente el nivel de navegación. Las posiciones y los 
 La portada muestra [Mi Cocina con la firma de lelyliliana](marca/mi-cocina.svg). La cabecera usa el [símbolo](marca/simbolo.svg) y el [nombre](marca/nombre.svg) por separado para ajustarlos al ancho de la pantalla. Los trazos del gorro evocan el vapor y las pistas de un circuito. El diseño adapta la imagen aportada por Leli con asistencia de IA y se sirve como SVG sin fuentes externas.
 
 El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en pestañas claras y oscuras. Las versiones PNG se usan en los accesos directos de la pantalla de inicio. El manifiesto conserva la navegación en el navegador.
+
+## Conservas y untables
+
+[Ver las 15 preparaciones de nevera](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=conservas). Las fichas CON-001 a CON-015 tienen ilustración individual, cantidades ajustables y un enlace a una técnica común de refrigeración. El selector de categorías mantiene las subsecciones exclusivamente para bebidas.
+
+- [Ají con suero costeño](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=aji-con-suero). Salsa fresca con suero de leche pasteurizada, preparada aparte del vinagre de ají. Se indica el alérgeno leche.
+- [Encurtidos y picadillos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=encurtidos). Cebolla morada, pepino con eneldo, verduras mixtas, ajos laminados, picadillo con ají dulce y pepino agridulce con mostaza.
+- [Para untar](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=untables). Pasta de cebolla y ajo, ajo asado, berenjena con ajonjolí, mermelada de ají dulce y pimentón, y zanahoria con garbanzos. La búsqueda también incluye el ají con suero y el pepino agridulce.
+- [Vinagres aromatizados](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=vinagres). Ají y ajo, piña y jengibre, y ajo con tomillo y orégano. Se parte de vinagre alimentario comercial con 5 % de acidez para preparar condimentos de infusión corta en frío tras el calentamiento. No se fermenta vinagre desde cero.
+
+Se preparan lotes pequeños para refrigerar a 4 °C o menos. Los plazos de consumo se cuentan desde la elaboración, incluido el reposo. Son límites prudentes para estas versiones domésticas, sin validación de vida útil. No son fórmulas para envasado, almacenamiento a temperatura ambiente o venta. Recetas adaptadas con asistencia de IA y 16 ilustraciones generadas con IA. Rendimientos, tiempos y cantidades estimados, pendientes de prueba en cocina.
+
+### Referencias de preparación y manejo
+
+- [Oregon State University · Encurtidos de nevera](https://foodhero.org/es/recipe/print-dual-language/14606)
+- [Universidad de Georgia · Vinagres aromatizados](https://nchfp.uga.edu/papers/UGA_Publications/uga_flavored_vinegars.pdf)
+- [CDC · Prevención del botulismo](https://www.cdc.gov/botulism/prevention/)
+- [FoodSafety.gov · Refrigeración y manipulación](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety)
+- [FDA · Leche y productos pasteurizados](https://www.fda.gov/food/buy-store-serve-safe-food/dangers-raw-milk-unpasteurized-milk-can-pose-serious-health-risk)
 
 ## Pescados
 
