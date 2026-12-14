@@ -4,7 +4,15 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 402 recetas, 402 ingredientes y 24 técnicas. Las 828 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 417 recetas, 404 ingredientes y 25 técnicas. Las 846 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Bolis
+
+[Ver los 15 bolis](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bolis). En Recetas, busca «bolis» para abrir las fichas POS-051 a POS-065. En Técnicas, «Cómo hacer bolis cremosos» explica cómo espesar, enfriar, llenar y congelar las bolsas, con enlaces a los quince sabores.
+
+Se adaptaron dos combinaciones con maní tostado molido y con pulpa de mora. Los rendimientos son estimaciones para bolsas de unos 100 ml. La ralladura de un limón se estima en una cucharadita. No se han probado las preparaciones en cocina.
+
+Se añadieron las fichas de leche de coco en polvo y crema de coco sin azúcar. Los avisos de leche contemplan que la composición de los productos varía según la marca. La búsqueda y las listas usan los mismos ingredientes que el resto del catálogo. Se conservan los identificadores anteriores y las 18 ilustraciones nuevas son originales generadas con IA.
 
 ## Helados tropicales
 

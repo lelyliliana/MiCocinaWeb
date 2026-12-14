@@ -89,7 +89,14 @@ const Kitchen = (() => {
     return rows.filter(x => x.date >= start && x.date < end).sort((a,b) => a.date.localeCompare(b.date) || order.indexOf(a.meal)-order.indexOf(b.meal));
   }
   function searchRecipe(recipe, query, ingredients) {
-    return norm([recipe.title, recipe.category, recipe.collection || "", ...recipe.ingredients.flatMap(i => [i.name, ...(ingredients.get(i.canonicalId)?.aliases || [])])].join(' ')).includes(norm(query));
+    const term = norm(query);
+    if (term === 'boli' || term === 'bolis') return recipe.collection === 'Bolis' || /\bbolis?\b/.test(norm(recipe.title));
+    if (recipe.collection === 'Bolis' && /^bolis? /.test(term)) {
+      const words = term.replace(/^bolis? +/, "").split(/\s+/).filter(word=>!['de','con','y'].includes(word));
+      const flavor = norm(recipe.title);
+      return words.every(word=>flavor.includes(word));
+    }
+    return norm([recipe.title, recipe.category, recipe.collection || "", ...recipe.ingredients.flatMap(i => [i.name, ...(ingredients.get(i.canonicalId)?.aliases || [])])].join(' ')).includes(term);
   }
   // A shared illustration can suggest ingredients that the dish does not contain.
   function illustrationFor(manifest, kind, item) {
@@ -118,7 +125,7 @@ const Kitchen = (() => {
     return String(Number(n.toFixed(n>0 && n<0.001 ? 6 : 3))).replace('.',',');
   }
   const measures = new Map();
-  for (const pair of ['cda cdas','cdta cdtas','taza tazas','unidad unidades','lata latas','hoja hojas','diente dientes','rebanada rebanadas','loncha lonchas','tallo tallos','ramita ramitas','manojo manojos','rodaja rodajas','cabeza cabezas','mitad mitades','sobre sobres','caja cajas','medida medidas']) {
+  for (const pair of ['cda cdas','cdta cdtas','pizca pizcas','taza tazas','unidad unidades','lata latas','hoja hojas','diente dientes','rebanada rebanadas','loncha lonchas','tallo tallos','ramita ramitas','manojo manojos','rodaja rodajas','cabeza cabezas','mitad mitades','sobre sobres','caja cajas','medida medidas']) {
     const forms = pair.split(' ');
     for (const form of forms) measures.set(form,forms);
   }

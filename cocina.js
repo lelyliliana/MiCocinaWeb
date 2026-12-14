@@ -870,13 +870,14 @@ function render() {
   deck.show(parent,rows,draw,{label:view,limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
-let openIceCreams = new URLSearchParams(location.search).get('coleccion') === 'helados';
+const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis']]);
+let initialCollection = collections.get(new URLSearchParams(location.search).get('coleccion'));
 async function init() {
   if (loading || saving) return;
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=helados1');
+    const response = await fetch('catalogo.json?v=bolis1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
@@ -885,9 +886,9 @@ async function init() {
     byId = new Map(catalog.ingredients.map(i => [i.id,i])); recipeById = new Map(catalog.recipes.map(r => [r.id,r]));
     enableWelcome();
     refreshRecipes();
-    if(openIceCreams){
-      openIceCreams=false;
-      $('search').value='Helados tropicales';
+    if(initialCollection){
+      $('search').value=initialCollection;
+      initialCollection=null;
       $('welcome').hidden=true;
       $('application').hidden=false;
     }
