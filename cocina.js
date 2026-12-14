@@ -503,6 +503,12 @@ function pantryEditor(ingredient,parent) {
     if (await save('Despensa',next)) { render(); if ($('detail').open) showIngredient(ingredient.id); }
   };
 }
+function cubeLink(ingredient,parent) {
+  const cube = recipeById.get(ingredient?.cubeRecipeId);
+  if (cube && Kitchen.allergenAllowed(cube,$('allergen').value,$('strict').checked)) {
+    button('Preparar cubitos caseros de '+ingredient.name,parent,()=>showRecipe(cube.id),{link:true});
+  }
+}
 function ingredientCard(ingredient,parent) {
   const card = el('article',null,parent);
   artwork(ingredient,card,'ingredients');
@@ -512,6 +518,7 @@ function ingredientCard(ingredient,parent) {
   el('summary','Selección, conservación y alternativas',details);
   ingredientDetails(ingredient,details);
   howToMake(ingredient.id,card);
+  cubeLink(ingredient,card);
   const actions = el('div',null,card,'tools');
   button(state.Despensa.some(i => i.id === ingredient.id) ? 'Quitar de despensa' : 'Tengo este ingrediente',actions,() => togglePantry(ingredient.id),{write:true});
   button('Ver recetas con este ingrediente',actions,() => findRecipes(ingredient.id),{secondary:true});
@@ -658,6 +665,7 @@ function recipeCard(recipe,parent,open = false) {
     el('span','Preparación '+Kitchen.duration(recipe.prepMinutes),card,'badge');
     el('span',recipe.cookMinutes ? 'Cocción '+Kitchen.duration(recipe.cookMinutes) : 'Sin cocción',card,'badge');
     if (recipe.chillTime) el('span','En nevera · '+recipe.chillTime,card,'badge');
+    if (recipe.cubeMl) el('span','Congelación · unas 6 h',card,'badge');
     if(recipe.marinade) el('span','Adobo '+recipe.marinade,card,'badge');
   }
   if (recipe.totalMinutes) el('span',Kitchen.duration(recipe.totalMinutes)+' en total',card,'badge');
@@ -695,7 +703,12 @@ function recipeCard(recipe,parent,open = false) {
   const grouped = !recipe.personal && recipe.ingredients.some(i=>i.group);
   const ingredientList = el(grouped?'div':'ul',null,details,'ingredient-list');
   const broth = !recipe.personal && recipe.brothCups ? el('p',null,details,'notice') : null;
+  const reduction = !recipe.personal && recipe.cubeMl ? el('p',null,details,'notice') : null;
   function drawQuantities() {
+    if (reduction) {
+      const count = Math.round(base * factor());
+      reduction.textContent = 'Reduce el caldo colado hasta obtener '+(count * recipe.cubeMl)+' ml de concentrado para '+count+(count===1?' cubito.':' cubitos.')+' El tiempo depende del tamaño de la olla y de la cantidad.';
+    }
     if (broth) {
       const cups = value => Kitchen.measure(value*factor(),'taza');
       const beer = recipe.ingredients.find(item => item.canonicalId==='cerveza-rubia');
@@ -719,6 +732,7 @@ function recipeCard(recipe,parent,open = false) {
       if (ingredient.optional) el('small',' · opcional',row);
       if (ingredient.addAtServing) el('small',' · añadir al servir',row);
       if (ingredient.note) el('small',' · '+ingredient.note,row);
+      cubeLink(byId.get(ingredient.canonicalId),row);
       if (ingredient.recipeId || ingredient.canonicalId==='guacamole') howToMake(ingredient.canonicalId,row,ingredient.recipeId);
     }
   }
@@ -975,7 +989,7 @@ function render() {
 }
 const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 const categoryLinks = new Map([
-  ['pastas','Pastas'], ['sopas','Sopas'],
+  ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
   ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
 ]);
@@ -985,7 +999,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=sopas1');
+    const response = await fetch('catalogo.json?v=cubitos1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

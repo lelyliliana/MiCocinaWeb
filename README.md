@@ -4,7 +4,23 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 561 recetas, 474 ingredientes y 30 técnicas. Las 1065 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 566 recetas, 475 ingredientes y 30 técnicas. Las 1071 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Cubitos de caldo
+
+[Ver los cinco sabores](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=cubitos). Las recetas CUB-001 a CUB-005 se encuentran en Cubitos de caldo y en Bases. Incluyen gallina, carne de res, verduras, champiñones y pollo. Se añadió la gallina al diccionario y seis ilustraciones originales generadas con IA.
+
+El rendimiento propuesto es de 12 cubitos de 15 ml. La ficha calcula el volumen final de reducción al variar las porciones. La dilución inicial de un cubito hasta completar 120 ml de caldo es orientativa. Los concentrados se guardan congelados. Las cinco fórmulas se redactaron con asistencia de IA y quedan pendientes de prueba en cocina.
+
+El campo cubeRecipeId permite consultar la preparación desde las fichas de caldo de pollo, res y verduras y desde las 23 recetas que los usan. La compra sigue expresada en caldo líquido. Se conservan los identificadores de las recetas previas.
+
+Referencias para el método y la conservación
+
+- [Monash University, caldos de pollo y res](https://www.monashfodmap.com/recipe/chicken-or-beef-stock/)
+- [FoodSafety.gov, temperaturas mínimas de cocción](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [USDA, enfriamiento de alimentos cocidos](https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely/)
+- [USDA, recalentamiento de sopas](https://ask.fsis.usda.gov/article/What-methods-of-reheating-food-are-safe)
+- [FoodSafety.gov, tiempos en frío para sopas y guisos](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts)
 
 ## Sopas
 
