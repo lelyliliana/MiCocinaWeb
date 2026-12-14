@@ -477,10 +477,16 @@ function relatedRecipes(recipe,parent) {
   if (!recipe.personal && recipe.pairingIds?.length) {
     const choices = recipe.pairingIds.map(id => recipeById.get(id)).filter(item =>
       item && !item.personal && Kitchen.allergenAllowed(item,$('allergen').value,$('strict').checked));
-    if (choices.length) {
-      const section = el('div',null,parent,'tech-links');
-      el('h3',recipe.category === 'Arroces' ? 'Carnes y aves para acompañar' : 'Arroces para acompañar',section);
-      choices.forEach(item => button(item.title,section,() => showRecipe(item.id),{link:true}).classList.add('tech-link'));
+    const groups = new Map();
+    for (const item of choices) {
+      const heading = item.category === 'Arroces' ? 'Arroces para acompañar'
+        : item.category === 'Ensaladas' ? 'Ensaladas para acompañar' : 'Carnes y aves para acompañar';
+      if (!groups.has(heading)) {
+        const section = el('div',null,parent,'tech-links');
+        el('h3',heading,section);
+        groups.set(heading,section);
+      }
+      button(item.title,groups.get(heading),() => showRecipe(item.id),{link:true}).classList.add('tech-link');
     }
   }
   const related = catalog.recipes.filter(r => r.id !== recipe.id && recipe.variantGroup && r.variantGroup === recipe.variantGroup);
@@ -605,7 +611,8 @@ function recipeCard(recipe,parent,open = false) {
   if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
     el('span',recipe.difficulty,card,'badge');
     el('span','Preparación '+Kitchen.duration(recipe.prepMinutes),card,'badge');
-    el('span','Cocción '+Kitchen.duration(recipe.cookMinutes),card,'badge');
+    el('span',recipe.cookMinutes ? 'Cocción '+Kitchen.duration(recipe.cookMinutes) : 'Sin cocción',card,'badge');
+    if (recipe.chillTime) el('span','En nevera · '+recipe.chillTime,card,'badge');
     if(recipe.marinade) el('span','Adobo '+recipe.marinade,card,'badge');
   }
   if (recipe.totalMinutes) el('span',Kitchen.duration(recipe.totalMinutes)+' en total',card,'badge');
@@ -671,6 +678,7 @@ function recipeCard(recipe,parent,open = false) {
   for (const [key,label,suffix] of [['method','Método',''],['temperatureC','Temperatura',' °C'],['cookMinutes','Cocción',' min'],['cookSeconds','Cocción',' s'],['restMinutes','Reposo',' min'],['panSize','Molde',''],['jarMl','Frasco',' ml']]) {
     if (recipe[key] != null) preparation.push(label+': '+Kitchen.cookingValue(key,recipe[key],suffix));
   }
+  if (recipe.chillTime && !recipe.personal) preparation.push('En nevera · '+recipe.chillTime);
   if (preparation.length) el('p',preparation.join(' · '),details,'notice');
   preparationList(details,'Preparación',recipe.steps); preparationList(details,'Montaje por capas',recipe.layers);
   techniqueLinks(recipe,details);
@@ -688,6 +696,10 @@ function recipeCard(recipe,parent,open = false) {
     el('h3','Presentación navideña',details);
     el('p',recipe.plating,details);
     el('small','Las sugerencias de acompañamiento y decoración no se agregan a las compras.',details);
+  }
+  if (recipe.storageNote && !recipe.personal) {
+    el('h3','Conservación',details);
+    el('p',recipe.storageNote,details);
   }
   relatedRecipes(recipe,details);
   const missingPanel = el('div',null,details);
@@ -907,14 +919,14 @@ function render() {
   deck.show(parent,rows,draw,{label:view,limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
-const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces']]);
+const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 let initialCollection = collections.get(new URLSearchParams(location.search).get('coleccion'));
 async function init() {
   if (loading || saving) return;
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=arroces1');
+    const response = await fetch('catalogo.json?v=ensaladas1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

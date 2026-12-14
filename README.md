@@ -4,11 +4,19 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 509 recetas, 448 ingredientes y 28 técnicas. Las 985 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 519 recetas, 454 ingredientes y 28 técnicas. Las 1001 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Ensaladas navideñas
+
+[Ver las 10 ensaladas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=ensaladas-navidenas). Las fichas ENS-051 a ENS-060 rinden seis porciones. Las 16 ilustraciones nuevas se generaron con IA. La papa sabanera y la pasta corta se pesan crudas. El diccionario también incorpora leche condensada, arándanos deshidratados, nueces pecanas y lechuga crespa.
+
+Se muestran por separado los tiempos orientativos de preparación, cocción y reposo en la nevera. Para los intervalos de miel o azúcar se usa el extremo inferior y se indica cómo ajustar al gusto. En la ensalada agridulce se tomaron los 250 g de piña indicados como peso de la fruta en cubos. Las compras usan la primera opción de cada alternativa. Los acompañamientos se enlazan en ambos sentidos y se filtran por alérgenos. No se incluyen en las compras de la ensalada.
+
+Las recetas no se han probado en cocina. Referencias de FoodSafety.gov para [temperatura interna del pollo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [manipulación y refrigeración](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).
 
 ## Arroces
 
-[Ver los 10 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La colección de Navidad reúne 17 platos de carnes y aves y 10 arroces. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
+[Ver los 10 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La colección de Navidad reúne 17 platos de carnes y aves, 10 arroces y 10 ensaladas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
 
 Los enlaces entre platos son sugerencias independientes, respetan el filtro de alérgenos y no se suman a las compras. Los arroces enlazan con la técnica de enfriamiento y conservación. El arroz blanco se mide crudo. Los intervalos de 6 a 8, 8 a 10 y 20 a 25 usan 7, 9 y 22 porciones como base. Los tiempos son orientativos y las recetas no se han probado en cocina.
 
@@ -18,7 +26,7 @@ Los enlaces entre platos son sugerencias independientes, respetan el filtro de a
 
 ## Navidad en Mi Cocina
 
-[Ver las 17 recetas de carnes y aves](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
+[Ver las 37 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
 
 Las porciones de 6 a 8 y de 8 a 10 usan 7 y 9 como base para escalar. En la lasaña se parte de 12 láminas y se indica el rango de 12 a 15. Los tiempos orientativos no se escalan con las cantidades. Las compras agrupan ingredientes de las distintas etapas por unidad y dejan por fuera acompañamientos y decoración. Los opcionales solo se incluyen al seleccionarlos. Las recetas no han sido probadas en cocina.
 
