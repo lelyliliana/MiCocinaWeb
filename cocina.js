@@ -969,7 +969,8 @@ function render() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
-const drinkCategories = new Map([
+const categoryLinks = new Map([
+  ['pastas','Pastas'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
   ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
 ]);
@@ -979,7 +980,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=bebidas1');
+    const response = await fetch('catalogo.json?v=pastas1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
@@ -988,8 +989,8 @@ async function init() {
     byId = new Map(catalog.ingredients.map(i => [i.id,i])); recipeById = new Map(catalog.recipes.map(r => [r.id,r]));
     enableWelcome();
     refreshRecipes();
-    if (collections.has(initialCollection) || drinkCategories.has(initialCollection)) {
-      if (drinkCategories.has(initialCollection)) $('category').value = drinkCategories.get(initialCollection);
+    if (collections.has(initialCollection) || categoryLinks.has(initialCollection)) {
+      if (categoryLinks.has(initialCollection)) $('category').value = categoryLinks.get(initialCollection);
       else $('search').value = collections.get(initialCollection);
       initialCollection=null;
       $('welcome').hidden=true;

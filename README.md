@@ -4,7 +4,21 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 535 recetas, 466 ingredientes y 28 técnicas. Las 1029 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 547 recetas, 469 ingredientes y 29 técnicas. Las 1045 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Pastas
+
+[Ver las 12 pastas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pastas). Las fichas PAS-001 a PAS-012 son recetas de elaboración propia asistida por IA, con 16 ilustraciones nuevas. Se añadieron espaguetis, tallarines, macarrones y la técnica «Cocinar pasta al dente». Los platos que ya estaban en otras categorías conservan su ubicación.
+
+Las cantidades se formularon para cuatro porciones con 320 g de pasta seca de trigo. Los tornillos, penne y conchitas usan la entrada compartida de pasta corta para despensa y compras. La forma sugerida aparece en los ingredientes de cada receta. Se registraron trigo y gluten y se contempla la posible presencia de huevo según el empaque. Los tiempos incluyen tareas en paralelo y son orientativos. Estas recetas no se han probado en cocina.
+
+Referencias culinarias para contrastar combinaciones y métodos, con cantidades y pasos adaptados para la aplicación.
+
+- [Barilla, espaguetis con tomate y albahaca](https://www.barilla.com/es-es/recetas/todas/spaghetti-con-tomate-fresco-y-albahaca)
+- [Recetas Nestlé Colombia, pasta con pollo y champiñones](https://www.recetasnestle.com.co/recetas/pasta-cremosa-con-pollo-y-champinones)
+- [Good Food, salsa de calabaza](https://www.bbcgoodfood.com/recipes/creamy-pumpkin-pasta) y [ragú de lentejas](https://www.bbcgoodfood.com/recipes/lentil-ragu)
+- [My Colombian Recipes, hogao](https://www.mycolombianrecipes.com/es/hogao-colombiano/)
+- [FoodSafety.gov, temperaturas mínimas de cocción](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 
 ## Carga de imágenes
 
