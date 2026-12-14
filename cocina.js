@@ -750,7 +750,20 @@ function recipeCard(recipe,parent,open = false,servings) {
   if (recipe.sourceYield) el('p','Rinde aproximadamente '+recipe.sourceYield,details);
   const factor = () => { const n = Number(portions.value); return base > 0 && Number.isInteger(n) && n >= 1 && n <= 100 ? n/base : 1; };
   let includeOptional = false;
-  if (recipe.ingredients.some(i => i.optional)) {
+  const extras = recipe.separateOptionals ? new Set() : null;
+  if (extras) {
+    el('p','Elige qué agregar a las compras de esta receta. Puedes marcar una opción, ambas o ninguna.',details,'muted');
+    for (const item of recipe.ingredients.filter(i => i.optional)) {
+      const label = el('label',null,details), checkbox = el('input',null,label);
+      checkbox.type = 'checkbox';
+      label.append(document.createTextNode(' Incluir '+item.name));
+      checkbox.onchange = () => {
+        if (checkbox.checked) extras.add(item.canonicalId);
+        else extras.delete(item.canonicalId);
+        drawMissing();
+      };
+    }
+  } else if (recipe.ingredients.some(i => i.optional)) {
     const label = el('label',null,details), checkbox = el('input',null,label); checkbox.type = 'checkbox';
     label.append(document.createTextNode(' Incluir ingredientes opcionales en las compras'));
     checkbox.onchange = () => { includeOptional = checkbox.checked; drawMissing(); };
@@ -822,7 +835,8 @@ function recipeCard(recipe,parent,open = false,servings) {
   const missingPanel = el('div',null,details);
   function drawMissing() {
     missingPanel.replaceChildren(); if (!ready) return;
-    const result = Kitchen.match(recipe,state.Despensa,factor(),includeOptional);
+    const selected = extras ? {...recipe,ingredients:recipe.ingredients.filter(i=>!i.optional || extras.has(i.canonicalId))} : recipe;
+    const result = Kitchen.match(selected,state.Despensa,factor(),Boolean(extras) || includeOptional);
     matchText.textContent = result.missing.length ? 'Faltan o no alcanzan '+result.missing.length+' de '+result.total+' ingredientes' : result.uncertain.length ? 'Ingredientes presentes; cantidades por comprobar.' : 'Cantidades registradas suficientes en la misma unidad.';
     list(missingPanel,'Faltantes',result.missing.map(id => byId.get(id)?.name || id));
     list(missingPanel,'Revisar cantidades',result.uncertain.map(id => byId.get(id)?.name || id));
@@ -1098,7 +1112,7 @@ function drawView() {
   deck.show(parent,rows,draw,{label:view,prepare:prepareArtwork.bind(null,kind),limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
-const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['fiesta-sabanera','Fiesta sabanera'],['sabores-de-mi-tierra','Sabores de mi tierra'],['bollos-de-yuca','Bollos de yuca'],['bollos-de-maiz','Bollos de maíz'],['bollos-de-platano','Bollos de plátano'],['motes','Motes'],['peto','Peto'],['mazamorras','Mazamorras'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
+const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['fiesta-sabanera','Fiesta sabanera'],['sabores-de-mi-tierra','Sabores de mi tierra'],['bollos-de-yuca','Bollos de yuca'],['bollos-de-maiz','Bollos de maíz'],['bollos-de-platano','Bollos de plátano'],['cabeza-de-gato','Cabeza de gato'],['motes','Motes'],['peto','Peto'],['mazamorras','Mazamorras'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 const categoryLinks = new Map([
   ['bollos','Bollos'],['bunuelos','Buñuelos'],['tacos','Tacos'], ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
@@ -1110,7 +1124,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=bollos1');
+    const response = await fetch('catalogo.json?v=cabeza1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

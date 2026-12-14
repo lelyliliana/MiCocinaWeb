@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 620 recetas, 492 ingredientes y 32 técnicas. Las 1144 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 621 recetas, 492 ingredientes y 32 técnicas. Las 1145 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Portada y navegación
 
@@ -20,12 +20,16 @@ El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en p
 
 ## Sabores de mi tierra
 
-[Ver las 29 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+[Ver las 30 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
 
 - [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
 - [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.
 - [Mazamorras](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=mazamorras). POS-133 a POS-135 usan grano trillado entero después de cocido, maíz tierno licuado o maíz cocido y molido. El buscador también reconoce nasamorra y masamorra.
 - [Motes](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=motes). SOP-001 y SOP-015 a SOP-019. El de palmitos utiliza conserva de cultivo con queso y el de guandú usa el grano ya cocido. Se evita que buscar mote incluya recetas de camote.
+
+### [Cabeza de gato](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=cabeza-de-gato)
+
+DES-001 se encuentra en Desayunos y Acompañamientos. Esta versión familiar lleva plátano verde machacado con ajo, cebolla y sal. La cebolla y el ajo se ablandan con el agua de cocción. El queso costeño y el chicharrón se pueden seleccionar por separado para calcular los faltantes desde la ficha. La compra semanal del menú conserva la base sin opcionales. Se mantienen las advertencias de alérgenos de la receta completa. El rendimiento estimado es de cuatro porciones y falta probarlo en cocina. Se añade una ilustración generada con IA.
 
 ### [Bollos del Caribe](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bollos)
 
