@@ -205,7 +205,8 @@ const Kitchen = (() => {
 function componentFirst(rows,query) {
   const term = Kitchen.norm(query);
   if (!term) return;
-  const first = rows.findIndex(r=>r.component && (r.component===term || Kitchen.norm(r.title).startsWith(term)));
+  const exact = rows.findIndex(r => Kitchen.norm(r.title) === term);
+  const first = exact >= 0 ? exact : rows.findIndex(r=>r.component && (r.component===term || Kitchen.norm(r.title).startsWith(term)));
   if (first>0) rows.unshift(rows.splice(first,1)[0]);
 }
 function howToMake(id,parent,recipeId) {

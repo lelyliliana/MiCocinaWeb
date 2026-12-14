@@ -430,6 +430,7 @@ function showIngredient(id) {
 function showRecipe(id) {
   const recipe = recipeById.get(id); if (!recipe) return;
   $('detail-content').replaceChildren(); recipeCard(recipe,$('detail-content'),true);
+  $('detail').scrollTop = 0;
   if (!$('detail').open) $('detail').showModal();
 }
 function findRecipes(id) {
@@ -473,6 +474,15 @@ function ingredientCard(ingredient,parent) {
   pantryEditor(ingredient,card);
 }
 function relatedRecipes(recipe,parent) {
+  if (!recipe.personal && recipe.pairingIds?.length) {
+    const choices = recipe.pairingIds.map(id => recipeById.get(id)).filter(item =>
+      item && !item.personal && Kitchen.allergenAllowed(item,$('allergen').value,$('strict').checked));
+    if (choices.length) {
+      const section = el('div',null,parent,'tech-links');
+      el('h3',recipe.category === 'Arroces' ? 'Carnes y aves para acompañar' : 'Arroces para acompañar',section);
+      choices.forEach(item => button(item.title,section,() => showRecipe(item.id),{link:true}).classList.add('tech-link'));
+    }
+  }
   const related = catalog.recipes.filter(r => r.id !== recipe.id && recipe.variantGroup && r.variantGroup === recipe.variantGroup);
   if (related.length) {
     el('h3','Otras variantes',parent);
@@ -629,7 +639,14 @@ function recipeCard(recipe,parent,open = false) {
   }
   const grouped = !recipe.personal && recipe.ingredients.some(i=>i.group);
   const ingredientList = el(grouped?'div':'ul',null,details,'ingredient-list');
+  const broth = !recipe.personal && recipe.brothCups ? el('p',null,details,'notice') : null;
   function drawQuantities() {
+    if (broth) {
+      const cups = value => Kitchen.measure(value*factor(),'taza');
+      const beer = recipe.ingredients.find(item => item.canonicalId==='cerveza-rubia');
+      broth.textContent = 'Del caldo que preparas con el pollo, usa '+cups(recipe.brothCups)+' para el arroz.' +
+        (beer ? ' Si omites la cerveza, usa '+cups(recipe.brothCups+beer.quantity)+' de caldo en total.' : '');
+    }
     ingredientList.replaceChildren();
     let group, list = ingredientList;
     for (const ingredient of recipe.ingredients) {
@@ -890,14 +907,14 @@ function render() {
   deck.show(parent,rows,draw,{label:view,limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
-const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina']]);
+const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces']]);
 let initialCollection = collections.get(new URLSearchParams(location.search).get('coleccion'));
 async function init() {
   if (loading || saving) return;
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=navidad1');
+    const response = await fetch('catalogo.json?v=arroces1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

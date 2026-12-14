@@ -4,7 +4,17 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 499 recetas, 442 ingredientes y 28 técnicas. Las 969 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 509 recetas, 448 ingredientes y 28 técnicas. Las 985 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Arroces
+
+[Ver los 10 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La colección de Navidad reúne 17 platos de carnes y aves y 10 arroces. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
+
+Los enlaces entre platos son sugerencias independientes, respetan el filtro de alérgenos y no se suman a las compras. Los arroces enlazan con la técnica de enfriamiento y conservación. El arroz blanco se mide crudo. Los intervalos de 6 a 8, 8 a 10 y 20 a 25 usan 7, 9 y 22 porciones como base. Los tiempos son orientativos y las recetas no se han probado en cocina.
+
+- ARR-001 y ARR-002 aprovechan el caldo de cocer el pollo. La cantidad de caldo se recalcula sin pedir comprarlo aparte. En ARR-002 se adaptaron los pasos repetidos de ARR-001 a los ingredientes de pollo, con cerveza opcional y agua estimada. Para las temperaturas se consultó [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+- ARR-008 usa la variante de cebolla dorada con cantidades y tiempos estimados para seis porciones.
+- ARR-010 usa la versión vegetal con agua. El jamón y la salchicha de la segunda variante y el perejil son opcionales, con cantidades estimadas.
 
 ## Navidad en Mi Cocina
 
