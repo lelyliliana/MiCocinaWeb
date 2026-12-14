@@ -650,7 +650,8 @@ function openRecipeEditor(recipe) {
 function recipeCard(recipe,parent,open = false) {
   const card = el('article',null,parent);
   const illustrated = artwork(recipe,card,'recipes');
-  el('span',recipe.alcohol ? recipe.category+' · '+recipe.alcohol : recipe.category,card,'badge');
+  const badge = [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
+  el('span',badge.join(' · '),card,'badge');
   if (recipe.personal) el('span','Mi receta',card,'badge');
   if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
     el('span',recipe.difficulty,card,'badge');
@@ -944,9 +945,13 @@ function render() {
     const favorites = new Set(state.Favoritos.map(i => i.id));
     rows = catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
       && Kitchen.allergenAllowed(recipe,$('allergen').value,$('strict').checked)
-      && (!category || recipe.category === category || (recipe.alcohol && category === 'bebidas:'+recipe.alcohol))
+      && (!category || recipe.category === category || recipe.additionalCategories?.includes(category) || (recipe.alcohol && category === 'bebidas:'+recipe.alcohol))
       && (!ingredientFilter || recipe.ingredients.some(i => i.canonicalId === ingredientFilter))
       && Kitchen.searchRecipe(recipe,query,byId));
+    // Las recetas propias de la categoría aparecen antes de las compartidas.
+    if (category && rows.some(r=>r.additionalCategories?.includes(category))) {
+      rows.sort((a,b)=>Number(b.category===category)-Number(a.category===category));
+    }
     componentFirst(rows,query);
     if (ingredientFilter) {
       el('p','Recetas con '+byId.get(ingredientFilter)?.name,parent);
@@ -970,7 +975,7 @@ function render() {
 }
 const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 const categoryLinks = new Map([
-  ['pastas','Pastas'],
+  ['pastas','Pastas'], ['sopas','Sopas'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
   ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
 ]);
@@ -980,7 +985,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=pastas1');
+    const response = await fetch('catalogo.json?v=sopas1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

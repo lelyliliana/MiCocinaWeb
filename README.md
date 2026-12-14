@@ -4,7 +4,20 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 547 recetas, 469 ingredientes y 29 técnicas. Las 1045 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 561 recetas, 474 ingredientes y 30 técnicas. Las 1065 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Sopas
+
+[Ver las 15 sopas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sopas). Las 14 fichas SOP-001 a SOP-014 son adaptaciones caseras redactadas con asistencia de IA y calculadas para cuatro porciones. COM-007, crema de auyama y jengibre, conserva su identificación, sus cantidades para una porción y su categoría Cenas. También aparece en Sopas mediante una categoría adicional, sin duplicar favoritos, compras ni registros.
+
+Se añadieron ñame espino, mazorca, guascas secas, costilla de res y papa pastusa. Se incluyen 20 ilustraciones generadas con IA y la técnica «Espesar una sopa sin harina». Los tiempos son orientativos y se refieren a ollas convencionales. Las legumbres se miden cocidas y escurridas y el arroz se pesa crudo. En el sancocho la yuca dulce se hierve por separado. Las recetas no se han probado en cocina.
+
+Referencias consultadas para adaptar ingredientes y métodos. Las proporciones y las variantes son propuestas para este recetario.
+
+- [Catálogo bibliográfico de recetas de Colombia, mote de queso de las sabanas](https://observatorio.abaco.org.co/wp-content/uploads/2025/05/Libro-Catalogo-Bibliografico-Recetas-Colombia-2022.pdf#page=130)
+- My Colombian Recipes, [sancocho](https://www.mycolombianrecipes.com/es/sancocho-antioqueno-o-paisa/), [ajiaco](https://www.mycolombianrecipes.com/es/ajiaco-colombiano/), [caldo de costilla](https://www.mycolombianrecipes.com/es/caldo-de-costilla/), [sopa de arroz](https://www.mycolombianrecipes.com/es/sopa-de-arroz-con-pollo/) y [sopa de plátano](https://www.mycolombianrecipes.com/es/sopa-de-platano/).
+- My Colombian Recipes, [lentejas](https://www.mycolombianrecipes.com/es/sopa-de-lentejas-colombiana/), [albóndigas](https://www.mycolombianrecipes.com/es/sancocho-de-albondigas/) y [changua](https://www.mycolombianrecipes.com/es/changua/). Good Food, [minestrone](https://www.bbcgoodfood.com/us/recipes/classic-minestrone-soup).
+- FoodSafety.gov, [temperaturas de cocción](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [refrigeración](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety). FDA, [huevos](https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety). Centre for Food Safety, [preparación de yuca](https://www.cfs.gov.hk/english/consumer_zone/safefood_all/files/booklet.pdf#page=32).
 
 ## Pastas
 
