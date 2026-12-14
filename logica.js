@@ -130,7 +130,7 @@ const Kitchen = (() => {
     return String(Number(n.toFixed(n>0 && n<0.001 ? 6 : 3))).replace('.',',');
   }
   const measures = new Map();
-  for (const pair of ['cda cdas','cdta cdtas','pizca pizcas','taza tazas','unidad unidades','lata latas','hoja hojas','diente dientes','rebanada rebanadas','loncha lonchas','tallo tallos','ramita ramitas','manojo manojos','rodaja rodajas','cabeza cabezas','mitad mitades','sobre sobres','caja cajas','medida medidas']) {
+  for (const pair of ['filete filetes','cda cdas','cdta cdtas','pizca pizcas','taza tazas','unidad unidades','lata latas','hoja hojas','diente dientes','rebanada rebanadas','loncha lonchas','tallo tallos','ramita ramitas','manojo manojos','rodaja rodajas','cabeza cabezas','mitad mitades','sobre sobres','caja cajas','medida medidas']) {
     const forms = pair.split(' ');
     for (const form of forms) measures.set(form,forms);
   }
@@ -144,9 +144,11 @@ const Kitchen = (() => {
   }));
   function ingredientLine(item,factor) {
     const {name,quantity,unit:u} = item;
+    if (item.toTaste && !amount(quantity)) return ['Al gusto · ',name];
     if (!amount(quantity)) return ['Sin cantidad indicada · ',name];
     const n = quantity*factor;
     if (unit(u)!=='unidad') return [measure(n,u)+' de ',name];
+    if (name==='láminas de lasaña') return [quantityText(n)+' ',n<=1?'lámina de lasaña':name];
     if (n<=1 && name==='aceitunas') return [quantityText(n)+' ','aceituna'];
     if (n<=1 || name==='aceitunas') return [quantityText(n)+' ',name];
     const pieces = name.split(/( de | para )/);

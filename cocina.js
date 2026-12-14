@@ -592,6 +592,12 @@ function recipeCard(recipe,parent,open = false) {
   const illustrated = artwork(recipe,card,'recipes');
   el('span',recipe.category,card,'badge');
   if (recipe.personal) el('span','Mi receta',card,'badge');
+  if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
+    el('span',recipe.difficulty,card,'badge');
+    el('span','Preparación '+Kitchen.duration(recipe.prepMinutes),card,'badge');
+    el('span','Cocción '+Kitchen.duration(recipe.cookMinutes),card,'badge');
+    if(recipe.marinade) el('span','Adobo '+recipe.marinade,card,'badge');
+  }
   if (recipe.totalMinutes) el('span',Kitchen.duration(recipe.totalMinutes)+' en total',card,'badge');
   el('h2',recipe.title,card);
   if (!illustrated) {
@@ -621,11 +627,18 @@ function recipeCard(recipe,parent,open = false) {
     label.append(document.createTextNode(' Incluir ingredientes opcionales en las compras'));
     checkbox.onchange = () => { includeOptional = checkbox.checked; drawMissing(); };
   }
-  const ingredientList = el('ul',null,details,'ingredient-list');
+  const grouped = !recipe.personal && recipe.ingredients.some(i=>i.group);
+  const ingredientList = el(grouped?'div':'ul',null,details,'ingredient-list');
   function drawQuantities() {
     ingredientList.replaceChildren();
+    let group, list = ingredientList;
     for (const ingredient of recipe.ingredients) {
-      const row = el('li',null,ingredientList);
+      if (grouped && ingredient.group!==group) {
+        group=ingredient.group;
+        el('h3',group,ingredientList);
+        list=el('ul',null,ingredientList);
+      }
+      const row = el('li',null,list);
       const [prefix,name] = Kitchen.ingredientLine(ingredient,factor());
       row.append(document.createTextNode(prefix));
       button(name,row,() => showIngredient(ingredient.canonicalId),{link:true});
@@ -651,6 +664,13 @@ function recipeCard(recipe,parent,open = false) {
     const p = recipe.allergenProfile;
     el('h3','Alérgenos',details);
     el('p',Kitchen.allergenText(p),details);
+  }
+  if (recipe.sides && !recipe.personal) {
+    el('h3','Para acompañar',details);
+    el('p',recipe.sides,details);
+    el('h3','Presentación navideña',details);
+    el('p',recipe.plating,details);
+    el('small','Las sugerencias de acompañamiento y decoración no se agregan a las compras.',details);
   }
   relatedRecipes(recipe,details);
   const missingPanel = el('div',null,details);
@@ -870,14 +890,14 @@ function render() {
   deck.show(parent,rows,draw,{label:view,limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
-const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado']]);
+const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina']]);
 let initialCollection = collections.get(new URLSearchParams(location.search).get('coleccion'));
 async function init() {
   if (loading || saving) return;
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=postreshelado1');
+    const response = await fetch('catalogo.json?v=navidad1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
@@ -917,5 +937,9 @@ new IntersectionObserver(([entry]) => {
 }).observe($('appHeader'));
 $('retryHome').onclick = init;
 $('reloadJoke').onclick = () => { jokeNumber = (jokeNumber+1)%culinaryJokes.length; $('jokeText').textContent = culinaryJokes[jokeNumber]; };
-document.querySelectorAll('[data-open-view]').forEach(node => { node.onclick = () => enterApp(node.dataset.openView); });
+document.querySelectorAll('[data-open-view]').forEach(node => { node.onclick = () => {
+  enterApp(node.dataset.openView);
+  const query = collections.get(node.dataset.collection);
+  if (query) { $('search').value = query; $('search').oninput(); }
+}; });
 init();

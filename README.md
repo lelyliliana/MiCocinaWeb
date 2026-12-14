@@ -4,7 +4,15 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 482 recetas, 423 ingredientes y 28 técnicas. Las 933 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 499 recetas, 442 ingredientes y 28 técnicas. Las 969 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Navidad en Mi Cocina
+
+[Ver las 17 recetas de carnes y aves](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
+
+Las porciones de 6 a 8 y de 8 a 10 usan 7 y 9 como base para escalar. En la lasaña se parte de 12 láminas y se indica el rango de 12 a 15. Los tiempos orientativos no se escalan con las cantidades. Las compras agrupan ingredientes de las distintas etapas por unidad y dejan por fuera acompañamientos y decoración. Los opcionales solo se incluyen al seleccionarlos. Las recetas no han sido probadas en cocina.
+
+Se ajustó el horneado lento a 165 °C y se revisaron los criterios de cocción de los rellenos y el recalentado del jamón. Referencias de [asados](https://www.foodsafety.gov/food-safety-charts/meat-poultry-charts) y [temperaturas internas](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) de FoodSafety.gov y [FDA Food Code, 3-401.11](https://www.fda.gov/media/194741/download).
 
 ## Postres con helado
 
