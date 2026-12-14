@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 608 recetas, 489 ingredientes y 31 técnicas. Las 1128 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 620 recetas, 492 ingredientes y 32 técnicas. Las 1144 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Portada y navegación
 
@@ -20,14 +20,29 @@ El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en p
 
 ## Sabores de mi tierra
 
-[Ver las 17 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. Se incorporan 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+[Ver las 29 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
 
 - [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
 - [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.
 - [Mazamorras](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=mazamorras). POS-133 a POS-135 usan grano trillado entero después de cocido, maíz tierno licuado o maíz cocido y molido. El buscador también reconoce nasamorra y masamorra.
 - [Motes](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=motes). SOP-001 y SOP-015 a SOP-019. El de palmitos utiliza conserva de cultivo con queso y el de guandú usa el grano ya cocido. Se evita que buscar mote incluya recetas de camote.
 
-Referencias de cocina y seguridad
+### [Bollos del Caribe](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bollos)
+
+Cada ficha rinde ocho unidades y ajusta la masa y las hojas por porción. La técnica «Cómo envolver y amarrar bollos» se abre desde cualquiera de las 12 fichas. El buscador distingue la base de la masa de la hoja empleada para cocinar.
+
+- [Yuca](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bollos-de-yuca), BLL-001 a BLL-003. Con sal, relleno de queso y dulce de coco con panela. Las tres adaptaciones usan yuca dulce de mesa, hervida por separado, con descarte del agua antes de envolver.
+- [Maíz](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bollos-de-maiz), BLL-004 a BLL-009. Limpio, poloco sin amarre, mazorca con queso, angelito, cortado con batata y dulce de panela con anís. Este último usa harina precocida como alternativa rápida.
+- [Plátano](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bollos-de-platano), BLL-010 a BLL-012. Maduro con maíz, mezcla de verde y maduro al estilo de Luruaco y una versión de la casa con chicharrón ya cocido.
+
+Referencias para los bollos
+
+- [Ministerio de Cultura, Paseo de olla, páginas 117 y 118](https://mng.mincultura.gov.co/Sitios/patrimonio/bibliotecas-de-cocinas/tomos/tomo10.pdf#page=117) y [voces y expresiones, poloco](https://mng.mincultura.gov.co/Sitios/patrimonio/bibliotecas-de-cocinas/tomos/tomo13.pdf#page=149)
+- [Bollo de mazorca en Córdoba](https://observatorio.abaco.org.co/wp-content/uploads/2025/05/Libro-Catalogo-Bibliografico-Recetas-Colombia-2022.pdf#page=106) y [variedades descritas en Sincelejo](https://repositorio.utb.edu.co/server/api/core/bitstreams/634cecb9-6e0d-4724-9ffe-5511b77e89a6/content#page=72)
+- [Sucre sabe diferente, plátano maduro](https://fondomixtodesucre.org/wp-content/uploads/2023/02/Sucre-sabe-diferente-27-FEB-Digital.pdf#page=48) y [bollo de Luruaco](https://cocinadecolombia.com/recetas/bollo-de-platano-de-luruaco)
+- [FAO, preparación de la yuca](https://www.fao.org/4/x5425e/x5425e05.htm)
+
+### Referencias de cocina y seguridad
 
 - [Ministerio de Cultura, Paseo de olla, páginas 93, 109 y 473](https://mng.mincultura.gov.co/Sitios/patrimonio/bibliotecas-de-cocinas/tomos/tomo10.pdf#page=109)
 - [Fondo Mixto de Sucre, Sucre sabe diferente, páginas 33 y 81](https://fondomixtodesucre.org/wp-content/uploads/2023/02/Sucre-sabe-diferente-27-FEB-Digital.pdf#page=33)

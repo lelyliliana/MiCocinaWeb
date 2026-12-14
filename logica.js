@@ -90,6 +90,13 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^bollos?(?:\s|$)/.test(term) && recipe.category === 'Bollos') {
+      const tokens = term.split(/\s+/).slice(1).filter(w=>!['de','con','y','al','en'].includes(w));
+      // Busca por la masa o el relleno. Una hoja de plátano puede envolver un bollo de yuca.
+      const keys = norm([recipe.title,...(recipe.searchAliases||[]),...recipe.ingredients.filter(i=>i.group!=='Envoltura').map(i=>i.name)].join(' ')).split(/[^a-z0-9]+/);
+      if (/^bollos? de (maiz|yuca|platano)$/.test(term)) return recipe.searchAliases.some(a=>norm(a)===term);
+      return tokens.every(w=>keys.includes(w));
+    }
     if (/^motes?$/.test(term)) return /^motes?\b/.test(norm(recipe.title));
     if (/^bunuelos?(?:\s|$)/.test(term) && recipe.category === 'Buñuelos') {
       const words = term.split(/\s+/).slice(1).filter(w=>!['de','con','y','en','al'].includes(w));
