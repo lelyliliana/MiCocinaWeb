@@ -207,9 +207,11 @@ function componentFirst(rows,query) {
   if (first>0) rows.unshift(rows.splice(first,1)[0]);
 }
 function howToMake(id,parent,recipeId) {
-  const linked = recipeId || catalog.recipes.find(r=>r.component===id)?.id;
+  const ingredient = byId.get(id);
+  const linked = recipeId || ingredient?.recipeId || catalog.recipes.find(r=>r.component===id)?.id;
   if (!linked || !recipeById.has(linked)) return;
-  const label = id==='guacamole' ? 'Cómo hacer guacamole' : 'Ver preparación';
+  const label = ingredient?.recipeId ? 'Cómo hacer el '+ingredient.name
+    : id==='guacamole' ? 'Cómo hacer guacamole' : 'Ver preparación';
   button(label,parent,()=>showRecipe(linked),{link:true});
 }
 function ingredientDetails(ingredient,details) {

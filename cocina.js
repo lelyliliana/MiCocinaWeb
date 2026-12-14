@@ -870,14 +870,14 @@ function render() {
   deck.show(parent,rows,draw,{label:view,limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
-const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras']]);
+const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado']]);
 let initialCollection = collections.get(new URLSearchParams(location.search).get('coleccion'));
 async function init() {
   if (loading || saving) return;
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=paletas1');
+    const response = await fetch('catalogo.json?v=postreshelado1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

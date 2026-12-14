@@ -4,7 +4,13 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 472 recetas, 418 ingredientes y 28 técnicas. Las 918 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 482 recetas, 423 ingredientes y 28 técnicas. Las 933 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Postres con helado
+
+[Ver los diez postres](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=postres-con-helado). Las fichas POS-121 a POS-130 se pueden buscar como «Postres con helado». El flan se congela directamente. Nueve postres enlazan a los helados de vainilla (POS-084), coco (POS-083) o fresa (POS-068). Para la torta fría se propone el bizcocho de triple coco (BIZ-037). Se agregaron cinco ingredientes al diccionario, incluido el marañón, y quince ilustraciones nuevas generadas con IA.
+
+Las compras cuentan el helado y el bizcocho ya preparados, sin agregar automáticamente los ingredientes de sus recetas. En el manjar y el postre de chocolate se muestran cantidades por etapa y se suman al comprar. Los perfiles de alérgenos incluyen las preparaciones enlazadas. Las sustituciones requieren revisar el producto elegido. Las porciones del flan, la torta y el postre de chocolate son estimadas. Las recetas están pendientes de prueba en cocina.
 
 ## Paletas
 
