@@ -663,13 +663,23 @@ function createIngredientFilter() {
 }
 
 // El contador del diálogo y la lista principal parten de los mismos resultados.
+const arepaTypes = new Map([
+  ['arepas-rellenas','Arepas rellenas'],
+  ['arepas-de-queso','Arepas de queso'],
+  ['arepas-de-anis','Arepas de anís'],
+  ['arepas-dulces','Arepas dulces'],
+  ['arepas-saladas','Arepas saladas'],
+  ['arepas-fritas','Arepas fritas'],
+  ['arepas-asadas','Arepas asadas']
+]);
 function matchingRecipes() {
   const query = $('search').value, category = $('category').value;
+  const arepaType = arepaTypes.get(category);
   const favorites = new Set(state.Favoritos.map(i=>i.id));
   const allergen=$('allergen').value, strict=$('strict').checked;
   return catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
     && Kitchen.allergenAllowed(recipe,allergen,strict)
-    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
+    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (arepaType && recipe.searchAliases?.includes(arepaType.toLowerCase())) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
     && (!ingredientFilter || recipe.ingredients.some(i=>i.canonicalId===ingredientFilter))
     && Kitchen.searchRecipe(recipe,query,byId));
 }
@@ -700,6 +710,9 @@ function refreshRecipes() {
   for (const type of ['Sin alcohol','Alcohol opcional','Con alcohol']) {
     el('option',type,drinks).value = 'bebidas:'+type;
   }
+  const arepas = el('optgroup',null,$('category'));
+  arepas.label = 'Arepas por tipo';
+  for (const [key,label] of arepaTypes) el('option',label,arepas).value = key;
   $('category').value = category;
   $('allergen').replaceChildren(); el('option','No excluir',$('allergen')).value = '';
   [...new Set(catalog.recipes.flatMap(r => [...(r.allergenProfile?.knownIds || []),...(r.allergenProfile?.possibleIds || [])]))].sort().forEach(value => { el('option',Kitchen.allergenName(value),$('allergen')).value = value; });
@@ -1312,6 +1325,7 @@ function drawView() {
 }
 const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['fiesta-sabanera','Fiesta sabanera'],['sabores-de-mi-tierra','Sabores de mi tierra'],['bollos-de-yuca','Bollos de yuca'],['bollos-de-maiz','Bollos de maíz'],['bollos-de-platano','Bollos de plátano'],['cabeza-de-gato','Cabeza de gato'],['carimanolas','Carimañolas'],['papas-rellenas','Papas rellenas'],['patacones','Calducho'],['empanadas-de-maiz','Empanadas de maíz'],['empanadas-de-trigo','Empanadas de trigo'],['deditos','Deditos de queso'],['motes','Motes'],['peto','Peto'],['mazamorras','Mazamorras'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 const categoryLinks = new Map([
+  ['arepas','Arepas'], ...Array.from(arepaTypes.keys(),key=>[key,key]),
   ['fritos','Fritos'],['bollos','Bollos'],['bunuelos','Buñuelos'],['tacos','Tacos'], ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
   ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
@@ -1322,7 +1336,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=fritos1');
+    const response = await fetch('catalogo.json?v=arepas1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

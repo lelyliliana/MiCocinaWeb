@@ -90,6 +90,17 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^arep(?:a|ita)s?(?:\s|$)/.test(term)) {
+      const arepa = recipe.category === 'Arepas' || recipe.additionalCategories?.includes('Arepas');
+      if (arepa) {
+        const root = word => word.replace(/^(rellena|dulce|salada|frita|asada|blanca|amarilla|costena)s$/, '$1').replace(/^frijoles$/,'frijol');
+        const keys = norm([recipe.title,...(recipe.searchAliases || []),...recipe.ingredients.map(i=>i.name)].join(' ')).split(/[^a-z0-9]+/).map(root);
+        const words = term.split(/\s+/).slice(1).filter(w=>!['de','con','y','a','la','en','al'].includes(w)).map(root);
+        // «Con sal» busca las saladas. Las dulces también pueden llevar una pizca.
+        return words.every(w=>keys.includes(w==='sal'?'salada':w));
+      }
+      if (/^arep(?:a|ita)s?$/.test(term)) return false;
+    }
     if (recipe.category === 'Fritos' && /^(empanadas?|carimanolas?|carinanolas?|caribanolas?|papas? rellenas?|patacon(?:es)?|deditos?)(?:\s|$)/.test(term)) {
       const roots = word => word.replace(/^(carinanola|caribanola)/,'carimanola').replace(/^desmechad[ao]$/,'desmechado').replace(/^patacones$/,'patacon').replace(/^(empanada|carimanola|papa|rellena|dedito)s$/,'$1');
       const keys = norm([recipe.title,...(recipe.searchAliases || [])].join(' ')).split(/[^a-z0-9]+/).map(roots);

@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 637 recetas, 493 ingredientes y 33 técnicas. Las 1163 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 649 recetas, 493 ingredientes y 33 técnicas. Las 1175 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 637 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 275 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 16 recetas.
+Comprobación con el catálogo público de 649 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 281 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 19 recetas.
 
 ## Portada y navegación
 
@@ -32,12 +32,32 @@ El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en p
 
 ## Sabores de mi tierra
 
-[Ver las 46 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+[Ver las 58 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
 
 - [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
 - [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.
 - [Mazamorras](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=mazamorras). POS-133 a POS-135 usan grano trillado entero después de cocido, maíz tierno licuado o maíz cocido y molido. El buscador también reconoce nasamorra y masamorra.
 - [Motes](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=motes). SOP-001 y SOP-015 a SOP-019. El de palmitos utiliza conserva de cultivo con queso y el de guandú usa el grano ya cocido. Se evita que buscar mote incluya recetas de camote.
+
+### [Arepas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas)
+
+La categoría reúne 14 preparaciones. Incluye las dos anteriores, AIR-040 de maíz con queso en freidora de aire y PAN-023 de calabacín con queso campesino. Ambas conservan su categoría original. Los huevos con espinaca de COM-017 usan una arepa ya hecha y se mantienen en Desayunos.
+
+Las doce recetas nuevas (ARE-001 a ARE-012) se suman a Sabores de mi tierra. Tienen ilustraciones propias generadas con IA, ingredientes por etapa y porciones ajustables. Son versiones caseras con tiempos y cantidades estimados, pendientes de prueba en cocina.
+
+En «Arepas por tipo» una misma ficha puede figurar en más de un grupo.
+
+- [Rellenas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-rellenas) y [de queso](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-de-queso). Hay opciones con queso en la masa o en el centro, huevo, pollo con aguacate, carne desmechada con hogao y fríjoles negros.
+- [De anís](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-de-anis), [dulces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-dulces) y [saladas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-saladas). «Con sal» busca las saladas. La panela se filtra aparte del azúcar.
+- [Fritas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-fritas) y [asadas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arepas-asadas). Las tres de fritura en aceite también figuran en Fritos. El aceite del baño se mantiene por olla al cambiar la cantidad. La de freidora de aire se identifica por separado.
+
+Referencias de preparación y seguridad
+
+- [Sociedad de Agricultores de Colombia, arepa de huevo](https://sac.org.co/arepa-de-huevo/)
+- [Universidad Tecnológica de Pereira, Entre maíz, saberes y carbones](https://vicerrectorias.utp.edu.co/viie/wp-content/uploads/sites/3/Entre-maiz-saberes-y-carbones.pdf#page=96)
+- [Colombia.com, arepas de chócolo](https://www.colombia.com/gastronomia/recetas-colombianas/arepas-de-chocolo-o-choclo-r256)
+- [FoodSafety.gov, temperaturas internas](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [Greater Manchester Fire and Rescue Service, frituras](https://manchesterfire.gov.uk/your-safety/home-fire-safety/cooking-safety/deep-frying-with-oil/)
 
 ### [Fritos costeños](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=fritos)
 
