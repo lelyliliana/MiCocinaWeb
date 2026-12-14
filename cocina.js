@@ -11,6 +11,7 @@ let selectedWeek = Kitchen.weekStart(), menuDraft = {date:Kitchen.dateString(new
 let bowlDraft = {title:'',ingredients:[]};
 const noteDrafts = new Map();
 const deck = createCardDeck(render, recordCard);
+const exclusions = createIngredientFilter();
 const toolbar = createToolbar(deck);
 const culinaryJokes = [
   'Compilo código, pero el arroz todavía está en fase de pruebas.',
@@ -489,6 +490,193 @@ function navigate(next) {
   $('search').value = ''; $('category').value = ''; $('allergen').value = ''; $('strict').checked = false;
   render();
 }
+// Índice por ingrediente, nunca por coincidencia parcial en el nombre del plato.
+// Las preparaciones indicadas en la lista cuentan, las sugerencias de acompañamiento no.
+function indexRecipeIngredients(recipes, ingredients) {
+  // Algunas alternativas solo aparecen en la nota de la línea de ingrediente.
+  const byName = new Map([...ingredients.values()].map(i=>[Kitchen.norm(i.name),i.id]));
+  const alternatives = new Map([
+    ['romana','lechuga-romana'],['pastusa','papa-pastusa'],['campesino','queso-campesino'],
+    ['panela liquida','miel-de-panela'],['usa limon','limon'],['almendras picadas','almendras'],
+    ['caldo de pollo bajo en sal','caldo-de-pollo'],['4 cucharadas de azucar para la cantidad original','azucar']
+  ]);
+  const components = new Map([...recipes.values()].filter(r=>r.component).map(r=>[r.component,r.id]));
+  const index = new Map();
+  for (const root of recipes.values()) {
+    const ids = new Set(), pending = [root], visited = new Set();
+    while (pending.length) {
+      const r = pending.pop();
+      if (!r || visited.has(r.id)) continue;
+      visited.add(r.id);
+      for (const item of r.ingredients) {
+        const id = item.canonicalId;
+        ids.add(id);
+        const note = Kitchen.norm(item.note);
+        if (/\bcon azucar\b/.test(note)) ids.add('azucar');
+        for (const option of note.split(/\bo\s+/).slice(1)) {
+          const name = option.split(',')[0].trim();
+          const alternative = byName.get(name) || alternatives.get(name);
+          if (alternative) ids.add(alternative);
+        }
+        const link = item.recipeId || ingredients.get(id)?.recipeId || components.get(id);
+        if (link) pending.push(recipes.get(link));
+      }
+    }
+    index.set(root.id,ids);
+  }
+  return index;
+}
+
+function createIngredientFilter() {
+  const modal = $('exclusionDialog'), search = $('exclusionSearch'), list = $('exclusionChoices');
+  const only = $('onlyChosen'), apply = $('applyExclusions'), summary = $('activeExclusions');
+  let index = new Map(), choices = [], groups = [], active = new Set(), draft = new Set();
+  let chosenOnly = false, candidates = [];
+  const visibleChecks = [];
+  function ingredientLabel(item) {
+    if (item.id==='aceite') return 'aceite sin especificar';
+    if (item.id==='azucar') return 'azúcar común';
+    return item.name;
+  }
+  function refresh() {
+    index = indexRecipeIngredients(recipeById,byId);
+    choices = catalog.ingredients.map(i=>({
+      label:ingredientLabel(i), ids:[i.id], term:Kitchen.norm([ingredientLabel(i),...(i.aliases || [])].join(' ')), name:Kitchen.norm(i.name)
+    })).sort((a,b)=>a.label.localeCompare(b.label,'es'));
+    groups = [
+      {label:'Aceites', hint:'Oliva, vegetal, coco, ajonjolí, aceite sin especificar y tomates secos en aceite.',
+        ids:choices.filter(i=>/\baceite\b/.test(i.name)).map(i=>i.ids[0])},
+      {label:'Azúcares', hint:'Azúcar común, morena, de coco y mascabado. La panela y la miel se eligen aparte.',
+        ids:choices.filter(i=>/^azucar\b/.test(i.name)).map(i=>i.ids[0])}
+    ];
+    for (const group of groups) group.term=Kitchen.norm(group.label+' '+group.ids.map(id=>byId.get(id).name).join(' '));
+    active = new Set([...active].filter(id=>byId.has(id)));
+    if (modal.open) { candidates=matchingRecipes(); drawList(); }
+  }
+  function allows(recipe, excluded=active) {
+    if (!excluded.size) return true;
+    for (const id of index.get(recipe.id) || []) if (excluded.has(id)) return false;
+    return true;
+  }
+  function updateChoices() {
+    for (const {check,ids} of visibleChecks) {
+      const n = ids.filter(id=>draft.has(id)).length;
+      check.checked = n === ids.length;
+      check.indeterminate = n>0 && n<ids.length;
+    }
+    const count = candidates.filter(r=>allows(r,draft)).length;
+    apply.textContent = count ? 'Ver '+count+(count===1?' receta':' recetas') : 'Aplicar · 0 recetas';
+    only.textContent = 'Elegidos ('+draft.size+')';
+    only.setAttribute('aria-pressed',String(chosenOnly));
+    only.disabled=!draft.size;
+    $('clearDraft').disabled=!draft.size;
+  }
+  function addChoice(item) {
+    const row = el('label',null,list,'exclusion-row');
+    const check = el('input',null,row); check.type='checkbox'; check.setAttribute('aria-label',item.label);
+    const body = el('span',item.label,row);
+    if (item.hint) el('small',item.hint,body);
+    check.onchange = () => {
+      for (const id of item.ids) {
+        if (check.checked) draft.add(id);
+        else draft.delete(id);
+      }
+      if (chosenOnly && !draft.size) { resetList(); search.focus(); }
+      else if (chosenOnly) {
+        const next=row.nextElementSibling || row.previousElementSibling;
+        row.remove();
+        if (!list.querySelector('input')) drawList();
+        else updateChoices();
+        (next?.querySelector('input') || only).focus({preventScroll:true});
+      } else updateChoices();
+    };
+    visibleChecks.push({check,ids:item.ids});
+  }
+  function drawList() {
+    const q=Kitchen.norm(search.value), words=q.split(/\s+/);
+    const matches = item=>words.every(w=>item.term.includes(w));
+    const bulk=chosenOnly?[]:groups.filter(matches);
+    const rows=choices.filter(i=>(!chosenOnly || draft.has(i.ids[0])) && matches(i));
+    if (q) rows.sort((a,b)=>Number(b.name.startsWith(q))-Number(a.name.startsWith(q)));
+    list.replaceChildren(); visibleChecks.length=0;
+    if (bulk.length) {
+      el('h3','Grupos',list);
+      bulk.forEach(addChoice);
+    }
+    if (rows.length) {
+      el('h3',chosenOnly?'Ingredientes elegidos':'Por ingrediente',list);
+      rows.forEach(addChoice);
+    }
+    if (!rows.length && !bulk.length) el('p',chosenOnly?'No hay coincidencias en tu selección.':'Prueba otro nombre de ingrediente.',list);
+    list.scrollTop=0;
+    updateChoices();
+  }
+  function resetList() {
+    search.value=''; chosenOnly=false; drawList();
+  }
+  function open() {
+    draft=new Set(active); candidates=matchingRecipes(); resetList();
+    modal.showModal();
+    if (!deck.compact) search.focus();
+  }
+  function commit(next) {
+    active=new Set(next);
+    deck.reset(); page=0; render();
+  }
+  function display(visible) {
+    $('editExclusions').hidden=!visible;
+    summary.hidden=!visible || !active.size;
+    summary.replaceChildren();
+    if (summary.hidden) return;
+    const remaining = new Set(active), names = [];
+    for (const group of groups) {
+      if (group.ids.length && group.ids.every(id=>remaining.has(id))) {
+        names.push(group.label.toLocaleLowerCase('es'));
+        group.ids.forEach(id=>remaining.delete(id));
+      }
+    }
+    for (const id of remaining) names.push(ingredientLabel(byId.get(id)));
+    const label='Excluidos · '+names.slice(0,3).join(', ')+(names.length>3?' y '+(names.length-3)+' más':'');
+    const edit=button(label,summary,open,{secondary:true});
+    edit.setAttribute('aria-label','Editar ingredientes excluidos. '+names.join(', '));
+    edit.setAttribute('aria-haspopup','dialog');
+    const clear=button('Quitar',summary,()=>{
+      commit([]);
+      (deck.compact?$('filterToggle'):$('editExclusions')).focus({preventScroll:true});
+    },{link:true});
+    clear.setAttribute('aria-label','Quitar todas las exclusiones de ingredientes');
+  }
+  $('editExclusions').onclick=open;
+  $('cancelExclusions').onclick=()=>modal.close();
+  $('clearDraft').onclick=()=>{ draft.clear(); resetList(); search.focus(); };
+  only.onclick=()=>{ chosenOnly=!chosenOnly; search.value=''; drawList(); };
+  search.oninput=drawList;
+  apply.onclick=()=>{
+    modal.close();
+    if (deck.compact) {
+      $('filterToggle').setAttribute('aria-expanded','false');
+      $('filterToggle').focus({preventScroll:true});
+    }
+    commit(draft);
+  };
+  return {refresh,display,allows,get count(){return active.size;}};
+}
+
+// El contador del diálogo y la lista principal parten de los mismos resultados.
+function matchingRecipes() {
+  const query = $('search').value, category = $('category').value;
+  const favorites = new Set(state.Favoritos.map(i=>i.id));
+  const allergen=$('allergen').value, strict=$('strict').checked;
+  return catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
+    && Kitchen.allergenAllowed(recipe,allergen,strict)
+    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
+    && (!ingredientFilter || recipe.ingredients.some(i=>i.canonicalId===ingredientFilter))
+    && Kitchen.searchRecipe(recipe,query,byId));
+}
+function allowedSuggestion(recipe) {
+  return exclusions.allows(recipe) && Kitchen.allergenAllowed(recipe,$('allergen').value,$('strict').checked);
+}
+
 function refreshRecipes() {
   const combined = new Map(baseRecipes.map(recipe => [recipe.id,recipe]));
   for (const saved of state.Recetas) {
@@ -503,6 +691,7 @@ function refreshRecipes() {
     combined.set(recipe.id,recipe);
   }
   catalog.recipes = [...combined.values()]; recipeById = combined;
+  exclusions.refresh();
   const category = $('category').value, allergen = $('allergen').value;
   $('category').replaceChildren(); el('option','Todas',$('category')).value = '';
   [...new Set(catalog.recipes.map(r => r.category))].sort().forEach(value => { el('option',value,$('category')).value = value; });
@@ -558,7 +747,7 @@ function pantryEditor(ingredient,parent) {
 }
 function cubeLink(ingredient,parent) {
   const cube = recipeById.get(ingredient?.cubeRecipeId);
-  if (cube && Kitchen.allergenAllowed(cube,$('allergen').value,$('strict').checked)) {
+  if (cube && allowedSuggestion(cube)) {
     button('Preparar cubitos caseros de '+ingredient.name,parent,()=>showRecipe(cube.id),{link:true});
   }
 }
@@ -580,7 +769,7 @@ function ingredientCard(ingredient,parent) {
 function relatedRecipes(recipe,parent) {
   if (!recipe.personal && recipe.pairingIds?.length) {
     const choices = recipe.pairingIds.map(id => recipeById.get(id)).filter(item =>
-      item && !item.personal && Kitchen.allergenAllowed(item,$('allergen').value,$('strict').checked));
+      item && !item.personal && allowedSuggestion(item));
     const groups = new Map();
     for (const item of choices) {
       const heading = item.category === 'Arroces' ? 'Arroces para acompañar'
@@ -595,7 +784,7 @@ function relatedRecipes(recipe,parent) {
       button(item.title,groups.get(heading),() => showRecipe(item.id),{link:true}).classList.add('tech-link');
     }
   }
-  const related = catalog.recipes.filter(r => r.id !== recipe.id && recipe.variantGroup && r.variantGroup === recipe.variantGroup);
+  const related = catalog.recipes.filter(r => r.id !== recipe.id && recipe.variantGroup && r.variantGroup === recipe.variantGroup && allowedSuggestion(r));
   if (related.length) {
     el('h3','Otras variantes',parent);
     related.forEach(r => button(r.title,parent,() => showRecipe(r.id),{link:true}));
@@ -1055,6 +1244,7 @@ function drawView() {
   const recipeView = ['Recetas','Favoritos','Puedo preparar'].includes(view);
   $('categoryLabel').hidden = $('allergenLabel').hidden = $('strictLabel').hidden = !recipeView;
   $('filters').hidden = ['Compras','Menú','Mis bowls'].includes(view);
+  exclusions.display(recipeView);
   toolbar.update(view);
   techniqueFilters(view);
   if (!catalog.recipes.length) { empty(parent,'El catálogo no está disponible','Usa «Recargar datos» para volver a intentarlo.'); return; }
@@ -1080,12 +1270,7 @@ function drawView() {
     if (view === 'Despensa') { el('h2','Lo que tienes en casa',parent); button('Añadir ingredientes',parent,() => navigate('Ingredientes')); }
   } else {
     const category = $('category').value;
-    const favorites = new Set(state.Favoritos.map(i => i.id));
-    rows = catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
-      && Kitchen.allergenAllowed(recipe,$('allergen').value,$('strict').checked)
-      && (!category || recipe.category === category || recipe.additionalCategories?.includes(category) || (recipe.alcohol && category === 'bebidas:'+recipe.alcohol))
-      && (!ingredientFilter || recipe.ingredients.some(i => i.canonicalId === ingredientFilter))
-      && Kitchen.searchRecipe(recipe,query,byId));
+    rows = matchingRecipes().filter(recipe=>exclusions.allows(recipe));
     // Las recetas propias de la categoría aparecen antes de las compartidas.
     if (category && rows.some(r=>r.additionalCategories?.includes(category))) {
       rows.sort((a,b)=>Number(b.category===category)-Number(a.category===category));
@@ -1118,7 +1303,9 @@ function drawView() {
     if (term === 'fiesta sabanera') dinnerForTen(parent,rows);
   }
   if (!deck.compact) el('p',rows.length+(rows.length === 1 ? ' resultado' : ' resultados'),parent,'muted');
-  if (!rows.length) empty(parent,'Todavía no hay resultados',view === 'Favoritos' ? 'Guarda tus recetas preferidas con el botón «Guardar favorita».' : 'Prueba otra búsqueda o cambia los filtros.');
+  if (!rows.length && recipeView && exclusions.count) {
+    empty(parent,'No hay recetas con esos filtros','Quita un ingrediente o cambia la búsqueda para ver más opciones.');
+  } else if (!rows.length) empty(parent,'Todavía no hay resultados',view === 'Favoritos' ? 'Guarda tus recetas preferidas con el botón «Guardar favorita».' : 'Prueba otra búsqueda o cambia los filtros.');
   const kind = draw === ingredientCard ? 'ingredients' : 'recipes';
   deck.show(parent,rows,draw,{label:view,prepare:prepareArtwork.bind(null,kind),limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });

@@ -6,6 +6,18 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 Aplicación unificada con 637 recetas, 493 ingredientes y 33 técnicas. Las 1163 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
+## Excluir ingredientes
+
+En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y elige «Excluir ingredientes». Busca por nombre o sinónimo, sin necesidad de escribir tildes. El botón muestra cuántas recetas quedan con la búsqueda, la categoría y el alérgeno actuales. Si eliges varios ingredientes, la receta se oculta con que contenga uno de ellos.
+
+- «Aceites» incluye los aceites registrados y los tomates secos en aceite. «Azúcares» incluye azúcar común, morena, de coco y mascabado. La miel y la panela se eligen por separado. También puedes seleccionar una sola variedad.
+- «Elegidos» permite revisar la selección. Cerrar sin aplicar descarta los cambios. «Quitar» borra las exclusiones de ingredientes sin cambiar los demás filtros.
+- La selección se conserva al cambiar de sección hasta quitarla o recargar la página. No se sincroniza con la cuenta ni modifica las recetas, el menú o las compras.
+
+El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
+
+Comprobación con el catálogo público de 637 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 275 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 16 recetas.
+
 ## Portada y navegación
 
 El botón «Ejecutar cocina» aparece debajo del logo y antes de la presentación y la terminal de chistes. Al entrar desde la portada o mediante un enlace de colección se registra la primera ficha. Al avanzar se añade una sola entrada para el resto del carrusel. Atrás regresa a la primera tarjeta de los resultados actuales y conserva los filtros. Desde la primera tarjeta, Atrás vuelve a la portada. En la portada se mantiene la salida normal del navegador. El botón Inicio va directamente a la portada.

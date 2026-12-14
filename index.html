@@ -7,7 +7,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="marca/icono-180.png">
   <link rel="manifest" href="mi-cocina.webmanifest">
   <link rel="preload" as="fetch" href="catalogo.json?v=fritos1" crossorigin>
-  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=sabores1">
+  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=excluir1">
 </head>
 <body>
   <a class="skip" href="#results">Ir al contenido</a>
@@ -43,13 +43,17 @@
     <div id="filters" class="filters">
       <label class="search-label"><span>Buscar</span><input id="search" type="search" placeholder="Nombre, ingrediente o categoría"></label>
       <label id="categoryLabel"><span>Categoría</span><select id="category"></select></label>
-      <button id="filterToggle" type="button" aria-label="Filtro de alérgenos" title="Filtro de alérgenos" aria-expanded="false" aria-controls="allergyPanel">
+      <button id="filterToggle" type="button" aria-label="Filtros de alérgenos e ingredientes" title="Filtros de alérgenos e ingredientes" aria-expanded="false" aria-controls="allergyPanel">
         <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
       </button>
       <div id="allergyPanel">
       <label id="allergenLabel">Excluir alérgeno<select id="allergen"></select></label>
       <label id="strictLabel" class="check"><input type="checkbox" id="strict"> Excluir también perfiles inciertos</label>
+      <button id="editExclusions" type="button" class="secondary" aria-haspopup="dialog" aria-controls="exclusionDialog">
+        Excluir ingredientes <span aria-hidden="true">＋</span>
+      </button>
       </div>
+      <div id="activeExclusions" hidden></div>
     </div>
     <section id="results" tabindex="-1" aria-label="Contenido de Mi Cocina" aria-busy="true"></section>
     <button type="button" id="backToTop" class="back-to-top" aria-controls="appHeading" hidden><span aria-hidden="true">↑</span> Volver arriba</button>
@@ -72,10 +76,29 @@
 <span id="enlaceCopiado" role="status"></span>
 </div>
 </dialog>
+  <dialog id="exclusionDialog" aria-labelledby="exclusionTitle" aria-describedby="exclusionHelp">
+    <div class="exclusion-head">
+      <div class="exclusion-heading">
+        <h2 id="exclusionTitle">Excluir ingredientes</h2>
+        <button id="cancelExclusions" type="button" class="secondary" aria-label="Cancelar y cerrar" autofocus>×</button>
+      </div>
+      <p id="exclusionHelp">Se ocultará toda receta que lleve alguno de los ingredientes que marques, incluso si es opcional o está en una preparación vinculada.</p>
+      <input type="search" id="exclusionSearch" aria-label="Buscar ingredientes para excluir" autocomplete="off" placeholder="Buscar aceite, azúcar, cebolla…">
+      <div class="exclusion-actions">
+        <button type="button" id="onlyChosen" aria-pressed="false">Elegidos (0)</button>
+        <button type="button" id="clearDraft" class="link">Limpiar selección</button>
+      </div>
+    </div>
+    <div id="exclusionChoices" role="group" aria-label="Ingredientes y grupos"></div>
+    <div class="exclusion-footer">
+      <small>El filtro usa el recetario. Revisa las etiquetas de los productos envasados.</small>
+      <button type="button" id="applyExclusions">Aplicar</button>
+    </div>
+  </dialog>
   <dialog id="detail"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
   <dialog id="recipeEditor" aria-labelledby="recipeEditorTitle"><button type="button" id="closeRecipeEditor" class="secondary">Cerrar editor</button><div id="recipeEditorContent"></div></dialog>
-  <script src="logica.js?v=fritos1"></script>
-  <script src="cocina.js?v=fritos1"></script>
+  <script src="logica.js?v=excluir1"></script>
+  <script src="cocina.js?v=excluir1"></script>
 </body>
 </html>
 

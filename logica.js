@@ -245,7 +245,7 @@ function componentFirst(rows,query) {
 function howToMake(id,parent,recipeId) {
   const ingredient = byId.get(id);
   const linked = recipeId || ingredient?.recipeId || catalog.recipes.find(r=>r.component===id)?.id;
-  if (!linked || !recipeById.has(linked)) return;
+  if (!linked || !recipeById.has(linked) || !allowedSuggestion(recipeById.get(linked))) return;
   const label = id==='tortilla-de-maiz' ? 'Cómo hacer las tortillas'
     : ingredient?.recipeId ? 'Cómo hacer el '+ingredient.name
     : id==='guacamole' ? 'Cómo hacer guacamole' : 'Ver preparación';
@@ -265,7 +265,7 @@ function ingredientDetails(ingredient,details) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
-    if (key==='selection' && ingredient.id==='pan-de-tofu-y-linaza' && recipeById.has('PAN-010'))
+    if (key==='selection' && ingredient.id==='pan-de-tofu-y-linaza' && recipeById.has('PAN-010') && allowedSuggestion(recipeById.get('PAN-010')))
       button('Ver receta de pan de tofu y linaza',details,()=>showRecipe('PAN-010'),{link:true});
   }
   const allergens = catalog.ingredientAllergens?.[ingredient.id];
@@ -368,8 +368,11 @@ function createToolbar(deck) {
     if (first) first.textContent = deck.compact ? 'Categoría' : 'Todas';
     filters.hidden = $('categoryLabel').hidden;
     const selected = $('allergen').value;
-    filters.classList.toggle('active',!!selected);
-    filters.setAttribute('aria-label',selected ? 'Filtro activo. Excluir '+Kitchen.allergenName(selected) : 'Filtro de alérgenos');
+    const active = [];
+    if (selected) active.push(Kitchen.allergenName(selected));
+    if (exclusions.count) active.push(exclusions.count+(exclusions.count===1?' ingrediente':' ingredientes'));
+    filters.classList.toggle('active',active.length>0);
+    filters.setAttribute('aria-label','Filtros de alérgenos e ingredientes'+(active.length?'. Se excluyen '+active.join(' y '):''));
   }
   trigger.onclick = () => expand(trigger,trigger.getAttribute('aria-expanded') !== 'true');
   filters.onclick = () => expand(filters,filters.getAttribute('aria-expanded') !== 'true');
@@ -610,7 +613,7 @@ function techniqueCard(g,host,popup=false) {
     }
   }
   if (!popup) {
-    const examples=g.recipes.map(id=>recipeById.get(id)).filter(r=>r&&!r.personal);
+    const examples=g.recipes.map(id=>recipeById.get(id)).filter(r=>r&&!r.personal&&allowedSuggestion(r));
     if (examples.length) {
       const practice=el('details',null,card,'tech-related');
       el('summary','Recetas para practicar · '+examples.length,practice);

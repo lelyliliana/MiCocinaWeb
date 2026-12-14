@@ -242,3 +242,51 @@ footer summary::after { margin-left:8px; width:4px; height:4px }
 .dinner .tech-link{white-space:normal;overflow-wrap:anywhere;text-align:left}
 
 .welcome button[data-collection]{width:min(100%,320px);margin-bottom:8px;white-space:normal}
+
+/* El mismo selector sirve para escritorio y para el panel de filtros compacto. */
+#editExclusions{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:650;padding:8px 11px;min-height:44px;border:1px solid #bfcbb8;background:#fffefa}
+#editExclusions span{font-size:20px;line-height:1}
+#activeExclusions{display:flex;align-items:center;gap:8px;flex-basis:100%;min-width:0;grid-column:1/-1}
+#activeExclusions .secondary{min-width:0;max-width:100%;font-size:14px;padding:7px 13px;background:#e7eedf;border:1px solid #c1d3b7;text-align:left;border-radius:15px;overflow-wrap:anywhere;min-height:40px}
+#activeExclusions .link{flex:none;font-size:14px;min-height:40px}
+#exclusionDialog{width:min(94vw,510px);height:min(720px,92vh);height:min(720px,92dvh);padding:0;overflow:hidden;background:#fffcf6;box-shadow:0 12px 60px #14261b40}
+#exclusionDialog[open]{display:flex;flex-direction:column}
+body:has(#exclusionDialog[open]){overflow:hidden}
+.exclusion-head,.exclusion-footer{padding:14px 19px 0;flex:none}
+.exclusion-heading,.exclusion-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exclusion-heading h2{font:700 24px/1.15 Georgia,serif;color:var(--ink);margin:0}
+#cancelExclusions{padding:0;font:24px/1 system-ui;width:40px;min-height:40px;flex:none;border-radius:50%}
+#exclusionHelp{font-size:14px;line-height:1.4;margin:6px 0 13px;color:#465947}
+#exclusionSearch{width:100%;padding:10px 12px;background:white;font-size:16px;min-height:44px}
+.exclusion-actions{padding:6px 0;font-size:14px}
+#onlyChosen{background:#e7efdf;color:var(--green);border:1px solid transparent;padding:5px 10px;font-size:13px;font-weight:650;min-height:36px;border-radius:20px}
+#onlyChosen[aria-pressed=true]{color:#fff;background:var(--green)}
+#exclusionDialog button:disabled{cursor:default}
+#exclusionChoices{overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--border);padding:0 19px 6px;min-height:70px;flex:1 1 auto;scrollbar-gutter:stable;scroll-padding:8px}
+#exclusionChoices h3{font:700 12px/1.4 system-ui;text-transform:uppercase;letter-spacing:.07em;color:#795330;margin:14px 0 5px}
+#exclusionChoices p{font-size:14px}
+#exclusionChoices .exclusion-row{display:flex;align-items:center;gap:12px;padding:10px 8px;min-height:46px;line-height:1.35;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;margin:0}
+.exclusion-row input{flex:none;margin:0;width:20px;height:20px}
+.exclusion-row span{min-width:0}
+.exclusion-row span::first-letter{text-transform:uppercase}
+.exclusion-row span:has(small){font-weight:700}
+.exclusion-row small{display:block;margin-top:3px;color:#53644f;font-size:13px;font-weight:400}
+#exclusionChoices .exclusion-row:has(:checked),#exclusionChoices .exclusion-row:has(:indeterminate){background:#e7efdf}
+#exclusionChoices .exclusion-row:focus-within{outline:2px solid #687b54;outline-offset:-2px}
+@media (hover:hover){#exclusionChoices .exclusion-row:hover{background:#f0f2e9}}
+.exclusion-footer{padding:10px 19px 15px}
+.exclusion-footer small{display:block;margin-bottom:8px;font-size:12px;line-height:1.35;color:#53644f}
+#applyExclusions{width:100%;font-weight:650}
+@media(max-width:480px){
+ .exclusion-head,.exclusion-footer,#exclusionChoices{padding-inline:13px}
+ .exclusion-heading h2{font-size:22px}
+ .exclusion-actions{font-size:13px}
+}
+@media(max-height:540px){
+ #exclusionHelp,.exclusion-footer small{display:none}
+ .exclusion-head,.exclusion-footer{padding-block:5px}
+ .exclusion-heading h2{font-size:18px}
+ .exclusion-heading{margin-bottom:4px}
+ .exclusion-actions{padding-block:2px}
+ #exclusionDialog{max-height:98dvh;overflow-y:auto}
+}
