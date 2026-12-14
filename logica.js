@@ -89,7 +89,7 @@ const Kitchen = (() => {
     return rows.filter(x => x.date >= start && x.date < end).sort((a,b) => a.date.localeCompare(b.date) || order.indexOf(a.meal)-order.indexOf(b.meal));
   }
   function searchRecipe(recipe, query, ingredients) {
-    return norm([recipe.title, recipe.category, ...recipe.ingredients.flatMap(i => [i.name, ...(ingredients.get(i.canonicalId)?.aliases || [])])].join(' ')).includes(norm(query));
+    return norm([recipe.title, recipe.category, recipe.collection || "", ...recipe.ingredients.flatMap(i => [i.name, ...(ingredients.get(i.canonicalId)?.aliases || [])])].join(' ')).includes(norm(query));
   }
   // A shared illustration can suggest ingredients that the dish does not contain.
   function illustrationFor(manifest, kind, item) {

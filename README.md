@@ -4,7 +4,15 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 382 recetas, 395 ingredientes y 24 técnicas. Las 801 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 402 recetas, 402 ingredientes y 24 técnicas. Las 828 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Helados tropicales
+
+[Ver las 20 recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=helados). La búsqueda «Helados tropicales» reúne las fichas POS-031 a POS-050 de Postres. Borra la búsqueda para volver a ver el catálogo completo.
+
+Las primeras quince combinaciones usan frutas alternativas al açaí. Las cinco últimas son de corozo, zapote costeño, níspero, guanábana y tamarindo. Las fórmulas son propuestas para dos porciones estimadas y no se han probado en cocina. El corozo y el tamarindo se preparan como sorbetes al agua. Las fichas indican cómo escoger productos sin lactosa, sin certificar ausencia de alérgenos.
+
+La actualización incorpora siete fichas de ingredientes y 27 ilustraciones generadas con IA. Conserva los identificadores anteriores y la separación entre el catálogo y los datos personales.
 
 ## Contenido público y datos personales
 

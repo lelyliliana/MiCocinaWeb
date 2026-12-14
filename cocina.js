@@ -870,12 +870,13 @@ function render() {
   deck.show(parent,rows,draw,{label:view,limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
+let openIceCreams = new URLSearchParams(location.search).get('coleccion') === 'helados';
 async function init() {
   if (loading || saving) return;
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json');
+    const response = await fetch('catalogo.json?v=helados1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
@@ -884,6 +885,12 @@ async function init() {
     byId = new Map(catalog.ingredients.map(i => [i.id,i])); recipeById = new Map(catalog.recipes.map(r => [r.id,r]));
     enableWelcome();
     refreshRecipes();
+    if(openIceCreams){
+      openIceCreams=false;
+      $('search').value='Helados tropicales';
+      $('welcome').hidden=true;
+      $('application').hidden=false;
+    }
     render();
     try { await restore(); }
     catch (error) { status('No se pudieron cargar tus datos: '+(error.message || error),true); }
