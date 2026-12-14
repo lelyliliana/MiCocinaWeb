@@ -90,6 +90,12 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^vinos?(?: artesanal(?:es)?| caseros?)?$/.test(term)) return recipe.category==='Vinos artesanales';
+    if (/^vinos?\s/.test(term) && recipe.category==='Vinos artesanales') {
+      const words=term.split(/\s+/).slice(1).filter(t=>!['de','del','la','con','artesanal','artesanales','casero','caseros'].includes(t));
+      const keys=norm([recipe.title,...(recipe.searchAliases||[])].join(' ')).split(/[^a-z0-9]+/);
+      return words.every(w=>keys.includes(w));
+    }
     if (/^(jugos?|zumos?)(?: (?:de frutas?|naturales?))?$/.test(term)) return recipe.drinkType === 'Jugos de frutas';
     if (/^(?:coctel(?:es)?(?: sin alcohol| virgen(?:es)?)?|mocktails?)$/.test(term)) return recipe.drinkType === 'Cócteles sin alcohol';
     if (/^jugos y cocteles(?: sin alcohol)?$/.test(term)) return !!recipe.drinkType;

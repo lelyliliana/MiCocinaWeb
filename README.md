@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 661 recetas, 493 ingredientes y 33 técnicas. Las 1187 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 671 recetas, 495 ingredientes y 34 técnicas. Las 1200 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 661 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 293 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 19 recetas.
+Comprobación con el catálogo público de 671 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 294 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 19 recetas.
 
 ## Portada y navegación
 
@@ -185,6 +185,25 @@ Referencias culinarias para contrastar combinaciones y métodos, con cantidades 
 
 El navegador inicia la descarga del catálogo desde el encabezado. En el carrusel se da prioridad a la ficha visible. Tras una pausa de 120 ms se preparan en memoria hasta dos imágenes en la dirección de navegación, respetando el orden de los resultados filtrados. Con una conexión identificada como 3G se anticipa una sola. Si el navegador indica ahorro de datos, 2G o una conexión más lenta, se omite la precarga de imágenes. También se omite en Inicio y en pestañas ocultas. La cuadrícula conserva la carga diferida a partir de la segunda ficha. Las imágenes originales y el botón de reintento se conservan.
 
+## Vinos artesanales
+
+[Abrir las diez fichas de vinos artesanales](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=vinos). VIN-001 a VIN-010 cubren corozo costeño, uva, maracuyá, piña, mango, mora, guayaba rosada, tamarindo, níspero costeño y flor de Jamaica con mosto de uva blanca. La sangría BEB-013 utiliza vino ya elaborado y se conserva en Bebidas. Las fichas de vinos aparecen también en Bebidas y Con alcohol y están marcadas para adultos.
+
+Son propuestas orientativas de vino seco sin gas, sin validación experimental de los lotes. Las referencias de extensión universitaria sustentan el método general. Las combinaciones y cantidades específicas de cada fruta son adaptaciones para el recetario. Antes de empezar se requiere una fórmula comprobada para esa materia prima y las instrucciones de los productos enológicos. No se promete una graduación, un rendimiento final ni una fecha fija para embotellar.
+
+- En cada ficha y en el menú, una unidad equivale a un lote de 3,8 L de mosto. Las compras suman lotes independientes. El agua y el azúcar son reservas de compra. Las mediciones de volumen, acidez y densidad determinan la cantidad efectiva. La ficha de uva parte de mosto para vinificación y no pide azúcar adicional.
+- El diccionario incorpora la flor de Jamaica y el kit para vino de frutas. Se registran como posibles alérgenos los sulfitos y los componentes de algunos clarificantes derivados de leche, huevo o pescado. Revisar la composición real del kit sigue siendo necesario.
+- La técnica «Cómo saber si el vino está listo para embotellar» se consulta desde las diez fichas o desde Técnicas. Incluye utensilios, registro de lecturas, trasiego y precauciones antes de cerrar botellas. «Mis notas» permite llevar el registro del lote sin cambiar la estructura de datos personales.
+- Se incorporan 13 ilustraciones originales generadas con IA. No se modificaron las recetas anteriores.
+
+Referencias de consulta
+
+- [North Dakota State University, elaboración doméstica de vino](https://www.ndsu.edu/agriculture/extension/publications/garden-or-orchard-table-getting-started-home-winemaking)
+- [Virginia Tech, elaboración con fruta y uso del densímetro](https://spes.vt.edu/content/pubs_ext_vt_edu/en/HORT/HORT-213/HORT-213.html)
+- [Australian Wine Research Institute, estabilidad antes de embotellar](https://www.awri.com.au/industry_support/winemaking_resources/storage-and-packaging/pre-packaging-preparation/microbiological-stability-sterility-check/)
+- [Australian Wine Research Institute, clarificantes](https://www.awri.com.au/industry_support/winemaking_resources/frequently_asked_questions/fining_agents/)
+- [Northeast Winemaking, vino de Jamaica](https://northeastwinemaking.com/pages/hibiscus-flower-wine)
+
 ## Jugos y cócteles sin alcohol
 
 [Ver las 15 bebidas de frutas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=jugos-y-cocteles). La categoría «Jugos y cócteles» reúne doce preparaciones nuevas y tres fichas de Navidad que conservan sus identificadores, porciones y categorías. En «Bebidas por tipo» se puede elegir entre dos grupos.
@@ -194,11 +213,11 @@ El navegador inicia la descarga del catálogo desde el encabezado. En el carruse
 
 Las fichas BEB-019 a BEB-030 rinden dos vasos y tienen ilustraciones propias generadas con IA. Las cantidades y los tiempos son estimaciones pendientes de prueba en cocina. Las preparaciones nuevas usan el dulzor de la fruta, sin agregar azúcar, miel ni panela. Las fichas anteriores conservan sus ingredientes opcionales. La piña colada con ron permanece como BEB-014 y se excluye de esta selección.
 
-El buscador admite «patilla» y «sandía», las dos variantes «maracuyá con naranja» y «naranja con maracuyá», y «mocktails». El grupo general de bebidas incluye 23 sin alcohol, 3 con alcohol opcional y 4 con alcohol.
+El buscador admite «patilla» y «sandía», las dos variantes «maracuyá con naranja» y «naranja con maracuyá», y «mocktails». El grupo general de bebidas incluye 23 sin alcohol, 3 con alcohol opcional y 14 con alcohol.
 
 ## Bebidas navideñas
 
-[Ver las 30 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
+[Ver las 40 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
 
 Cuando hay un intervalo de porciones, el cálculo parte del punto medio y muestra el rendimiento original. Ambos extremos de las cantidades cambian al ajustar las porciones. La lista usa el extremo inferior y la primera opción de cada alternativa. Por defecto excluye el licor opcional. Las recetas personales editadas mantienen el formato de cantidad única y no heredan la clasificación de alcohol.
 
