@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 578 recetas, 477 ingredientes y 31 técnicas. Las 1086 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 592 recetas, 481 ingredientes y 31 técnicas. Las 1104 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Portada y navegación
 
@@ -17,6 +17,24 @@ El historial contiene únicamente el nivel de navegación. Las posiciones y los 
 La portada muestra [Mi Cocina con la firma de lelyliliana](marca/mi-cocina.svg). La cabecera usa el [símbolo](marca/simbolo.svg) y el [nombre](marca/nombre.svg) por separado para ajustarlos al ancho de la pantalla. Los trazos del gorro evocan el vapor y las pistas de un circuito. El diseño adapta la imagen aportada por Leli con asistencia de IA y se sirve como SVG sin fuentes externas.
 
 El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en pestañas claras y oscuras. Las versiones PNG se usan en los accesos directos de la pantalla de inicio. El manifiesto conserva la navegación en el navegador.
+
+## Fiesta sabanera
+
+[Abrir las 14 preparaciones](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=fiesta-sabanera) o entrar por Navidad en Mi Cocina. Son versiones propias para diez porciones, inspiradas en descripciones de platos de temporada. Los ingredientes, tiempos y rendimientos son propuestas con asistencia de IA, pendientes de prueba en cocina. Las cantidades escalan con las porciones. El tiempo depende del grosor real y de la temperatura en el centro.
+
+Se añaden seis carnes (NAV-018 a NAV-023), arroz con cola (ARR-011), ensalada fría con piña calada (ENS-061), papas en gajos y pan de pollo prensado (NAV-024 y NAV-025), natilla y quesillo (POS-131 y POS-132) y dos salsas (ADE-054 y ADE-055). El rollo combina res y cerdo como variante de la casa. La terrina se hace con pollo y cerdo. Las cuatro fichas de ingredientes y las catorce de preparaciones tienen ilustraciones nuevas.
+
+Comprobación de coincidencias. NAV-003 y NAV-010 llevan rellenos diferentes. ARR-005 y ARR-007 no combinan cola, pasas y tocineta. ENS-052, ENS-055 y ENS-059 varían la fruta o el aderezo. POS-014 emplea ricotta y leche en polvo. Las salsas de NAV-002 y POS-005 son parte de otros platos y difieren de la nueva de naranja y ciruelas. Se mantienen intactas las 578 recetas previas.
+
+El selector de cena usa las fichas filtradas. Abre una carne para diez personas o dos recetas de cinco porciones para repartir como medias porciones. Las guarniciones se mantienen para diez. No se guardan selecciones ni se agregan compras automáticamente. La salsa de los medallones ya figura en esa receta. Las salsas adicionales se eligen por separado.
+
+Referencias de cocina y conservación
+
+- [Arroz de cola y pasas](https://www.mycolombianrecipes.com/es/arroz-con-coca-cola-y-pasas/)
+- [Posta colombiana](https://www.mycolombianrecipes.com/es/posta-negra/)
+- [Natilla de panela](https://www.mycolombianrecipes.com/natilla-tradicional-colombiana-colombian-christmas-sweet-custard/)
+- [FoodSafety.gov, temperaturas internas y reposo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
+- [FoodSafety.gov, manipulación y conservación en frío](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety)
 
 ## Tacos
 
@@ -91,7 +109,7 @@ El masato y la chicha se preparan sin fermentación. En el sabajón se incorpor�
 
 ## Ensaladas navideñas
 
-[Ver las 10 ensaladas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=ensaladas-navidenas). Las fichas ENS-051 a ENS-060 rinden seis porciones. Las 16 ilustraciones nuevas se generaron con IA. La papa sabanera y la pasta corta se pesan crudas. El diccionario también incorpora leche condensada, arándanos deshidratados, nueces pecanas y lechuga crespa.
+[Ver las 11 ensaladas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=ensaladas-navidenas). Las fichas ENS-051 a ENS-060 rinden seis porciones. Las 16 ilustraciones nuevas se generaron con IA. La papa sabanera y la pasta corta se pesan crudas. El diccionario también incorpora leche condensada, arándanos deshidratados, nueces pecanas y lechuga crespa.
 
 Se muestran por separado los tiempos orientativos de preparación, cocción y reposo en la nevera. Para los intervalos de miel o azúcar se usa el extremo inferior y se indica cómo ajustar al gusto. En la ensalada agridulce se tomaron los 250 g de piña indicados como peso de la fruta en cubos. Las compras usan la primera opción de cada alternativa. Los acompañamientos se enlazan en ambos sentidos y se filtran por alérgenos. No se incluyen en las compras de la ensalada.
 
@@ -99,7 +117,7 @@ Las recetas no se han probado en cocina. Referencias de FoodSafety.gov para [tem
 
 ## Arroces
 
-[Ver los 10 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La colección de Navidad reúne 17 platos de carnes y aves, 10 arroces, 10 ensaladas y 16 bebidas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
+[Ver los 11 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La selección inicial incluía 17 platos de carnes y aves, 10 arroces, 10 ensaladas y 16 bebidas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
 
 Los enlaces entre platos son sugerencias independientes, respetan el filtro de alérgenos y no se suman a las compras. Los arroces enlazan con la técnica de enfriamiento y conservación. El arroz blanco se mide crudo. Los intervalos de 6 a 8, 8 a 10 y 20 a 25 usan 7, 9 y 22 porciones como base. Los tiempos son orientativos y las recetas no se han probado en cocina.
 
@@ -109,7 +127,7 @@ Los enlaces entre platos son sugerencias independientes, respetan el filtro de a
 
 ## Navidad en Mi Cocina
 
-[Ver las 53 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
+[Ver las 67 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
 
 Las porciones de 6 a 8 y de 8 a 10 usan 7 y 9 como base para escalar. En la lasaña se parte de 12 láminas y se indica el rango de 12 a 15. Los tiempos orientativos no se escalan con las cantidades. Las compras agrupan ingredientes de las distintas etapas por unidad y dejan por fuera acompañamientos y decoración. Los opcionales solo se incluyen al seleccionarlos. Las recetas no han sido probadas en cocina.
 

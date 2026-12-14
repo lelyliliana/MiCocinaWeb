@@ -232,3 +232,11 @@ footer summary::after { margin-left:8px; width:4px; height:4px }
 @media(max-width:480px){#ingreso{padding:18px;line-height:1.4}#ingreso h2{font-size:25px;margin-bottom:12px}}
 #avisoIngreso{color:#874023}
 #ingreso h2{margin-top:0}
+
+.dinner-entry,.dinner{margin:0 0 12px}
+.dinner{padding:0 14px;border:1px solid var(--border);border-radius:16px;background:var(--paper);color:var(--ink)}
+.dinner summary{padding:12px 0;cursor:pointer;font-weight:700;color:var(--green)}
+.dinner .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.dinner select{max-width:100%;width:100%;text-overflow:ellipsis}
+.dinner p{margin:4px 0 12px}
+.dinner .tech-link{white-space:normal;overflow-wrap:anywhere;text-align:left}

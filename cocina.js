@@ -524,9 +524,9 @@ function showIngredient(id) {
   $('detail-content').replaceChildren(); ingredientCard(ingredient,$('detail-content'));
   if (!$('detail').open) $('detail').showModal();
 }
-function showRecipe(id) {
+function showRecipe(id, servings) {
   const recipe = recipeById.get(id); if (!recipe) return;
-  $('detail-content').replaceChildren(); recipeCard(recipe,$('detail-content'),true);
+  $('detail-content').replaceChildren(); recipeCard(recipe,$('detail-content'),true,servings);
   $('detail').scrollTop = 0;
   if (!$('detail').open) $('detail').showModal();
 }
@@ -584,7 +584,9 @@ function relatedRecipes(recipe,parent) {
     const groups = new Map();
     for (const item of choices) {
       const heading = item.category === 'Arroces' ? 'Arroces para acompañar'
-        : item.category === 'Ensaladas' ? 'Ensaladas para acompañar' : 'Carnes y aves para acompañar';
+        : item.category === 'Ensaladas' ? 'Ensaladas para acompañar'
+        : item.category === 'Acompañamientos' ? 'Guarniciones'
+        : item.category === 'Aderezos' ? 'Salsas para servir' : 'Carnes y aves para acompañar';
       if (!groups.has(heading)) {
         const section = el('div',null,parent,'tech-links');
         el('h3',heading,section);
@@ -707,7 +709,7 @@ function openRecipeEditor(recipe) {
   };
   if (!dialog.open) dialog.showModal(); title.focus();
 }
-function recipeCard(recipe,parent,open = false) {
+function recipeCard(recipe,parent,open = false,servings) {
   const card = el('article',null,parent);
   const illustrated = artwork(recipe,card,'recipes');
   const badge = [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
@@ -733,7 +735,7 @@ function recipeCard(recipe,parent,open = false) {
     const next = favorite ? state.Favoritos.filter(i => i.id !== recipe.id) : [...state.Favoritos,{id:recipe.id}];
     if (await save('Favoritos',next)) { render(); if ($('detail').open) showRecipe(recipe.id); }
   },{write:true,secondary:true}); favoriteButton.setAttribute('aria-pressed',String(favorite));
-  button('Planificar',actions,() => { $('detail').close(); menuDraft.recipeId = recipe.id; menuDraft.servings = Number(recipe.servings) || 2; navigate('Menú'); },{write:true,secondary:true});
+  button('Planificar',actions,() => { $('detail').close(); menuDraft.recipeId = recipe.id; menuDraft.servings = portions.checkValidity() && Number(portions.value) || Number(recipe.servings) || 2; navigate('Menú'); },{write:true,secondary:true});
   button('Editar receta',actions,() => openRecipeEditor(recipe),{write:true,secondary:true});
   const matchText = el('p',ready ? '' : 'Carga tu despensa para comprobar los ingredientes.',card,'muted');
   const details = el('details',null,card); details.open = open; details.dataset.key = 'recipe-'+recipe.id;
@@ -742,7 +744,7 @@ function recipeCard(recipe,parent,open = false) {
   if (recipe.alcohol === 'Alcohol opcional') el('p','El licor es opcional y solo para adultos. Se omite de las compras salvo que incluyas los ingredientes opcionales.',details,'notice');
   if (recipe.ingredients.some(i => i.quantityMax)) el('small','Para las compras se usa la cantidad menor de cada rango.',details);
   const base = Number(recipe.servings);
-  const portions = field(details,'Porciones'+(recipe.servingUnit ? ' ('+recipe.servingUnit+')' : ''),'number',base > 0 ? base : '');
+  const portions = field(details,'Porciones'+(recipe.servingUnit ? ' ('+recipe.servingUnit+')' : ''),'number',base > 0 ? (servings ?? base) : '');
   portions.className = 'quantity-input'; portions.min = '1'; portions.max = '100'; portions.step = '1'; portions.disabled = !(base > 0);
   if (recipe.servingsOrigin === 'estimated') el('small','El número de porciones es aproximado.',details);
   if (recipe.sourceYield) el('p','Rinde aproximadamente '+recipe.sourceYield,details);
@@ -980,6 +982,46 @@ function render() {
   drawView();
   if (level() === BROWSING && !deck.position) recordCard(0);
 }
+// La cena combina fichas ya existentes. Solo se ofrece lo visible con los filtros actuales.
+function dinnerForTen(parent, rows) {
+  const available = new Map(rows.filter(r=>!r.personal).map(r=>[r.id,r]));
+  const meats = ['NAV-018','NAV-019','NAV-020','NAV-021','NAV-022','NAV-023'].filter(id=>available.has(id));
+  const sides = ['ARR-011','ENS-061','NAV-024'].filter(id=>available.has(id));
+  if (!meats.length) return;
+  const panel = el('details',null,parent,'dinner');
+  panel.dataset.key='fiesta-sabanera';
+  el('summary','Arma tu cena para 10 personas',panel);
+  el('p','Elige una carne o combina dos en medias porciones. Abre cada receta para ver las cantidades ajustadas.',panel);
+  const inputs = el('div',null,panel,'form-grid');
+  const shortTitles = {
+    'NAV-018':'Terrina de pollo y cerdo', 'NAV-019':'Pechuga con mozzarella',
+    'NAV-020':'Lomo relleno', 'NAV-021':'Rollo de res y cerdo',
+    'NAV-022':'Posta de muchacho', 'NAV-023':'Cerdo al maracuyá'
+  };
+  const choices = meats.map(id=>[id,shortTitles[id]]);
+  const main = select(inputs,'Carne principal',choices);
+  const second = select(inputs,'Segunda carne',[['','Solo una carne'],...choices]);
+  const links = el('div',null,panel,'tech-links');
+  function update() {
+    if (main.value === second.value) second.value='';
+    for (const option of second.options) option.disabled = option.value === main.value;
+    links.replaceChildren();
+    const mixed = Boolean(second.value);
+    el('h3',mixed?'Cena dúo · dos medias porciones':'Cena clásica · una porción completa',links);
+    function include(id, count) {
+      const title = available.get(id).title;
+      button(title+' · '+count+' porciones',links,()=>showRecipe(id,count),{link:true}).classList.add('tech-link');
+    }
+    include(main.value,mixed?5:10);
+    if (mixed) include(second.value,5);
+    sides.forEach(id=>include(id,10));
+    if (sides.length<3) el('small','Los filtros actuales ocultan algunos acompañamientos.',links);
+    if (mixed) el('p','Corta cada porción de carne por la mitad. Sirve una mitad de cada tipo por persona. Si las piezas son más pequeñas, revisa antes la temperatura interna.',links);
+  }
+  main.onchange=second.onchange=update;
+  update();
+}
+
 function drawView() {
   const open = new Set([...document.querySelectorAll('#results details[open][data-key]')].map(node => node.dataset.key));
   const parent = $('results'); parent.replaceChildren(); parent.setAttribute('aria-busy','false'); $('nav').replaceChildren();
@@ -1038,13 +1080,25 @@ function drawView() {
     if ($('allergen').value) el('p','Este filtro no garantiza seguridad frente a alergias. Comprueba etiquetas y contaminación cruzada.',parent,'notice');
     draw = recipeCard;
   }
+  if (view === 'Recetas' && !ingredientFilter && !$('category').value) {
+    const term = Kitchen.norm(query);
+    if (term === 'navidad en mi cocina' || term === 'navidad') {
+      button('Fiesta sabanera · Arma tu cena',parent,()=>{
+        $('search').value=collections.get('fiesta-sabanera');
+        $('search').oninput();
+        const panel=$('results').querySelector('.dinner');
+        if (panel) { panel.open=true; panel.querySelector('summary').focus(); }
+      },{secondary:true}).classList.add('dinner-entry');
+    }
+    if (term === 'fiesta sabanera') dinnerForTen(parent,rows);
+  }
   if (!deck.compact) el('p',rows.length+(rows.length === 1 ? ' resultado' : ' resultados'),parent,'muted');
   if (!rows.length) empty(parent,'Todavía no hay resultados',view === 'Favoritos' ? 'Guarda tus recetas preferidas con el botón «Guardar favorita».' : 'Prueba otra búsqueda o cambia los filtros.');
   const kind = draw === ingredientCard ? 'ingredients' : 'recipes';
   deck.show(parent,rows,draw,{label:view,prepare:prepareArtwork.bind(null,kind),limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
-const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
+const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['fiesta-sabanera','Fiesta sabanera'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);
 const categoryLinks = new Map([
   ['tacos','Tacos'], ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
@@ -1056,7 +1110,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=tacos1');
+    const response = await fetch('catalogo.json?v=fiesta1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
