@@ -4,7 +4,11 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 535 recetas, 466 ingredientes y 28 técnicas. Las 1029 ilustraciones se cargan a demanda desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 535 recetas, 466 ingredientes y 28 técnicas. Las 1029 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Carga de imágenes
+
+El navegador inicia la descarga del catálogo desde el encabezado. En el carrusel se da prioridad a la ficha visible. Tras una pausa de 120 ms se preparan en memoria hasta dos imágenes en la dirección de navegación, respetando el orden de los resultados filtrados. Con una conexión identificada como 3G se anticipa una sola. Si el navegador indica ahorro de datos, 2G o una conexión más lenta, se omite la precarga de imágenes. También se omite en Inicio y en pestañas ocultas. La cuadrícula conserva la carga diferida a partir de la segunda ficha. Las imágenes originales y el botón de reintento se conservan.
 
 ## Bebidas navideñas
 

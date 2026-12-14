@@ -39,14 +39,52 @@ function returnToHeader() {
 function enableWelcome() {
   document.querySelectorAll('[data-open-view]').forEach(node => { node.disabled = false; });
 }
+// Solo se conservan las próximas ilustraciones del carrusel, nunca las fichas ni datos personales.
+const upcomingArt = new Map();
+function prepareArtwork(kind, rows, index, direction) {
+  const network = navigator.connection;
+  const limited = network?.saveData || ['slow-2g','2g'].includes(network?.effectiveType);
+  const next = new Set();
+  if (!limited && !document.hidden && !$('application').hidden) {
+    const step = direction || 1;
+    const offsets = network?.effectiveType === '3g' ? [step] : [step,2*step];
+    for (const offset of offsets) {
+      const item = rows[index+offset];
+      const art = item && Kitchen.illustrationFor(catalog.illustrations,kind,item);
+      if (art) next.add(art.key);
+    }
+  }
+  for (const key of upcomingArt.keys()) if (!next.has(key)) upcomingArt.delete(key);
+  for (const key of next) {
+    if (upcomingArt.has(key)) continue;
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.decoding = 'async';
+    upcomingArt.set(key,image);
+    image.onerror = () => {
+      if (upcomingArt.get(key) === image) upcomingArt.delete(key);
+    };
+    image.src = 'img/'+key+'.svg';
+    // Un navegador puede rechazar decode() aunque pueda mostrar el SVG normalmente.
+    image.decode?.().catch(() => {});
+  }
+}
 function artwork(item,parent,kind) {
   const art = Kitchen.illustrationFor(catalog.illustrations,kind,item);
   if (!art) return false;
   const {key,alt} = art;
   const figure = el('figure',null,parent,'artwork'); figure.dataset.illustration = key;
-  const image = el('img',null,figure); image.width = 768; image.height = 512;
+  const prepared = upcomingArt.get(key);
+  upcomingArt.delete(key);
+  const image = prepared || new Image();
+  const primary = parent.closest('dialog') || (!$('application').hidden &&
+    (deck.compact || !parent.previousElementSibling));
+  image.width = 768; image.height = 512;
   image.alt = alt;
-  image.loading = 'lazy'; image.decoding = 'async'; image.onerror = () => {
+  image.loading = primary ? 'eager' : 'lazy';
+  image.fetchPriority = primary ? 'high' : 'auto';
+  image.decoding = 'async';
+  image.onerror = () => {
     if (figure.querySelector('.image-retry')) return;
     const retry = button('Reintentar imagen',figure,() => {
       retry.remove();
@@ -54,8 +92,9 @@ function artwork(item,parent,kind) {
     },{secondary:true});
     retry.classList.add('image-retry');
   };
+  figure.append(image);
   el('figcaption','Ilustración IA · '+(kind === 'recipes' ? 'receta' : kind === 'guides' ? 'técnica' : 'ingrediente'),figure);
-  image.src = 'img/'+key+'.svg';
+  if (!prepared) image.src = 'img/'+key+'.svg';
   return true;
 }
 function el(tag, text, parent, className) {
@@ -925,7 +964,8 @@ function render() {
   }
   if (!deck.compact) el('p',rows.length+(rows.length === 1 ? ' resultado' : ' resultados'),parent,'muted');
   if (!rows.length) empty(parent,'Todavía no hay resultados',view === 'Favoritos' ? 'Guarda tus recetas preferidas con el botón «Guardar favorita».' : 'Prueba otra búsqueda o cambia los filtros.');
-  deck.show(parent,rows,draw,{label:view,limit:(page+1)*24,more:() => { page++; render(); }});
+  const kind = draw === ingredientCard ? 'ingredients' : 'recipes';
+  deck.show(parent,rows,draw,{label:view,prepare:prepareArtwork.bind(null,kind),limit:(page+1)*24,more:() => { page++; render(); }});
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],['cremosos','Helados sin máquina'],['paletas','Paletas'],['paletas-caseras','Paletas caseras'],['postres-con-helado','Postres con helado'],['navidad','Navidad en Mi Cocina'],['arroces','Arroces'],['ensaladas-navidenas','Ensaladas navideñas']]);

@@ -368,7 +368,7 @@ function createToolbar(deck) {
 function createCardDeck(refresh) {
   const compact = matchMedia('screen and (max-width: 1100px), screen and (any-pointer: coarse) and (max-width: 1440px), screen and (pointer: coarse)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0;
+  let index = 0, prepareTimer;
   const reset = (start = 0) => { index = start; };
   let onLayout = () => {};
   compact.addEventListener('change', () => {
@@ -377,6 +377,7 @@ function createCardDeck(refresh) {
   });
 
   function show(parent, rows, draw, options = {}) {
+    clearTimeout(prepareTimer);
     if (!rows.length) { reset(); return; }
     if (!compact.matches) {
       const grid = options.guides ? parent : el('div',null,parent,'grid');
@@ -442,8 +443,11 @@ function createCardDeck(refresh) {
         card.animate([{transform:'translateX('+(direction*28)+'%)',opacity:.35},{transform:'translateX(0)',opacity:1}],
           {duration:195,easing:'ease-out'});
       }
-      // Fetch nearby illustrations together with the current one, never the whole catalog.
-      if (options.prepare) options.prepare(rows,index);
+      // Wait for a short pause so typing or swiping rapidly doesn't queue obsolete images.
+      clearTimeout(prepareTimer);
+      if (options.prepare) prepareTimer = setTimeout(() => {
+        if (stage.isConnected) options.prepare(rows,index,direction);
+      },120);
     }
     function move(target) {
       if (target < 0 || target >= rows.length || target === index) return;
@@ -541,7 +545,7 @@ function guidesView(parent) {
     el('p','No encontramos esa técnica. Prueba con un corte, un ingrediente o un utensilio.',parent,'empty');
     button('Ver todas las técnicas',parent,()=>{ $('techCategory').value=''; navigate('Técnicas'); },{secondary:true});
   }
-  deck.show(parent,matches,(g,host)=>techniqueCard(g,host),{label:'Técnicas'});
+  deck.show(parent,matches,(g,host)=>techniqueCard(g,host),{label:'Técnicas',prepare:prepareArtwork.bind(null,'guides')});
 }
 function techniqueCard(g,host,popup=false) {
   const card=el('article',null,host,'guide technique');
