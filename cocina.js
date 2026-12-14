@@ -679,7 +679,7 @@ function matchingRecipes() {
   const allergen=$('allergen').value, strict=$('strict').checked;
   return catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
     && Kitchen.allergenAllowed(recipe,allergen,strict)
-    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (arepaType && recipe.searchAliases?.includes(arepaType.toLowerCase())) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
+    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (arepaType && recipe.searchAliases?.includes(arepaType.toLowerCase())) || (recipe.drinkType && category==='bebidas:'+recipe.drinkType) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
     && (!ingredientFilter || recipe.ingredients.some(i=>i.canonicalId===ingredientFilter))
     && Kitchen.searchRecipe(recipe,query,byId));
 }
@@ -707,7 +707,7 @@ function refreshRecipes() {
   [...new Set(catalog.recipes.map(r => r.category))].sort().forEach(value => { el('option',value,$('category')).value = value; });
   const drinks = el('optgroup',null,$('category'));
   drinks.label = 'Bebidas por tipo';
-  for (const type of ['Sin alcohol','Alcohol opcional','Con alcohol']) {
+  for (const type of ['Jugos de frutas','Cócteles sin alcohol','Sin alcohol','Alcohol opcional','Con alcohol']) {
     el('option',type,drinks).value = 'bebidas:'+type;
   }
   const arepas = el('optgroup',null,$('category'));
@@ -914,7 +914,7 @@ function openRecipeEditor(recipe) {
 function recipeCard(recipe,parent,open = false,servings) {
   const card = el('article',null,parent);
   const illustrated = artwork(recipe,card,'recipes');
-  const badge = [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
+  const badge = recipe.drinkType && !recipe.personal ? [recipe.drinkType==='Jugos de frutas'?'Jugo':'Cóctel',recipe.alcohol] : [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
   el('span',badge.join(' · '),card,'badge');
   if (recipe.personal) el('span','Mi receta',card,'badge');
   if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
@@ -1288,6 +1288,9 @@ function drawView() {
     if (category && rows.some(r=>r.additionalCategories?.includes(category))) {
       rows.sort((a,b)=>Number(b.category===category)-Number(a.category===category));
     }
+    if (category.startsWith('bebidas:') && rows.some(r=>r.drinkType && category==='bebidas:'+r.drinkType)) {
+      rows.sort((a,b)=>Number(b.category==='Jugos y cócteles')-Number(a.category==='Jugos y cócteles'));
+    }
     componentFirst(rows,query);
     if (ingredientFilter) {
       el('p','Recetas con '+byId.get(ingredientFilter)?.name,parent);
@@ -1327,6 +1330,7 @@ const collections = new Map([['helados','Helados tropicales'],['bolis','Bolis'],
 const categoryLinks = new Map([
   ['arepas','Arepas'], ...Array.from(arepaTypes.keys(),key=>[key,key]),
   ['fritos','Fritos'],['bollos','Bollos'],['bunuelos','Buñuelos'],['tacos','Tacos'], ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
+  ['jugos-y-cocteles','Jugos y cócteles'], ['jugos','bebidas:Jugos de frutas'], ['cocteles-sin-alcohol','bebidas:Cócteles sin alcohol'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
   ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
 ]);
@@ -1336,7 +1340,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=arepas1');
+    const response = await fetch('catalogo.json?v=jugos1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

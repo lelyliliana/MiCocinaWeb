@@ -90,6 +90,21 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^(jugos?|zumos?)(?: (?:de frutas?|naturales?))?$/.test(term)) return recipe.drinkType === 'Jugos de frutas';
+    if (/^(?:coctel(?:es)?(?: sin alcohol| virgen(?:es)?)?|mocktails?)$/.test(term)) return recipe.drinkType === 'Cócteles sin alcohol';
+    if (/^jugos y cocteles(?: sin alcohol)?$/.test(term)) return !!recipe.drinkType;
+    if (recipe.drinkType && term) {
+      if (/\bcon alcohol\b/.test(term)) return false;
+      const kind = recipe.drinkType;
+      const queryWords = term.split(/[^a-z0-9]+/);
+      const juice = /^(jugos?|zumos?)$/.test(queryWords[0]);
+      const cocktail = /^(coctel(?:es)?|mocktails?)$/.test(queryWords[0]);
+      if ((juice && kind==='Jugos de frutas') || (cocktail && kind==='Cócteles sin alcohol') || (!juice && !cocktail && / (?:con|y) /.test(term))) {
+        const words = queryWords.slice(juice||cocktail?1:0).filter(w=>w && !['con','y','de','del','la','en'].includes(w));
+        const keys = norm([recipe.title,...(recipe.searchAliases||[])].join(' ')).split(/[^a-z0-9]+/);
+        if (words.length && words.every(w=>keys.includes(w))) return true;
+      }
+    }
     if (/^arep(?:a|ita)s?(?:\s|$)/.test(term)) {
       const arepa = recipe.category === 'Arepas' || recipe.additionalCategories?.includes('Arepas');
       if (arepa) {

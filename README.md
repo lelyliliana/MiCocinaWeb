@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 649 recetas, 493 ingredientes y 33 técnicas. Las 1175 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 661 recetas, 493 ingredientes y 33 técnicas. Las 1187 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 649 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 281 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 19 recetas.
+Comprobación con el catálogo público de 661 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 293 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 19 recetas.
 
 ## Portada y navegación
 
@@ -185,9 +185,20 @@ Referencias culinarias para contrastar combinaciones y métodos, con cantidades 
 
 El navegador inicia la descarga del catálogo desde el encabezado. En el carrusel se da prioridad a la ficha visible. Tras una pausa de 120 ms se preparan en memoria hasta dos imágenes en la dirección de navegación, respetando el orden de los resultados filtrados. Con una conexión identificada como 3G se anticipa una sola. Si el navegador indica ahorro de datos, 2G o una conexión más lenta, se omite la precarga de imágenes. También se omite en Inicio y en pestañas ocultas. La cuadrícula conserva la carga diferida a partir de la segunda ficha. Las imágenes originales y el botón de reintento se conservan.
 
+## Jugos y cócteles sin alcohol
+
+[Ver las 15 bebidas de frutas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=jugos-y-cocteles). La categoría «Jugos y cócteles» reúne doce preparaciones nuevas y tres fichas de Navidad que conservan sus identificadores, porciones y categorías. En «Bebidas por tipo» se puede elegir entre dos grupos.
+
+- [7 jugos de frutas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=jugos). Maracuyá con naranja, mango con piña y jengibre, guayaba con fresa, lulo con piña, patilla con limón, guanábana con mandarina y el jugo festivo BEB-015.
+- [8 cócteles sin alcohol](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=cocteles-sin-alcohol). Piña colada sin alcohol, soda de mango y maracuyá, mora con mandarina, mojito de pepino, tamarindo con piña, soda de corozo con naranja, ponche de frutas BEB-012 y cóctel navideño BEB-016.
+
+Las fichas BEB-019 a BEB-030 rinden dos vasos y tienen ilustraciones propias generadas con IA. Las cantidades y los tiempos son estimaciones pendientes de prueba en cocina. Las preparaciones nuevas usan el dulzor de la fruta, sin agregar azúcar, miel ni panela. Las fichas anteriores conservan sus ingredientes opcionales. La piña colada con ron permanece como BEB-014 y se excluye de esta selección.
+
+El buscador admite «patilla» y «sandía», las dos variantes «maracuyá con naranja» y «naranja con maracuyá», y «mocktails». El grupo general de bebidas incluye 23 sin alcohol, 3 con alcohol opcional y 4 con alcohol.
+
 ## Bebidas navideñas
 
-[Ver las 18 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
+[Ver las 30 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
 
 Cuando hay un intervalo de porciones, el cálculo parte del punto medio y muestra el rendimiento original. Ambos extremos de las cantidades cambian al ajustar las porciones. La lista usa el extremo inferior y la primera opción de cada alternativa. Por defecto excluye el licor opcional. Las recetas personales editadas mantienen el formato de cantidad única y no heredan la clasificación de alcohol.
 
