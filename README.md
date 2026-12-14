@@ -6,6 +6,12 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 Aplicación unificada con 566 recetas, 475 ingredientes y 30 técnicas. Las 1071 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
+## Portada y navegación
+
+El botón «Ejecutar cocina» aparece debajo del logo y antes de la presentación y la terminal de chistes. Al entrar desde la portada o mediante un enlace de colección se registra la primera ficha. Al avanzar se añade una sola entrada para el resto del carrusel. Atrás regresa a la primera tarjeta de los resultados actuales y conserva los filtros. Desde la primera tarjeta, Atrás vuelve a la portada. En la portada se mantiene la salida normal del navegador. El botón Inicio va directamente a la portada.
+
+El historial contiene únicamente el nivel de navegación. Las posiciones y los borradores del carrusel se conservan en memoria mientras la vista siga montada. El cambio de lista reinicia el carrusel.
+
 ## Identidad visual
 
 La portada muestra [Mi Cocina con la firma de lelyliliana](marca/mi-cocina.svg). La cabecera usa el [símbolo](marca/simbolo.svg) y el [nombre](marca/nombre.svg) por separado para ajustarlos al ancho de la pantalla. Los trazos del gorro evocan el vapor y las pistas de un circuito. El diseño adapta la imagen aportada por Leli con asistencia de IA y se sirve como SVG sin fuentes externas.

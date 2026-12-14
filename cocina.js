@@ -10,7 +10,7 @@ let revisions = {}, ready = false, saving = false, loading = false, view = 'Rece
 let selectedWeek = Kitchen.weekStart(), menuDraft = {date:Kitchen.dateString(new Date()),meal:'Almuerzo',recipeId:'',servings:2};
 let bowlDraft = {title:'',ingredients:[]};
 const noteDrafts = new Map();
-const deck = createCardDeck(render);
+const deck = createCardDeck(render, recordCard);
 const toolbar = createToolbar(deck);
 const culinaryJokes = [
   'Compilo código, pero el arroz todavía está en fase de pruebas.',
@@ -23,8 +23,61 @@ const culinaryJokes = [
   'Si la receta falla, hacemos un rollback y pedimos comida.'
 ];
 let jokeNumber = 0;
+// Tres niveles como máximo: portada, primera ficha y resto del carrusel.
+// Solo se guarda el nivel en el navegador. Los filtros y borradores quedan en memoria.
+const HOME = 0, FIRST = 1, BROWSING = 2;
+let lastCard = 0, returningToFirst = false;
+const level = () => history.state?.miCocina ?? HOME;
+function openList() {
+  if (level() !== HOME) return;
+  const listURL = new URL(location.href);
+  const homeURL = new URL(listURL);
+  homeURL.searchParams.delete('coleccion');
+  homeURL.hash = '';
+  history.replaceState({miCocina: HOME},'',homeURL);
+  history.pushState({miCocina: FIRST},'',listURL);
+}
+function recordCard(position) {
+  if ($('application').hidden) return;
+  if (position > 0) {
+    lastCard = position;
+    if (level() === FIRST) history.pushState({miCocina: BROWSING},'');
+  } else if (level() === BROWSING && !returningToFirst) {
+    // También puede regresarse con Anterior o cambiando un filtro.
+    returningToFirst = true;
+    history.back();
+  }
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('popstate', event => {
+  const target = event.state?.miCocina;
+  const resetByUser = returningToFirst;
+  returningToFirst = false;
+  if (target === undefined || !catalog.recipes.length) return;
+  // Un filtro o el botón Anterior ya mostraron la primera ficha. Mantén el foco.
+  if (target === FIRST && resetByUser) {
+    if (deck.position > 0) recordCard(deck.position);
+    return;
+  }
+  // Algunos navegadores recorren el historial antes de cerrar el diálogo nativo.
+  const modal = document.activeElement?.closest('dialog[open]') || document.querySelector('dialog[open]');
+  if (modal && !$('application').hidden && target < (deck.position ? BROWSING : FIRST)) {
+    if (modal.requestClose) modal.requestClose();
+    else if (modal.dispatchEvent(new Event('cancel',{cancelable:true}))) modal.close();
+    history.forward();
+    return;
+  }
+  $('sections').setAttribute('aria-expanded','false');
+  if (target === HOME) { showHome(); return; }
+  $('welcome').hidden = true;
+  $('application').hidden = false;
+  deck.goTo(target === BROWSING ? lastCard : 0);
+  window.scrollTo(0,0);
+  $('results').focus({preventScroll:true});
+});
 function enterApp(target) {
   if (!catalog.recipes.length || !tabs.includes(target)) return;
+  openList();
   $('welcome').hidden = true; $('application').hidden = false; navigate(target);
   window.scrollTo(0,0); $('results').focus({preventScroll:true});
 }
@@ -924,6 +977,10 @@ function bowlsView(parent) {
   },{label:'Mis bowls'});
 }
 function render() {
+  drawView();
+  if (level() === BROWSING && !deck.position) recordCard(0);
+}
+function drawView() {
   const open = new Set([...document.querySelectorAll('#results details[open][data-key]')].map(node => node.dataset.key));
   const parent = $('results'); parent.replaceChildren(); parent.setAttribute('aria-busy','false'); $('nav').replaceChildren();
   $('reload').parentElement.querySelector('.new-recipe')?.remove();
@@ -1012,6 +1069,10 @@ async function init() {
       if (categoryLinks.has(initialCollection)) $('category').value = categoryLinks.get(initialCollection);
       else $('search').value = collections.get(initialCollection);
       initialCollection=null;
+      openList();
+      $('welcome').hidden=true;
+      $('application').hidden=false;
+    } else if (level() !== HOME) {
       $('welcome').hidden=true;
       $('application').hidden=false;
     }
@@ -1033,7 +1094,16 @@ $('reload').onclick = async () => {
 };
 $('close-detail').onclick = () => $('detail').close();
 $('closeRecipeEditor').onclick = () => { if (!saving) $('recipeEditor').close(); };
-$('backHome').onclick = showHome;
+$('backHome').onclick = () => {
+  const depth = level();
+  if (depth > HOME) history.go(-depth);
+  else showHome();
+};
+document.querySelector('.skip').onclick = event => {
+  event.preventDefault();
+  const target = $('application').hidden ? $('startCooking') : $('results');
+  target.focus();
+};
 $('backToTop').onclick = returnToHeader;
 new IntersectionObserver(([entry]) => {
   $('backToTop').hidden = $('application').hidden || entry.isIntersecting || entry.boundingClientRect.bottom > 0;

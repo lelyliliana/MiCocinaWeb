@@ -365,11 +365,15 @@ function createToolbar(deck) {
 }
 
 // Shared by the personal and family clients. Only the active card is mounted.
-function createCardDeck(refresh) {
+function createCardDeck(refresh, onMove = () => {}) {
   const compact = matchMedia('screen and (max-width: 1100px), screen and (any-pointer: coarse) and (max-width: 1440px), screen and (pointer: coarse)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0, prepareTimer;
-  const reset = (start = 0) => { index = start; };
+  let index = 0, prepareTimer, jump;
+  // Reutiliza la tarjeta montada y sus borradores al navegar con Atrás o Adelante.
+  function goTo(position) {
+    if (compact.matches && jump) jump(position);
+  }
+  const reset = (start = 0) => { index = start; jump = null; };
   let onLayout = () => {};
   compact.addEventListener('change', () => {
     onLayout();
@@ -449,7 +453,7 @@ function createCardDeck(refresh) {
         if (stage.isConnected) options.prepare(rows,index,direction);
       },120);
     }
-    function move(target) {
+    function move(target, fromHistory = false) {
       if (target < 0 || target >= rows.length || target === index) return;
       const inputs = stage.querySelectorAll('input');
       drafts.set(rows[index],{
@@ -460,6 +464,7 @@ function createCardDeck(refresh) {
       const direction = Math.sign(target-index);
       index = target;
       display(direction);
+      if (!fromHistory) onMove(index);
       if (focus && (!group.contains(document.activeElement) || document.activeElement.disabled)) {
         stage.focus({preventScroll:true});
       }
@@ -475,9 +480,12 @@ function createCardDeck(refresh) {
     });
     if (rows.length > 1) enableCardSwipe(stage,delta => move(index+delta),reduced);
     index = Math.max(0,Math.min(index,rows.length-1));
+    jump = position => {
+      if (stage.isConnected) move(Math.min(position, rows.length-1),true);
+    };
     display(0);
   }
-  return {show,reset,onLayout(fn){onLayout=fn;},get compact(){return compact.matches;}};
+  return {show,reset,goTo,get position(){return compact.matches ? index : 0;},onLayout(fn){onLayout=fn;},get compact(){return compact.matches;}};
 }
 
 function enableCardSwipe(stage,advance,reduced) {

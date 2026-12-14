@@ -7,7 +7,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="marca/icono-180.png">
   <link rel="manifest" href="mi-cocina.webmanifest">
   <link rel="preload" as="fetch" href="catalogo.json?v=cubitos1" crossorigin>
-  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=marca1">
+  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=navegacion1">
 </head>
 <body>
   <a class="skip" href="#results">Ir al contenido</a>
@@ -15,9 +15,9 @@
     <section id="welcome" class="welcome" aria-label="Bienvenida a Mi Cocina">
 <div class="welcome-top"><span class="repo-badge">● ~/lelyliliana/mi-cocina</span><span class="private-badge">modo invitado</span></div>
 <h1><img class="brand-logo" src="marca/mi-cocina.svg" width="980" height="1100" fetchpriority="high" alt="Mi Cocina by lelyliliana"></h1>
+<button type="button" class="welcome-primary" id="startCooking" data-open-view="Recetas" disabled>&gt;_ Ejecutar cocina()</button>
 <p class="welcome-description">No soy chef. Soy ingeniera de sistemas. Pero si la cocina tiene instrucciones, por algo se empieza.</p>
 <section class="console" aria-label="Terminal culinaria"><div class="console-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>status_culinario.log</span><button type="button" id="reloadJoke" aria-label="Mostrar otro mensaje divertido">↻ reload()</button></div><p class="console-message"><span class="console-prompt" aria-hidden="true">&gt; </span><span id="jokeText" aria-live="polite">Compilo código, pero el arroz todavía está en fase de pruebas.</span></p></section>
-<button type="button" class="welcome-primary" id="startCooking" data-open-view="Recetas" disabled>&gt;_ Ejecutar cocina()</button>
 <div class="quick-grid" aria-label="Accesos rápidos">
 <button type="button" data-open-view="Recetas" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/></svg><span>Mis algoritmos</span><small>Recetas</small></button>
 <button type="button" data-open-view="Ingredientes" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Zm4 0 4-6m6 6-4-6M9 12v5m6-5v5"/></svg><span>Dependencias</span><small>Ingredientes</small></button>
@@ -73,8 +73,8 @@
 </dialog>
   <dialog id="detail"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
   <dialog id="recipeEditor" aria-labelledby="recipeEditorTitle"><button type="button" id="closeRecipeEditor" class="secondary">Cerrar editor</button><div id="recipeEditorContent"></div></dialog>
-  <script src="logica.js?v=fichas1"></script>
-  <script src="cocina.js?v=cubitos1"></script>
+  <script src="logica.js?v=navegacion1"></script>
+  <script src="cocina.js?v=navegacion1"></script>
 </body>
 </html>
 
