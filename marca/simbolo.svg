@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="320 88 614 782" role="img" aria-label="Mi Cocina">
+<title>Mi Cocina</title>
+<g fill="#173d2c">
+  <path fill="#c95b35" d="M451 505V421a120 120 0 0 1 52-234 132 132 0 0 1 248 0 120 120 0 0 1 52 234v84Z"/>
+  <g fill="none" stroke="#173d2c" stroke-width="27">
+    <path d="M569 537v-63c0-83-55-58-64-121M618 537c0-79-24-107 12-165 19-31 24-64 8-102M663 537v-62c0-81 72-64 85-122"/>
+    <g fill="#ce6136" stroke-width="21">
+      <circle cx="498" cy="324" r="29"/>
+      <circle cx="627" cy="239" r="29"/>
+      <circle cx="756" cy="324" r="29"/>
+    </g>
+  </g>
+  <rect x="394" y="524" width="466" height="57" rx="28.5"/>
+  <path d="M416 600h422v32l48-16a27 27 0 0 1 17 52l-65 22v80a87 87 0 0 1-87 87H503a87 87 0 0 1-87-87v-80l-65-22a27 27 0 0 1 17-52l48 16Z"/>
+  <path d="M627 600v127" fill="none" stroke="#d56132" stroke-width="28"/>
+  <circle cx="627" cy="759" r="32.5" fill="none" stroke="#d56132" stroke-width="25"/>
+</g>
+</svg>

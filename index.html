@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="marca/icono.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="marca/icono-180.png">
+  <link rel="manifest" href="mi-cocina.webmanifest">
   <link rel="preload" as="fetch" href="catalogo.json?v=cubitos1" crossorigin>
-  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=20261213b">
+  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=marca1">
 </head>
 <body>
   <a class="skip" href="#results">Ir al contenido</a>
   <main>
     <section id="welcome" class="welcome" aria-label="Bienvenida a Mi Cocina">
 <div class="welcome-top"><span class="repo-badge">● ~/lelyliliana/mi-cocina</span><span class="private-badge">modo invitado</span></div>
-<div class="chef-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34v-9c-6 0-9-5-7-10 2-5 8-6 12-3 1-6 10-7 13-1 5-2 10 1 10 6s-3 8-8 8v9H14Z"/><path d="M14 40h20v-6H14M20 26v4m8-4v4"/><path d="m9 39-3 2m33-2 3 2"/></svg></div>
-<h1>Mi Cocina</h1><p class="signature">by lelyliliana</p>
+<h1><img class="brand-logo" src="marca/mi-cocina.svg" width="980" height="1100" fetchpriority="high" alt="Mi Cocina by lelyliliana"></h1>
 <p class="welcome-description">No soy chef. Soy ingeniera de sistemas. Pero si la cocina tiene instrucciones, por algo se empieza.</p>
 <section class="console" aria-label="Terminal culinaria"><div class="console-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>status_culinario.log</span><button type="button" id="reloadJoke" aria-label="Mostrar otro mensaje divertido">↻ reload()</button></div><p class="console-message"><span class="console-prompt" aria-hidden="true">&gt; </span><span id="jokeText" aria-live="polite">Compilo código, pero el arroz todavía está en fase de pruebas.</span></p></section>
 <button type="button" class="welcome-primary" id="startCooking" data-open-view="Recetas" disabled>&gt;_ Ejecutar cocina()</button>
@@ -28,7 +30,7 @@
 <div class="cuenta"><span class="identidad">Explora sin iniciar sesión</span><button type="button" class="acceso secondary">Entrar con Google</button></div><p class="welcome-footer">Hecho con <strong>♥</strong>, lógica y una sana dosis de improvisación · lelyliliana</p>
 </section>
     <div id="application" hidden>
-    <header id="appHeader" class="hero"><div><button type="button" id="backHome" class="app-home-button">← Inicio</button><div class="eyebrow">Recetario</div><span class="app-signature">by lelyliliana</span><h1 id="appHeading" tabindex="-1">Mi Cocina</h1><p class="subtitle">Recetas para disfrutar, ingredientes para conocer y un espacio para organizar lo que cocinas.</p></div><svg class="hero-art" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="83" fill="#fffaf0"/><circle cx="90" cy="90" r="62" fill="#e6e9c9" stroke="#bfc69a" stroke-width="2"/><path d="M45 98Q35 48 91 42Q98 80 45 98" fill="#63854b"/><path d="M76 112Q75 48 130 54Q137 102 76 112" fill="#88a75c"/><path d="M48 100L89 49M78 111L124 61" stroke="#426044" stroke-width="3" fill="none"/><circle cx="108" cy="113" r="21" fill="#cb6847"/><circle cx="108" cy="113" r="14" fill="#e88d68"/><path d="M104 94l4 8 10-4-5 8-10 1-6-8z" fill="#527a43"/><circle cx="65" cy="124" r="15" fill="#eac26d"/><path d="M64 114v20m-10-10h20" stroke="#fff4cd" stroke-width="2"/></svg>
+    <header id="appHeader" class="hero"><div><button type="button" id="backHome" class="app-home-button">← Inicio</button><div class="eyebrow">Recetario</div><span class="app-signature">by lelyliliana</span><h1 id="appHeading" tabindex="-1"><img class="brand-name" src="marca/nombre.svg" width="972" height="190" alt="Mi Cocina"></h1><p class="subtitle">Recetas para disfrutar, ingredientes para conocer y un espacio para organizar lo que cocinas.</p></div><img class="hero-art" src="marca/simbolo.svg" width="614" height="782" alt="">
       <button type="button" id="sections" aria-controls="sectionsPanel" aria-expanded="false">Recetas</button>
     </header>
     <div class="cuenta"><span class="identidad">Explora sin iniciar sesión</span><button type="button" class="acceso secondary">Entrar con Google</button></div><p id="preview-notice" class="notice" hidden></p>
