@@ -1334,6 +1334,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['quibbe','Quibbe costeño'], ['quibbes','Quibbe costeño'], ['kibbe','Quibbe costeño'], ['kibbeh','Quibbe costeño'],
   ['tortillas-de-trigo','Tortillas grandes de trigo para burritos'], ['burrito-costeno','Burrito costeño'],
   ['vinagres','Vinagres artesanales'], ['encurtidos','Encurtidos'], ['untables','Para untar'], ['aji-con-suero','Ají picante con suero'],
   // Los enlaces anteriores de arepas abren búsquedas sin añadir opciones al selector.
@@ -1362,7 +1363,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=burritos1');
+    const response = await fetch('catalogo.json?v=quibbe1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 709 recetas, 500 ingredientes y 36 técnicas. Las 1245 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 710 recetas, 501 ingredientes y 36 técnicas. Las 1247 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 709 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 305 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 20 recetas.
+Comprobación con el catálogo público de 710 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 305 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 21 recetas.
 
 ## Portada y navegación
 
@@ -66,7 +66,7 @@ Se preparan lotes pequeños para refrigerar a 4 °C o menos. Los plazos de consu
 
 ## Sabores de mi tierra
 
-[Ver las 62 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+[Ver las 63 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
 
 - [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
 - [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.
@@ -95,7 +95,11 @@ Referencias de preparación y seguridad
 
 ### [Fritos costeños](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=fritos)
 
-Se incorporan 16 recetas, el chopo verde, una técnica de armado y 18 ilustraciones generadas con IA. Las cantidades y los tiempos son orientativos y están pendientes de prueba en cocina. El aceite para freír se calcula por olla y se mantiene al cambiar el número de unidades. El aceite para guisar y amasar sí cambia con la cantidad.
+[Quibbe costeño frito](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=quibbe) · FRI-017. Rinde 12 unidades con cubierta de trigo bulgur fino y res, rellenas de carne, cebolla morada y hierbabuena. La ficha y el ingrediente tienen ilustraciones propias generadas con IA. El buscador admite quibbe, quibe, kibbe y kibbeh. Contiene trigo y gluten. El aceite de fritura se mantiene por olla. Rendimiento y tiempos estimados, pendientes de prueba en cocina.
+
+Adaptación doméstica del quibbeh de Barranquilla de [Atlántico sabe rico](https://www.atlantico.gov.co/images/stories/capital/Adultos/PalabrasMayores/atlanticosaberico82-192.pdf#page=68), con bulgur precocido, aceite para el guiso y una mezcla sencilla de especias. [Temperaturas internas de cocción](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+
+La primera entrega incorporó 16 recetas, el chopo verde, una técnica de armado y 18 ilustraciones generadas con IA. Las cantidades y los tiempos son orientativos y están pendientes de prueba en cocina. El aceite para freír se calcula por olla y se mantiene al cambiar el número de unidades. El aceite para guisar y amasar sí cambia con la cantidad.
 
 - [Carimañolas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=carimanolas) con carne o queso y [papas rellenas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=papas-rellenas) con carne o pollo. La búsqueda también acepta carinañolas.
 - [Patacones con calducho](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=patacones). La receta familiar de doble fritura se adapta al plátano, el chopo y el guineo verde. El calducho lleva agua, ajo, cebolla morada, sal y vinagre o limón. La elección cambia la ficha y sus faltantes. El menú semanal usa vinagre y los filtros de alérgenos consideran las dos opciones. Se conserva aparte AIR-046, en freidora de aire.
