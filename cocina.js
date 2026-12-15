@@ -1334,6 +1334,15 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ["antojos-cremosos","Antojos cremosos"],
+  ["dulces-cremosos","Antojos cremosos"],
+  ["bebidas-cremosas","Bebidas cremosas"],
+  ["untables-dulces","Untables dulces"],
+  ["mousse-de-aguacate","Mousse de chocolate y aguacate"],
+  ["arequipe-de-coco","Arequipe de coco y panela"],
+  ["arroz-con-leche-vegetal","Arroz con leche de coco, almendras y dátiles"],
+  ["horchata","Horchata de arroz y almendras con canela"],
+  ["trufas-de-datiles","Trufas de dátiles y cacao con dos coberturas"],
   ['lechona','Lechona rellena casera en molde'],
   ["especial-arabe","Sabores árabes"],
   ["mujadara","Arroz con lentejas y cebolla dorada (mujadara)"],
@@ -1374,7 +1383,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=lechona1');
+    const response = await fetch('catalogo.json?v=antojos42');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

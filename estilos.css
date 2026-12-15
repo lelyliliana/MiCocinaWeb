@@ -290,3 +290,6 @@ body:has(#exclusionDialog[open]){overflow:hidden}
  .exclusion-actions{padding-block:2px}
  #exclusionDialog{max-height:98dvh;overflow-y:auto}
 }
+
+/* Mantener la entrada de consultas con espacios al reemplazar una selección. */
+#filters #search { font-family: Arial, sans-serif }

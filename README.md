@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 758 recetas, 511 ingredientes y 36 técnicas. Las 1305 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 800 recetas, 517 ingredientes y 36 técnicas. Las 1353 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,19 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 758 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 312 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+Comprobación con el catálogo público de 800 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 343 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+
+## Antojos cremosos
+
+[Las 42 recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=antojos-cremosos) · [10 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas-cremosas) · [7 untables](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=untables-dulces) · [Mousse de chocolate y aguacate](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=mousse-de-aguacate) · [Arroz con leche vegetal](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroz-con-leche-vegetal)
+
+DUL-001 a DUL-042 son adaptaciones caseras de una selección de 45 ideas. Se conservaron las fichas existentes AIR-051 y BIZ-004 para las galletas de avena con banano y el bizcocho de taza. DUL-027 reúne las bolitas y las trufas de dátiles con dos coberturas. Las porciones, los tiempos y las cantidades son estimaciones pendientes de prueba en cocina.
+
+Las categorías principales son Postres (15), Bebidas (10), Conservas y untables (7), Meriendas (4), Desayunos (3), Repostería (2) y Bases (1). Las categorías secundarias reutilizan las mismas fichas. Se añadieron avellanas, agar-agar, arroz soplado, té negro, bebida de avena y cardamomo. Cada receta e ingrediente nuevo tiene su propia ilustración generada con IA en WebP dentro de SVG.
+
+Se adaptaron las cantidades de endulzantes y se reemplazaron los jarabes por fruta, dátiles, panela o azúcar según el plato. La colección no garantiza ausencia de azúcares ni de alérgenos. El filtro «Azúcares» incluye azúcar común y de coco. La panela y el dátil se seleccionan por separado. Revisar las etiquetas de panes, bebidas vegetales y cacao. Las fichas con mantequillas de maní y almendras o crema de coco enlazan las bases caseras y el filtro incorpora sus ingredientes.
+
+Referencias para la cocción y el enfriado · [Temperatura de las preparaciones con huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [enfriamiento del arroz](https://www.food.gov.uk/print/pdf/node/4286#page=2).
 
 ## Lechona casera
 
@@ -77,7 +89,7 @@ El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en p
 
 ## Conservas y untables
 
-[Ver las 15 preparaciones de nevera](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=conservas). Las fichas CON-001 a CON-015 tienen ilustración individual, cantidades ajustables y un enlace a una técnica común de refrigeración. El selector de categorías mantiene las subsecciones exclusivamente para bebidas.
+[Ver las 23 conservas y preparaciones para untar](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=conservas). Las fichas CON-001 a CON-015 tienen ilustración individual, cantidades ajustables y un enlace a una técnica común de refrigeración. El selector de categorías mantiene las subsecciones exclusivamente para bebidas.
 
 - [Ají con suero costeño](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=aji-con-suero). Salsa fresca con suero de leche pasteurizada, preparada aparte del vinagre de ají. Se indica el alérgeno leche.
 - [Encurtidos y picadillos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=encurtidos). Cebolla morada, pepino con eneldo, verduras mixtas, ajos laminados, picadillo con ají dulce y pepino agridulce con mostaza.
@@ -311,11 +323,11 @@ Referencias de consulta
 
 Las fichas BEB-019 a BEB-030 rinden dos vasos y tienen ilustraciones propias generadas con IA. Las cantidades y los tiempos son estimaciones pendientes de prueba en cocina. Las preparaciones nuevas usan el dulzor de la fruta, sin agregar azúcar, miel ni panela. Las fichas anteriores conservan sus ingredientes opcionales. La piña colada con ron permanece como BEB-014 y se excluye de esta selección.
 
-El buscador admite «patilla» y «sandía», las dos variantes «maracuyá con naranja» y «naranja con maracuyá», y «mocktails». El grupo general de bebidas incluye 23 sin alcohol, 3 con alcohol opcional y 14 con alcohol.
+El buscador admite «patilla» y «sandía», las dos variantes «maracuyá con naranja» y «naranja con maracuyá», y «mocktails». El grupo general de bebidas incluye 33 sin alcohol, 3 con alcohol opcional y 14 con alcohol.
 
 ## Bebidas navideñas
 
-[Ver las 40 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
+[Ver las 50 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
 
 Cuando hay un intervalo de porciones, el cálculo parte del punto medio y muestra el rendimiento original. Ambos extremos de las cantidades cambian al ajustar las porciones. La lista usa el extremo inferior y la primera opción de cada alternativa. Por defecto excluye el licor opcional. Las recetas personales editadas mantienen el formato de cantidad única y no heredan la clasificación de alcohol.
 
