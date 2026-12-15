@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 757 recetas, 509 ingredientes y 36 técnicas. Las 1302 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 758 recetas, 511 ingredientes y 36 técnicas. Las 1305 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,15 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 757 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 312 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+Comprobación con el catálogo público de 758 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 312 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+
+## Lechona casera
+
+[Lechona rellena casera en molde](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=lechona) · COL-001 · Almuerzos y cenas.
+
+La adaptación para seis porciones usa bondiola, arroz, arveja amarilla entera y una pieza de cuero que cubre el relleno. El molde metálico evita la costura y permite usar el horno de casa. La ficha explica cómo cambiar de molde según las porciones. Tiempos y rendimiento estimados, pendientes de prueba en cocina. Se sumaron dos ingredientes al diccionario y tres ilustraciones generadas con IA en WebP dentro de SVG.
+
+Referencias de preparación y temperatura interna · [Fedearroz](https://fedearroz.com.co/es/cereal-milenario/recetas/cojin-de-lechona/), [Porkcolombia](https://comemascarnedecerdo.co/recetas/lechona-casera/) y [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
 
 ## Sabores árabes
 

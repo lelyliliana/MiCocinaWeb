@@ -1334,6 +1334,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['lechona','Lechona rellena casera en molde'],
   ["especial-arabe","Sabores árabes"],
   ["mujadara","Arroz con lentejas y cebolla dorada (mujadara)"],
   ["hojas-de-parra","Hojas de parra rellenas de carne y arroz (warak enab)"],
@@ -1373,7 +1374,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=arabe7');
+    const response = await fetch('catalogo.json?v=lechona1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
