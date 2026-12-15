@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 710 recetas, 501 ingredientes y 36 técnicas. Las 1247 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 750 recetas, 506 ingredientes y 36 técnicas. Las 1292 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,23 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 710 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 305 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 21 recetas.
+Comprobación con el catálogo público de 750 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 316 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 21 recetas.
+
+## Ensaladas para variar y comida árabe
+
+[40 ensaladas nuevas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=ensaladas-para-variar) · [99 ensaladas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=ensaladas) · [Comida árabe](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=comida-arabe)
+
+ENS-062 a ENS-101 son 40 preparaciones para cuatro porciones ajustables. Hay opciones con frutas, legumbres, verduras asadas, pollo, camarones y pasta. Se especifica el peso de los alimentos cocidos cuando la receta parte de ellos. Los tiempos y rendimientos son estimados y están pendientes de prueba en cocina.
+
+Comida árabe reúne el [tabulé](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tabule), el [fattoush](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=fattoush), el pepino con yogur, la balela, la papa con limón y el repollo con menta. Estas seis fichas aparecen también en Ensaladas. El quibbe FRI-017 conserva Fritos como categoría principal. Se comparte cada ficha sin duplicar sus cantidades, favoritos ni identificadores. Las 16 ensaladas en frasco permanecen en su categoría.
+
+El diccionario incorpora pan pita de trigo, zumaque molido, rábano rojo, dátil sin hueso y alga wakame seca. Las 45 ilustraciones nuevas se generaron con IA y se sirven en WebP dentro de SVG. Los filtros usan los ingredientes registrados. Conviene revisar la etiqueta de cada producto, en especial panes, salsas y conservas.
+
+### Referencias culinarias y de manipulación
+
+- [Tabulé](https://feelgoodfoodie.net/recipe/traditional-lebanese-tabbouleh-salad/), [fattoush](https://feelgoodfoodie.net/recipe/lebanese-fattoush-salad/) y [pepino con yogur](https://feelgoodfoodie.net/recipe/cucumber-yogurt-sauce/), Feel Good Foodie.
+- [Balela](https://www.themediterraneandish.com/balela-salad-recipe/), The Mediterranean Dish. [Sunomono](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/), Just One Cookbook.
+- [Productos frescos](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely), FDA. [Yuca de mesa](https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava), FSANZ. [Cocción de legumbres](https://reallifegoodfood.umn.edu/kitchen-skills-and-tips/preparing-dried-beans-and-peas), Universidad de Minnesota.
 
 ## Portada y navegación
 

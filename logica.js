@@ -90,6 +90,15 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    // El bulgur también se llama «trigo para quibbe». Buscar el plato por sí solo
+    // no debe devolver todas las recetas que usen ese grano.
+    if (/^(?:quibbe|quibe|kibbe|kibe|quibbeh|kibbeh)s?$/.test(term)) {
+      const names = norm([recipe.title, ...(recipe.searchAliases || [])].join(' ')).split(/[^a-z0-9]+/);
+      return names.includes(term) || names.includes(term.replace(/s$/,''));
+    }
+    if (term === 'pita') {
+      return /\bpita\b/.test(norm([recipe.title, ...(recipe.searchAliases || []), ...recipe.ingredients.map(i=>i.name)].join(' ')));
+    }
     if (!recipe.personal && recipe.category === 'Conservas y untables') {
       if (/^untables?$/.test(term)) return recipe.searchAliases?.includes('para untar') || false;
       if (/^vinagres? (?:artesanal(?:es)?|caseros?)$/.test(term)) return recipe.searchAliases?.includes('vinagre artesanal') || false;
