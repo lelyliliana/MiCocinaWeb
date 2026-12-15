@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 698 recetas, 499 ingredientes y 35 técnicas. Las 1232 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 709 recetas, 500 ingredientes y 36 técnicas. Las 1245 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 698 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 305 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 20 recetas.
+Comprobación con el catálogo público de 709 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 305 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 20 recetas.
 
 ## Portada y navegación
 
@@ -155,6 +155,21 @@ Referencias de cocina y conservación
 - [Natilla de panela](https://www.mycolombianrecipes.com/natilla-tradicional-colombiana-colombian-christmas-sweet-custard/)
 - [FoodSafety.gov, temperaturas internas y reposo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 - [FoodSafety.gov, manipulación y conservación en frío](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety)
+
+## Burritos
+
+[Ver los 10 burritos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=burritos) · [Burrito costeño](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=burrito-costeno) · [Tortillas de trigo](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tortillas-de-trigo)
+
+Las recetas BUR-001 a BUR-010 rinden cuatro burritos grandes. Se preparan con carne molida y cheddar, pollo desmechado, carne asada y fríjoles negros, cerdo y piña, camarones, verduras y fríjoles rojos, huevo y tocineta, pollo y aguacate, carne gratinada o carne desmechada con maduro y queso costeño. La de desayuno también aparece en Desayunos. Las demás se comparten con Almuerzos y cenas. Tacos y Burritos conservan categorías independientes.
+
+La tortilla de trigo es el ingrediente 500. Cada burrito enlaza a BAS-003 en Bases, con cuatro tortillas de 28 a 30 cm. La lista de compras usa las tortillas como unidades y la ficha de la masa calcula sus ingredientes por separado. La exclusión de ingredientes sí recorre la receta base. Se identifican trigo y gluten en las once fichas nuevas. Si compras tortillas empacadas, revisa además la etiqueta.
+
+La técnica de armado ilustra cuatro acciones. Cubre el relleno, dobla los lados, enrolla y deja el cierre hacia abajo. Se añaden doce ilustraciones culinarias generadas con IA y un diagrama de elaboración propia. Recetas caseras adaptadas con asistencia de IA. Los tiempos, cantidades y rendimientos son orientativos y están pendientes de prueba en cocina.
+
+### Referencias
+
+- [King Arthur Baking, tortillas de harina de trigo](https://www.kingarthurbaking.com/recipes/flour-tortillas-recipe) y [Mission Foods, plegado de burritos](https://www.missionfoods.com/recipes/high-protein-breakfast-burritos/).
+- [FoodSafety.gov, temperaturas internas de cocción](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [FDA, manipulación de harina cruda](https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know).
 
 ## Tacos
 

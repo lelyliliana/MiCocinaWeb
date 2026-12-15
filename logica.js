@@ -94,6 +94,16 @@ const Kitchen = (() => {
       if (/^untables?$/.test(term)) return recipe.searchAliases?.includes('para untar') || false;
       if (/^vinagres? (?:artesanal(?:es)?|caseros?)$/.test(term)) return recipe.searchAliases?.includes('vinagre artesanal') || false;
     }
+    if (/^burritos?(?:\s|$)/.test(term)) {
+      const burrito = recipe.category==='Burritos' || recipe.additionalCategories?.includes('Burritos');
+      if (/^burritos?$/.test(term)) return !!burrito;
+      if (burrito) {
+        const root = w => w.replace(/^frijoles$/,'frijol').replace(/^camarones$/,'camaron').replace(/^(gratinado|vegetariano|costeno|mexicano|negro|rojo|desmechado|desmechada)s$/,'$1');
+        const keys = norm([recipe.title,...(recipe.searchAliases||[]),...recipe.ingredients.map(i=>i.name)].join(' ')).split(/[^a-z0-9]+/).map(root);
+        const words = term.split(/\s+/).slice(1).filter(w=>!['a','la','al','de','del','con','y','en'].includes(w)).map(root);
+        return words.every(w=>keys.includes(w));
+      }
+    }
     if (/^pescados?$/.test(term) && (recipe.category==='Pescados' || recipe.additionalCategories?.includes('Pescados'))) return true;
     if (/^vinos?(?: artesanal(?:es)?| caseros?)?$/.test(term)) return recipe.category==='Vinos artesanales';
     if (/^vinos?\s/.test(term) && recipe.category==='Vinos artesanales') {
@@ -283,7 +293,8 @@ function howToMake(id,parent,recipeId) {
   const ingredient = byId.get(id);
   const linked = recipeId || ingredient?.recipeId || catalog.recipes.find(r=>r.component===id)?.id;
   if (!linked || !recipeById.has(linked) || !allowedSuggestion(recipeById.get(linked))) return;
-  const label = id==='tortilla-de-maiz' ? 'Cómo hacer las tortillas'
+  const label = id==='tortilla-de-trigo' ? 'Cómo hacer las tortillas de trigo'
+    : id==='tortilla-de-maiz' ? 'Cómo hacer las tortillas'
     : ingredient?.recipeId ? 'Cómo hacer el '+ingredient.name
     : id==='guacamole' ? 'Cómo hacer guacamole' : 'Ver preparación';
   button(label,parent,()=>showRecipe(linked),{link:true});
