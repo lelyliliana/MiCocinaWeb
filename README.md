@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 750 recetas, 506 ingredientes y 36 técnicas. Las 1292 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 757 recetas, 509 ingredientes y 36 técnicas. Las 1302 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,28 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 750 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 316 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 21 recetas.
+Comprobación con el catálogo público de 757 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 312 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+
+## Sabores árabes
+
+[Las siete recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=especial-arabe) · [Las 14 recetas de Comida árabe](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=comida-arabe)
+
+- [Arroz con lentejas y cebolla dorada (mujadara)](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=mujadara)
+- [Hojas de parra rellenas de carne y arroz (warak enab)](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=hojas-de-parra)
+- [Falafel de garbanzos con perejil y cilantro](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=falafel)
+- [Shawarma de pollo en pan pita con salsa de yogur](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=shawarma)
+- [Hummus cremoso de garbanzos y tahini](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=hummus)
+- [Berenjenas al horno con carne y piñones (sheikh el mahshi)](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=berenjenas-arabes)
+- [Pan pita casero (pan árabe)](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pan-pita)
+
+ARA-001 a ARA-007 son adaptaciones caseras con porciones y tiempos estimados, pendientes de prueba en cocina. Las fichas comparten sus identificadores con las categorías secundarias. El pan pita se enlaza desde el fattoush y el shawarma. El hummus se enlaza desde las cuatro fichas que lo usan. Las exclusiones consideran los ingredientes de esas preparaciones caseras. El hummus con tahini contiene ajonjolí. Para productos comprados hay que revisar la etiqueta.
+
+El diccionario incorpora garbanzos secos, hojas de parra en salmuera y levadura seca instantánea. Se añadieron diez ilustraciones generadas con IA y optimizadas en WebP dentro de SVG.
+
+Referencias culinarias y de cocción consultadas para las adaptaciones
+
+- Feel Good Foodie · [Mujadara](https://feelgoodfoodie.net/recipe/mujadara/), [hojas de parra](https://feelgoodfoodie.net/recipe/lebanese-stuffed-grape-leaves/), [shawarma](https://feelgoodfoodie.net/recipe/chicken-shawarma/) y [hummus](https://feelgoodfoodie.net/recipe/best-hummus/).
+- [Falafel](https://www.themediterraneandish.com/how-to-make-falafel/) · [Berenjenas](https://shitayib.com/recipe/sheikh-mahshi-en?lang=en) · [Pan pita](https://www.kingarthurbaking.com/recipes/golden-pita-bread-recipe) · [Temperaturas internas de cocción](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
 
 ## Ensaladas para variar y comida árabe
 
@@ -24,7 +45,7 @@ Comprobación con el catálogo público de 750 recetas sin otros filtros. Al exc
 
 ENS-062 a ENS-101 son 40 preparaciones para cuatro porciones ajustables. Hay opciones con frutas, legumbres, verduras asadas, pollo, camarones y pasta. Se especifica el peso de los alimentos cocidos cuando la receta parte de ellos. Los tiempos y rendimientos son estimados y están pendientes de prueba en cocina.
 
-Comida árabe reúne el [tabulé](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tabule), el [fattoush](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=fattoush), el pepino con yogur, la balela, la papa con limón y el repollo con menta. Estas seis fichas aparecen también en Ensaladas. El quibbe FRI-017 conserva Fritos como categoría principal. Se comparte cada ficha sin duplicar sus cantidades, favoritos ni identificadores. Las 16 ensaladas en frasco permanecen en su categoría.
+La primera selección de Comida árabe reúne el [tabulé](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tabule), el [fattoush](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=fattoush), el pepino con yogur, la balela, la papa con limón y el repollo con menta. Estas seis fichas aparecen también en Ensaladas. El quibbe FRI-017 conserva Fritos como categoría principal. Se comparte cada ficha sin duplicar sus cantidades, favoritos ni identificadores. Las 16 ensaladas en frasco permanecen en su categoría.
 
 El diccionario incorpora pan pita de trigo, zumaque molido, rábano rojo, dátil sin hueso y alga wakame seca. Las 45 ilustraciones nuevas se generaron con IA y se sirven en WebP dentro de SVG. Los filtros usan los ingredientes registrados. Conviene revisar la etiqueta de cada producto, en especial panes, salsas y conservas.
 
@@ -302,7 +323,7 @@ Las recetas no se han probado en cocina. Referencias de FoodSafety.gov para [tem
 
 ## Arroces
 
-[Ver los 12 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La selección inicial incluía 17 platos de carnes y aves, 10 arroces, 10 ensaladas y 16 bebidas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
+[Ver los 13 arroces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=arroces). La selección inicial incluía 17 platos de carnes y aves, 10 arroces, 10 ensaladas y 16 bebidas. ARR-001 es la receta número 500. Se añadieron seis ingredientes y 16 ilustraciones generadas con IA.
 
 Los enlaces entre platos son sugerencias independientes, respetan el filtro de alérgenos y no se suman a las compras. Los arroces enlazan con la técnica de enfriamiento y conservación. El arroz blanco se mide crudo. Los intervalos de 6 a 8, 8 a 10 y 20 a 25 usan 7, 9 y 22 porciones como base. Los tiempos son orientativos y las recetas no se han probado en cocina.
 

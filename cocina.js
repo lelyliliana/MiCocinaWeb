@@ -1334,6 +1334,14 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ["especial-arabe","Sabores árabes"],
+  ["mujadara","Arroz con lentejas y cebolla dorada (mujadara)"],
+  ["hojas-de-parra","Hojas de parra rellenas de carne y arroz (warak enab)"],
+  ["falafel","Falafel de garbanzos con perejil y cilantro"],
+  ["shawarma","Shawarma de pollo en pan pita con salsa de yogur"],
+  ["hummus","Hummus cremoso de garbanzos y tahini"],
+  ["berenjenas-arabes","Berenjenas al horno con carne y piñones (sheikh el mahshi)"],
+  ["pan-pita","Pan pita casero (pan árabe)"],
   ['ensaladas-para-variar','Ensaladas para variar'], ['tabule','Tabulé de perejil'], ['fattoush','Fattoush'],
   ['quibbe','Quibbe costeño'], ['quibbes','Quibbe costeño'], ['kibbe','Quibbe costeño'], ['kibbeh','Quibbe costeño'],
   ['tortillas-de-trigo','Tortillas grandes de trigo para burritos'], ['burrito-costeno','Burrito costeño'],
@@ -1365,7 +1373,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=ensaladas40');
+    const response = await fetch('catalogo.json?v=arabe7');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
