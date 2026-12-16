@@ -4,7 +4,21 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 884 recetas, 522 ingredientes y 36 técnicas. Las 1442 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 887 recetas, 522 ingredientes y 36 técnicas. Las 1445 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Tortas de plátano maduro
+
+[Ver las tres tortas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tortas-de-maduro) · Repostería y Postres
+
+| Ficha | Preparación | Rendimiento aproximado |
+| --- | --- | --- |
+| BIZ-051 | [Al horno con queso costeño](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=maduro-con-queso) | 8 porciones |
+| BIZ-052 | [Con queso campesino y bocadillo de guayaba](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=maduro-con-bocadillo) | 9 porciones |
+| BIZ-053 | [En sartén con rodajas doradas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=maduro-en-sarten) | 4 porciones |
+
+Las tres versiones usan plátano maduro pesado sin cáscara. Comparten el término de búsqueda «torta de maduro». El pan de plátano maduro y canela conserva su ficha PAN-033. Los tiempos y rendimientos de las nuevas recetas son orientativos y están pendientes de prueba en cocina.
+
+Referencias para las adaptaciones caseras de [horno](https://www.recetasnestle.com.co/recetas/torta-de-platano-maduro) y [sartén](https://www.atlantico.gov.co/images/stories/capital/Adultos/PalabrasMayores/atlanticosaberico82-192.pdf#page=97), y para la [cocción del huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y la [refrigeración](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).
 
 ## Dulces de Semana Santa
 
