@@ -669,7 +669,8 @@ function matchingRecipes() {
   const allergen=$('allergen').value, strict=$('strict').checked;
   return catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
     && Kitchen.allergenAllowed(recipe,allergen,strict)
-    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (recipe.lunchbox && category==='loncheras:'+recipe.lunchbox.type) || (recipe.drinkType && category==='bebidas:'+recipe.drinkType) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
+    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (recipe.snackType && (category==='pasabocas' || category==='pasabocas:'+recipe.snackType))
+      || (recipe.lunchbox && category==='loncheras:'+recipe.lunchbox.type) || (recipe.drinkType && category==='bebidas:'+recipe.drinkType) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
     && (!ingredientFilter || recipe.ingredients.some(i=>i.canonicalId===ingredientFilter))
     && Kitchen.searchRecipe(recipe,query,byId));
 }
@@ -698,6 +699,10 @@ function refreshRecipes() {
   const boxes = el('optgroup',null,$('category'));
   boxes.label = 'Loncheras por tipo';
   for (const type of lunchboxTypes.values()) el('option',type,boxes).value = 'loncheras:'+type;
+  const snacks = el('optgroup',null,$('category'));
+  snacks.label = 'Pasabocas estilo sushi';
+  el('option','Pasabocas',snacks).value = 'pasabocas';
+  for (const type of snackTypes.values()) el('option',type,snacks).value = 'pasabocas:'+type;
   const drinks = el('optgroup',null,$('category'));
   drinks.label = 'Bebidas por tipo';
   for (const type of ['Jugos de frutas','Jugos verdes','Otros jugos mixtos','Frappés','Cócteles sin alcohol','Sin alcohol','Alcohol opcional','Con alcohol']) {
@@ -959,7 +964,8 @@ function recipeCard(recipe,parent,open = false,servings) {
   const wine=recipe.wineBatch && !recipe.personal;
   const badge = wine ? [recipe.category,recipe.alcohol] : recipe.drinkType && !recipe.personal ? [recipe.drinkType==='Frappés'?'Frappé':recipe.drinkType==='Cócteles sin alcohol'?'Cóctel':recipe.id==='COM-009'?'Batido verde':recipe.drinkType==='Jugos verdes'?'Jugo verde':'Jugo',recipe.alcohol] : [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
   const inLunchboxes = recipe.lunchbox && ($('category').value.startsWith('loncheras:') || $('category').value==='Loncheras' || recipe.category==='Loncheras');
-  el('span',inLunchboxes ? 'Loncheras · '+recipe.lunchbox.type : badge.join(' · '),card,'badge');
+  const inSnacks = recipe.snackType && $('category').value.startsWith('pasabocas');
+  el('span',inSnacks ? 'Pasabocas · '+recipe.snackType : inLunchboxes ? 'Loncheras · '+recipe.lunchbox.type : badge.join(' · '),card,'badge');
   if (recipe.personal) el('span','Mi receta',card,'badge');
   if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
     el('span',recipe.difficulty,card,'badge');
@@ -1031,11 +1037,17 @@ function recipeCard(recipe,parent,open = false,servings) {
     checkbox.onchange = () => { includeOptional = checkbox.checked; drawMissing(); };
   }
   const batchInfo = wine ? el('p',null,details,'notice') : null;
+  const snackYield = !recipe.personal && recipe.snackPieces ? el('p',null,details,'notice') : null;
   const grouped = !recipe.personal && recipe.ingredients.some(i=>i.group);
   const ingredientList = el(grouped?'div':'ul',null,details,'ingredient-list');
   const broth = !recipe.personal && recipe.brothCups ? el('p',null,details,'notice') : null;
   const reduction = !recipe.personal && recipe.cubeMl ? el('p',null,details,'notice') : null;
   function drawQuantities() {
+    if (snackYield) {
+      const count = Math.round(recipe.snackPieces*factor());
+      snackYield.textContent = 'Rinde unos '+count+' bocados.'+
+        (count!==recipe.snackPieces ? ' Los pasos corresponden a '+recipe.snackPieces+' bocados. Ajusta la cantidad de rollos o cortes para mantener el tamaño.' : '');
+    }
     if (batchInfo) {
       const lots=base*factor();
       batchInfo.textContent=(3.8*lots).toFixed(1).replace('.',',')+' L'+' de mezcla antes de fermentar. El volumen final será menor.'+
@@ -1348,6 +1360,11 @@ function drawView() {
   } else {
     const category = $('category').value;
     rows = matchingRecipes().filter(recipe=>exclusions.allows(recipe));
+    if (category.startsWith('pasabocas') || (!category && /^(sushi|pasabocas|pasabocas estilo sushi)$/.test(Kitchen.norm(query)))) {
+      const order = [...snackTypes.values()];
+      rows.sort((a,b)=>order.indexOf(a.snackType)-order.indexOf(b.snackType) ||
+        Number(b.collection==='Pasabocas estilo sushi')-Number(a.collection==='Pasabocas estilo sushi'));
+    }
     // Las recetas propias de la categoría aparecen antes de las compartidas.
     if (category.startsWith('loncheras:') || category==='Loncheras') {
       const order = [...lunchboxTypes.values()];
@@ -1453,7 +1470,10 @@ const lunchboxTypes = new Map([
   ['escolares','Escolares'], ['trabajo','Para el trabajo'],
   ['para-cuidarse','Para cuidarse'], ['economicas','Económicas']
 ]);
+const snackTypes = new Map([['salados','Salados'],['costenos','Costeños'],['dulces','Dulces']]);
 const categoryLinks = new Map([
+  ['pasabocas','pasabocas'], ['sushi','pasabocas'], ['pasabocas-estilo-sushi','pasabocas'],
+  ...Array.from(snackTypes, ([key,type])=>['pasabocas-'+key,'pasabocas:'+type]),
   ['frappes','bebidas:Frappés'], ['frappe','bebidas:Frappés'], ['frapes','bebidas:Frappés'], ['frape','bebidas:Frappés'],
   ['jugos-mixtos','Jugos de frutas y verduras'], ['jugos-de-frutas-y-verduras','Jugos de frutas y verduras'],
   ['jugos-verdes','bebidas:Jugos verdes'], ['jugo-verde','bebidas:Jugos verdes'],
@@ -1479,7 +1499,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=tortas887');
+    const response = await fetch('catalogo.json?v=sushi901');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

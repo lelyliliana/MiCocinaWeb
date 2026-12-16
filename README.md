@@ -4,7 +4,23 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 887 recetas, 522 ingredientes y 36 técnicas. Las 1445 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 901 recetas, 522 ingredientes y 36 técnicas. Las 1459 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Pasabocas estilo sushi
+
+[Las 18 recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pasabocas) están disponibles desde el inicio y en el selector de categorías. Las búsquedas «sushi» y «pasabocas» también muestran el conjunto.
+
+| Grupo | Recetas | Contenido |
+| --- | --- | --- |
+| [Salados](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pasabocas-salados) | 10 | Rollos de arroz con pollo, atún o carne, tortilla de huevo, zanahoria, calabacín y cuatro recetas de pan o pepino que ya estaban en el catálogo. |
+| [Costeños](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pasabocas-costenos) | 4 | Maduro con queso, maduro con carne y arroz, yuca con suero, arroz con coco, pollo y mango. |
+| [Dulces](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pasabocas-dulces) | 4 | Banano con chocolate y maní, crepes de fresa, maduro con bocadillo y arroz con leche y frutas. |
+
+PSB-001 a PSB-014 parten de cuatro porciones de tres bocados. Las cantidades y el rendimiento se ajustan al cambiar las porciones. Los pasos describen la tanda original. Son versiones caseras de tiempos y rendimientos aproximados, pendientes de prueba en cocina.
+
+El campo `snackType` permite agrupar RES-015, NAV-025, LON-003 y LON-011 sin duplicar fichas ni sustituir sus categorías, colecciones, ingredientes o instrucciones. Los filtros de alérgenos e ingredientes siguen aplicándose a la selección.
+
+Referencias para el manejo de los alimentos en [FoodSafety.gov](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety), la [cocción del huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures), el [enfriamiento del arroz](https://www.food.gov.uk/sites/default/files/media/document/sfbb-chinese-05-cooking-04-rice_0.pdf) y la [preparación de la yuca](https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava).
 
 ## Tortas de plátano maduro
 
