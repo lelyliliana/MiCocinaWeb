@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 826 recetas, 520 ingredientes y 36 técnicas. Las 1382 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 828 recetas, 521 ingredientes y 36 técnicas. Las 1385 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 826 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 353 recetas. Al excluir Aceites en Fritos se muestran las dos versiones de chicharrones, que se cocinan con su propia grasa. Al quitar el filtro se ven las 25 recetas de la categoría.
+Comprobación con el catálogo público de 828 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 355 recetas. Al excluir Aceites en Fritos se muestran las dos versiones de chicharrones, que se cocinan con su propia grasa. Al quitar el filtro se ven las 25 recetas de la categoría.
 
 ## Panadería colombiana
 
@@ -69,6 +69,16 @@ Las categorías principales son Postres (15), Bebidas (10), Conservas y untables
 Se adaptaron las cantidades de endulzantes y se reemplazaron los jarabes por fruta, dátiles, panela o azúcar según el plato. La colección no garantiza ausencia de azúcares ni de alérgenos. El filtro «Azúcares» incluye azúcar común y de coco. La panela y el dátil se seleccionan por separado. Revisar las etiquetas de panes, bebidas vegetales y cacao. Las fichas con mantequillas de maní y almendras o crema de coco enlazan las bases caseras y el filtro incorpora sus ingredientes.
 
 Referencias para la cocción y el enfriado · [Temperatura de las preparaciones con huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [enfriamiento del arroz](https://www.food.gov.uk/print/pdf/node/4286#page=2).
+
+## Chorizos caseros
+
+[Las dos preparaciones](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chorizos) · [Con tripa natural](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chorizos-con-tripa) · [Sin tripa en sartén](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chorizos-sin-tripa)
+
+COL-003 y COL-004 comparten el aliño de cebolla larga, ajo, comino, orégano, paprika y vinagre de manzana. Rinden seis chorizos de cerdo por receta. Las cantidades y los tiempos son estimados y quedan pendientes de prueba en cocina. Ambas fichas se encuentran en Proteínas y en Almuerzos y cenas. La tripa natural de cerdo tiene una ficha ilustrada y solo se necesita en COL-003.
+
+Para comprobar el buscador, «chorizo» y «chorizos caseros» devuelven dos recetas. «Chorizos sin embutidora» devuelve COL-004. Al excluir la tripa natural se conserva COL-004 y al excluir la carne molida de cerdo se ocultan ambas. Al cambiar de seis a tres porciones, la carne baja de 600 a 300 g.
+
+El aliño y el formado se adaptan de [Colombia.com](https://www.colombia.com/gastronomia/recetas-colombianas/chorizos-caseros-r947) y [Porcello](https://porcello.com.co/recetas/chorizo-antioqueno-casero-con-manteca-porcello/). Son chorizos frescos sin curado ni secado. Se eligió una temperatura interna de 72 °C, redondeando hacia arriba el [mínimo del USDA para embutidos de cerdo crudo](https://ask.fsis.usda.gov/article/What-are-some-different-types-of-sausages). La conservación sigue la [tabla de FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts).
 
 ## Chicharrones crocantes
 

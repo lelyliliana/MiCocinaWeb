@@ -1371,6 +1371,8 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['chorizos','Chorizos caseros'], ['chorizos-caseros','Chorizos caseros'],
+  ['chorizos-con-tripa','Chorizos caseros con tripa natural'], ['chorizos-sin-tripa','Chorizos caseros sin tripa en sartén'],
   ['chicharrones','Chicharrones crocantes'], ['chicharrones-crocantes','Chicharrones crocantes'],
   ['chicharrones-olla','Chicharrones crocantes en olla'], ['chicharrones-airfryer','Chicharrones crocantes en freidora de aire'],
   ['hallacas','Hallacas'], ['hayacas','Hallacas'], ['hallacas-costenas','Hallacas costeñas'], ['hallacas-venezolanas','Hallacas venezolanas'],
@@ -1437,7 +1439,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=chicharrones826');
+    const response = await fetch('catalogo.json?v=chorizos828');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
