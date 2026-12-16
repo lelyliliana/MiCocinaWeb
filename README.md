@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 813 recetas, 517 ingredientes y 36 técnicas. Las 1366 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 820 recetas, 518 ingredientes y 36 técnicas. Las 1374 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,16 +16,36 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 813 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 347 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+Comprobación con el catálogo público de 820 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 351 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+
+## Panadería colombiana
+
+[Las siete recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=panaderia-colombiana) · [Pandebonos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pandebono) · [Pan de yuca](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pan-de-yuca) · [Pan de queso](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pan-de-queso) · [Almojábanas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=almojabanas)
+
+Las fichas PAN-041 a PAN-047 también se encuentran en Panes. Se puede buscar «pan de bono» o «pandebono» para obtener las mismas tres versiones. Se mantiene PAN-029, elaborado con almendras y psyllium. Las siete incorporaciones son adaptaciones caseras sin prueba de cocina. Las imágenes son ilustraciones generadas con IA.
+
+- PAN-041 a PAN-043 combinan almidón agrio de yuca, harina de maíz precocida y dos quesos. Hay una versión valluna, una rellena de bocadillo y una para freidora de aire.
+- PAN-044 usa almidón agrio para las herraduras de yuca. PAN-045 se prepara con maíz blanco trillado remojado, cocido y molido.
+- PAN-046 y PAN-047 usan queso campesino y maíz amarillo precocido. Se añadió la ficha de arequipe tradicional, distinta de la de arequipe sin azúcar añadida.
+- Los perfiles marcan leche en las siete recetas y huevo en seis. Los rellenos llevan azúcar. Se conserva la advertencia sobre trigo de la harina precocida. Los filtros no sustituyen la revisión del empaque.
+
+Referencias culinarias para las adaptaciones
+
+- [Pandebonos colombianos, My Colombian Recipes](https://www.mycolombianrecipes.com/es/pandebonos-colombianos/)
+- [Amasijos, Biblioteca Básica de Cocinas Tradicionales de Colombia, tomo 3](https://mng.mincultura.gov.co/Sitios/patrimonio/bibliotecas-de-cocinas/tomos/tomo03.pdf#page=123)
+- [Pandequesos, Paseo de olla](https://www.quindio.gov.co/home/docs/items/item_189/2019/Inicio_cultura/LISTADO_DOCUMENTOS_CENTRO_DE_DOCUMENTACION_DEL_PATRIMONIO_CULTURAL/Paseo_de_olla.pdf#page=271)
+- [Pandequeso paisa, Mesa Colombiana](https://cocinadecolombia.com/recetas/pandequeso)
+- [Almojábanas, Colombia.com](https://www.colombia.com/gastronomia/recetas-colombianas/almojabanas-r251)
+- [Pandebonos en freidora de aire, ElectroPepe](https://electropepeairfryer.com/recetas_electropepe_airfryer.pdf#page=113)
 
 ## Loncheras
 
-[24 ideas para llevar](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras) · [8 escolares](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-escolares) · [6 para el trabajo](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-trabajo) · [5 para cuidarse](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-para-cuidarse) · [5 económicas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-economicas)
+[27 ideas para llevar](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras) · [10 escolares](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-escolares) · [7 para el trabajo](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-trabajo) · [5 para cuidarse](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-para-cuidarse) · [5 económicas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-economicas)
 
-Desde el inicio o desde Categoría se accede a Loncheras. Las 13 recetas LON-001 a LON-013 cuentan con ilustraciones propias, porciones ajustables y perfiles de alérgenos. Las otras 11 mantienen su identificador, sus ingredientes y su categoría original. Así se conservan los favoritos y se evita contar dos veces la misma preparación.
+Desde el inicio o desde Categoría se accede a Loncheras. Las 13 recetas LON-001 a LON-013 cuentan con ilustraciones propias, porciones ajustables y perfiles de alérgenos. Las otras 14 mantienen su identificador, sus ingredientes y su categoría original. Así se conservan los favoritos y se evita contar dos veces la misma preparación.
 
-- Escolares comparte ARE-010 y AIR-003. Las arepitas usan la misma masa y el mismo relleno en formato pequeño.
-- Para el trabajo comparte ARR-002, BUR-003, ENS-036 y ENS-058.
+- Escolares comparte ARE-010, AIR-003, PAN-041 y PAN-046. Las arepitas usan la misma masa y el mismo relleno en formato pequeño.
+- Para el trabajo comparte ARR-002, BUR-003, ENS-036, ENS-058 y PAN-044.
 - Para cuidarse comparte ENS-077 y COM-021. Es una agrupación de ideas sin indicación dietética.
 - Económicas comparte COM-017, BLL-010 y AIR-051.
 

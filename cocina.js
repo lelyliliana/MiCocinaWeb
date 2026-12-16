@@ -1361,6 +1361,11 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['pandebono','pandebono'], ['pan-de-bono','pan de bono'],
+  ['pandebono-valluno','Pandebono valluno'], ['pandebono-bocadillo','Pandebono relleno de bocadillo'],
+  ['pandebono-airfryer','Pandebono en freidora de aire'], ['pan-de-yuca','Pan de yuca en herradura'],
+  ['pan-de-queso','Pan de queso paisa en rosca'], ['almojabanas','almojábanas'],
+  ['almojabanas-con-arequipe','Almojábanas rellenas de arequipe'],
   ["antojos-cremosos","Antojos cremosos"],
   ["dulces-cremosos","Antojos cremosos"],
   ["bebidas-cremosas","Bebidas cremosas"],
@@ -1397,6 +1402,7 @@ const lunchboxTypes = new Map([
   ['para-cuidarse','Para cuidarse'], ['economicas','Económicas']
 ]);
 const categoryLinks = new Map([
+  ['panaderia-colombiana','Panadería colombiana'], ['panaderia','Panadería colombiana'],
   ['loncheras','Loncheras'],
   ...Array.from(lunchboxTypes, ([key,type])=>['loncheras-'+key,'loncheras:'+type]),
   ['ensaladas','Ensaladas'], ['comida-arabe','Comida árabe'], ['arabe','Comida árabe'],
@@ -1416,7 +1422,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=loncheras24');
+    const response = await fetch('catalogo.json?v=panaderia7');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
