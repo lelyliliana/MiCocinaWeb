@@ -4,7 +4,15 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 874 recetas, 521 ingredientes y 36 técnicas. Las 1431 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 875 recetas, 521 ingredientes y 36 técnicas. Las 1432 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Chocoflan
+
+[Chocoflan (pastel imposible)](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chocoflan) · POS-136 · Postres
+
+La ficha separa el caramelo, el flan de vainilla y el bizcocho para distinguir las cantidades de ingredientes que se repiten. Rinde unas 12 porciones en un molde de corona de 3 litros. La preparación y los tiempos son orientativos y están pendientes de prueba en cocina. Se puede buscar también como «chocoflam» o «pastel imposible».
+
+Referencias para la técnica de las dos capas y el manejo del huevo y la refrigeración en [King Arthur Baking](https://www.kingarthurbaking.com/recipes/chocoflan-recipe) y FoodSafety.gov ([temperaturas](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures), [conservación](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety)).
 
 ## Excluir ingredientes
 
