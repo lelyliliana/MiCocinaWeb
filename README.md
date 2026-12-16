@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 820 recetas, 518 ingredientes y 36 técnicas. Las 1374 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 821 recetas, 519 ingredientes y 36 técnicas. Las 1376 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 820 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 351 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+Comprobación con el catálogo público de 821 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 351 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
 
 ## Panadería colombiana
 
@@ -69,6 +69,19 @@ Las categorías principales son Postres (15), Bebidas (10), Conservas y untables
 Se adaptaron las cantidades de endulzantes y se reemplazaron los jarabes por fruta, dátiles, panela o azúcar según el plato. La colección no garantiza ausencia de azúcares ni de alérgenos. El filtro «Azúcares» incluye azúcar común y de coco. La panela y el dátil se seleccionan por separado. Revisar las etiquetas de panes, bebidas vegetales y cacao. Las fichas con mantequillas de maní y almendras o crema de coco enlazan las bases caseras y el filtro incorpora sus ingredientes.
 
 Referencias para la cocción y el enfriado · [Temperatura de las preparaciones con huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [enfriamiento del arroz](https://www.food.gov.uk/print/pdf/node/4286#page=2).
+
+## Carnero guisado
+
+[Carnero guisado al estilo sabanero](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=carnero-guisado) · COL-002 · Almuerzos y cenas, Proteínas y Sabores de mi tierra.
+
+Adaptación casera en olla para cuatro porciones. La paleta deshuesada se adoba en frío, se dora por tandas y se cocina despacio con ají dulce, dos cebollas y tomate. El tiempo depende del corte y de la edad del animal. Las cantidades y los tiempos son orientativos, pendientes de prueba en cocina. El diccionario incorpora carne de carnero. Se añadieron dos ilustraciones generadas con IA.
+
+Referencias para la adaptación sabanera y el manejo de la carne
+
+- [Adriana Florez, carnero guisado en Sincelejo](https://cookpad.com/co/recetas/15738420)
+- [Caracol Radio, preparación en San Antonio de Palmito](https://caracol.com.co/2022/12/31/asi-se-disfruta-el-carnero-guisado-en-sucre/)
+- [USDA, adobo refrigerado](https://ask.fsis.usda.gov/article/How-long-can-meat-and-poultry-be-marinated)
+- [Food Standards Agency, cocción y temperatura en el centro](https://www.food.gov.uk/safety-hygiene/cooking-your-food)
 
 ## Lechona casera
 
@@ -163,7 +176,7 @@ Se preparan lotes pequeños para refrigerar a 4 °C o menos. Los plazos de consu
 
 ## Sabores de mi tierra
 
-[Ver las 63 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+[Ver las 64 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
 
 - [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
 - [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.

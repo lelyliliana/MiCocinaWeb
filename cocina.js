@@ -1376,6 +1376,7 @@ const collections = new Map([
   ["horchata","Horchata de arroz y almendras con canela"],
   ["trufas-de-datiles","Trufas de dátiles y cacao con dos coberturas"],
   ['lechona','Lechona rellena casera en molde'],
+  ['carnero','Carnero guisado al estilo sabanero'], ['carnero-guisado','Carnero guisado al estilo sabanero'],
   ["especial-arabe","Sabores árabes"],
   ["mujadara","Arroz con lentejas y cebolla dorada (mujadara)"],
   ["hojas-de-parra","Hojas de parra rellenas de carne y arroz (warak enab)"],
@@ -1422,7 +1423,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=panaderia7');
+    const response = await fetch('catalogo.json?v=carnero821');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
