@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 822 recetas, 519 ingredientes y 36 técnicas. Las 1377 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 824 recetas, 519 ingredientes y 36 técnicas. Las 1379 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 822 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 351 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 23 recetas.
+Comprobación con el catálogo público de 824 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 351 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 23 recetas.
 
 ## Panadería colombiana
 
@@ -69,6 +69,16 @@ Las categorías principales son Postres (15), Bebidas (10), Conservas y untables
 Se adaptaron las cantidades de endulzantes y se reemplazaron los jarabes por fruta, dátiles, panela o azúcar según el plato. La colección no garantiza ausencia de azúcares ni de alérgenos. El filtro «Azúcares» incluye azúcar común y de coco. La panela y el dátil se seleccionan por separado. Revisar las etiquetas de panes, bebidas vegetales y cacao. Las fichas con mantequillas de maní y almendras o crema de coco enlazan las bases caseras y el filtro incorpora sus ingredientes.
 
 Referencias para la cocción y el enfriado · [Temperatura de las preparaciones con huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [enfriamiento del arroz](https://www.food.gov.uk/print/pdf/node/4286#page=2).
+
+## Hallacas
+
+[Ambas recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=hallacas) · [Costeñas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=hallacas-costenas) · [Venezolanas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=hallacas-venezolanas)
+
+Las dos se encuentran en Almuerzos y cenas al buscar hallacas, hayacas o ayacas. Cada ficha rinde ocho unidades ajustables. Son adaptaciones caseras sin prueba de cocina, con tiempos orientativos e ilustraciones generadas con IA.
+
+- HAL-001 lleva zanahoria en la masa, guiso de pollo y cerdo y envoltura de bijao. Se inspira en la [hayaca barranquillera de Mesa Colombiana](https://cocinadecolombia.com/recetas/hayaca-barranquillera).
+- HAL-002 lleva masa fina con achiote, res, cerdo, pollo y adornos en hoja de plátano. Referencias de [Fundación FADE](https://www.fundacionfade.org/mujeresconectadas/wp-content/uploads/2021/12/Receta-hallacas-venezolanas.pdf) y [Fundación Empresas Polar y ULA](https://www.slan.org.ve/wp-content/uploads/Recetario-de-preparaciones-a-base-de-Platano.pdf#page=50).
+- La temperatura de referencia para el pollo y el relleno se basa en la [tabla de FoodSafety.gov](https://www.foodsafety.gov/print/pdf/node/10?id=safe-min). Los filtros conservan las advertencias del catálogo. Al excluir las pasas queda solo HAL-001.
 
 ## Pollo apanado
 

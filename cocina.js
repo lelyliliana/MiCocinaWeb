@@ -1361,6 +1361,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['hallacas','Hallacas'], ['hayacas','Hallacas'], ['hallacas-costenas','Hallacas costeñas'], ['hallacas-venezolanas','Hallacas venezolanas'],
   ['pollo-apanado','Pollo apanado crujiente en sartén'], ['milanesa-de-pollo','Pollo apanado crujiente en sartén'],
   ['pandebono','pandebono'], ['pan-de-bono','pan de bono'],
   ['pandebono-valluno','Pandebono valluno'], ['pandebono-bocadillo','Pandebono relleno de bocadillo'],
@@ -1424,7 +1425,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=apanado822');
+    const response = await fetch('catalogo.json?v=hallacas824');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
