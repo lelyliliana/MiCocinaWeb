@@ -775,7 +775,35 @@ function ingredientCard(ingredient,parent) {
   button('Ver recetas con este ingrediente',actions,() => findRecipes(ingredient.id),{secondary:true});
   pantryEditor(ingredient,card);
 }
+function dipSuggestions(ids, parent) {
+  const labels = {
+    totopos:'Nachos (totopos)', zanahoria:'Bastones de zanahoria',
+    pepino:'Rodajas de pepino', apio:'Bastones de apio'
+  };
+  const visible = [];
+  for (const id of ids) {
+    const side = recipeById.get(id);
+    if (side) {
+      if (!side.personal && allowedSuggestion(side)) visible.push([side.title, () => showRecipe(id)]);
+    } else if (id === 'galletas') {
+      // No hay una ficha de galletas saladas que permita comprobar su composición.
+      if (!exclusions.count && !$('allergen').value) visible.push(['Galletas saladas']);
+    } else if (byId.has(id) && !exclusions.has(id) &&
+      Kitchen.allergenAllowed({allergenProfile:catalog.ingredientAllergens[id]},$('allergen').value,$('strict').checked)) {
+      visible.push([labels[id] || byId.get(id).name, () => showIngredient(id)]);
+    }
+  }
+  if (!visible.length) return;
+  const section = el('section',null,parent,'tech-links');
+  el('h3','Para acompañar',section);
+  for (const [name,open] of visible) {
+    if (open) button(name,section,open,{link:true}).classList.add('tech-link');
+    else el('span',name,section);
+  }
+  el('small','Estas sugerencias son opcionales y no se suman a las compras.',section);
+}
 function relatedRecipes(recipe,parent) {
+  if (!recipe.personal && recipe.dipSides?.length) dipSuggestions(recipe.dipSides,parent);
   if (!recipe.personal && recipe.pairingIds?.length) {
     const choices = recipe.pairingIds.map(id => recipeById.get(id)).filter(item =>
       item && !item.personal && allowedSuggestion(item));
@@ -1331,6 +1359,9 @@ function drawView() {
     if (category.startsWith('bebidas:') && rows.some(r=>r.drinkType && category==='bebidas:'+r.drinkType)) {
       rows.sort((a,b)=>Number(b.category==='Jugos y cócteles')-Number(a.category==='Jugos y cócteles'));
     }
+    if (/^dips?$/.test(Kitchen.norm(query)) && !category) {
+      rows.sort((a,b)=>Number(b.category==='Dips y cremas para picar')-Number(a.category==='Dips y cremas para picar'));
+    }
     if (/^chicharron(es)?$/.test(Kitchen.norm(query))) {
       const direct = new Set(byId.get('chicharron-en-trozos')?.preparationIds);
       rows.sort((a,b)=>Number(direct.has(b.id))-Number(direct.has(a.id)));
@@ -1419,6 +1450,7 @@ const lunchboxTypes = new Map([
   ['para-cuidarse','Para cuidarse'], ['economicas','Económicas']
 ]);
 const categoryLinks = new Map([
+  ['dips','Dips y cremas para picar'], ['dip','Dips y cremas para picar'],
   ['panaderia-colombiana','Panadería colombiana'], ['panaderia','Panadería colombiana'],
   ['loncheras','Loncheras'],
   ...Array.from(lunchboxTypes, ([key,type])=>['loncheras-'+key,'loncheras:'+type]),
@@ -1439,7 +1471,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=chorizos828');
+    const response = await fetch('catalogo.json?v=dips840');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

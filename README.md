@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 828 recetas, 521 ingredientes y 36 técnicas. Las 1385 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 840 recetas, 521 ingredientes y 36 técnicas. Las 1397 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 828 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 355 recetas. Al excluir Aceites en Fritos se muestran las dos versiones de chicharrones, que se cocinan con su propia grasa. Al quitar el filtro se ven las 25 recetas de la categoría.
+Comprobación con el catálogo público de 840 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 367 recetas. Al excluir Aceites en Fritos se muestran las dos versiones de chicharrones, que se cocinan con su propia grasa. Al quitar el filtro se ven las 25 recetas de la categoría.
 
 ## Panadería colombiana
 
@@ -69,6 +69,20 @@ Las categorías principales son Postres (15), Bebidas (10), Conservas y untables
 Se adaptaron las cantidades de endulzantes y se reemplazaron los jarabes por fruta, dátiles, panela o azúcar según el plato. La colección no garantiza ausencia de azúcares ni de alérgenos. El filtro «Azúcares» incluye azúcar común y de coco. La panela y el dátil se seleccionan por separado. Revisar las etiquetas de panes, bebidas vegetales y cacao. Las fichas con mantequillas de maní y almendras o crema de coco enlazan las bases caseras y el filtro incorpora sus ingredientes.
 
 Referencias para la cocción y el enfriado · [Temperatura de las preparaciones con huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [enfriamiento del arroz](https://www.food.gov.uk/print/pdf/node/4286#page=2).
+
+## Dips y cremas para picar
+
+[Abrir las 22 opciones](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=dips). Las búsquedas «dip» y «dips» muestran la misma selección. Las primeras doce son nuevas y tienen ilustración propia. Las otras diez conservan su identificador, su categoría original y las referencias de favoritos, menú y compras.
+
+- DIP-001 a DIP-006 incluyen tocineta, pollo desmechado, atún con mayonesa, espinaca gratinada, maíz tierno y cebolla caramelizada.
+- DIP-007 a DIP-012 incluyen piña con jamón, queso costeño con ají dulce, cheddar para nachos, pimentón asado, champiñones y pollo búfalo.
+- ADE-007, ADE-013, ADE-021, ADE-023, ADE-051, AIR-033, MIC-001, CON-010, CON-012 y ARA-005 comparten la categoría sin duplicar recetas.
+
+Cada ficha ofrece tres sugerencias en «Para acompañar». Los enlaces llevan a las recetas de patacones, chips de batata, pan pita o pan de yuca y a las fichas de vegetales y totopos. Los acompañamientos se filtran por separado y no se agregan al cálculo de faltantes ni a las compras. Las galletas saladas se sugieren únicamente sin filtros de ingredientes ni alérgenos porque su composición depende del producto.
+
+Con el catálogo público, excluir pescado deja 21 opciones y excluir leche deja 6. Los filtros no certifican ausencia de alérgenos. Las porciones y los tiempos son estimados. Las doce recetas nuevas quedan pendientes de prueba en cocina.
+
+Las preparaciones son versiones caseras. La combinación de pollo, queso crema y salsa picante parte del [dip de pollo búfalo de Frank’s](https://www.franksredhot.com/en-us/recipes/franks-redhot-buffalo-chicken-dip-), adaptada a la sartén con cheddar y cayena. Las indicaciones de refrigeración, tiempo fuera de la nevera y recalentado siguen las [recomendaciones de FoodSafety.gov](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).
 
 ## Chorizos caseros
 
