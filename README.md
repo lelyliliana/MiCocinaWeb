@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 821 recetas, 519 ingredientes y 36 técnicas. Las 1376 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 822 recetas, 519 ingredientes y 36 técnicas. Las 1377 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 821 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 351 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+Comprobación con el catálogo público de 822 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 351 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 23 recetas.
 
 ## Panadería colombiana
 
@@ -69,6 +69,14 @@ Las categorías principales son Postres (15), Bebidas (10), Conservas y untables
 Se adaptaron las cantidades de endulzantes y se reemplazaron los jarabes por fruta, dátiles, panela o azúcar según el plato. La colección no garantiza ausencia de azúcares ni de alérgenos. El filtro «Azúcares» incluye azúcar común y de coco. La panela y el dátil se seleccionan por separado. Revisar las etiquetas de panes, bebidas vegetales y cacao. Las fichas con mantequillas de maní y almendras o crema de coco enlazan las bases caseras y el filtro incorpora sus ingredientes.
 
 Referencias para la cocción y el enfriado · [Temperatura de las preparaciones con huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [enfriamiento del arroz](https://www.food.gov.uk/print/pdf/node/4286#page=2).
+
+## Pollo apanado
+
+[Pollo apanado crujiente en sartén](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pollo-apanado) · FRI-018 · Fritos, Almuerzos y cenas y Proteínas.
+
+La ficha rinde cuatro filetes de pechuga y se encuentra también por «milanesa de pollo» y «pollo empanizado». ENS-038 conserva su preparación de pollo al horno con manzana y miel mostaza. FRI-018 utiliza harina, huevo y pan rallado. El aceite se calcula por sartén y se mantiene al ajustar las porciones. El perfil incluye huevo, trigo y gluten, y señala leche y soya como posibles según el pan rallado.
+
+Receta casera con tiempos orientativos, pendiente de prueba en cocina. Ilustración generada con IA. [Referencia de higiene y cocción del pollo, CDC](https://www.cdc.gov/food-safety/es/foods/el-pollo-y-la-intoxicacion-alimentaria.html).
 
 ## Carnero guisado
 
