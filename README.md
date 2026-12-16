@@ -4,7 +4,30 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 901 recetas, 522 ingredientes y 36 técnicas. Las 1459 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 917 recetas, 522 ingredientes y 37 técnicas. Las 1476 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Tamales, pasteles y envueltos
+
+[Ver las 16 recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tamales-y-pasteles) · [Buscar tamales de arroz](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tamales-de-arroz)
+
+| Grupo | Fichas | Preparaciones |
+| --- | --- | --- |
+| [Pasteles costeños](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pasteles-costenos) | TAM-001 a TAM-005 | Cerdo, pollo, tres carnes, costilla de cerdo y gallina criolla. |
+| [Tamales](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tamales) | TAM-006 a TAM-012 y TAM-016 | Tolimense, santandereano, valluno, antioqueño, huilense, bogotano, de pipián y vegetariano de arroz. |
+| [Envueltos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=envueltos) | TAM-013 a TAM-015 | Mazorca con queso campesino, maduro con coco y panela, yuca con carne. |
+
+Los grupos del selector se basan en `wrappedType`. La búsqueda «tamales de arroz» reúne los cinco pasteles del Caribe, el huilense y el vegetariano. El tolimense combina maíz y arroz. La búsqueda de la palabra «tamal» evita coincidencias dentro de «nixtamalizada».
+
+Cada ficha enlaza a la técnica ilustrada «Cómo envolver y amarrar tamales y pasteles», accesible también desde Técnicas. Incluye el amarre en cruz, el cierre superior del tolimense y el uso de ameros. Los recortes de hoja figuran en la lista de ingredientes y el hilo de cocina en los utensilios.
+
+Son adaptaciones caseras con tiempos y porciones orientativos, pendientes de prueba en cocina. Los pasteles usan guisos cocidos y arroz parcialmente cocido. Para los tamales de maíz se indica harina precocida. En el pipián se utiliza papa criolla y en el bogotano se prescinde de la longaniza. El envuelto de mazorca se arma en ameros con queso en el centro y el de maduro lleva coco y panela. Las fichas BLL-006 y BLL-010 siguen disponibles sin cambios.
+
+### Referencias regionales y de conservación
+
+- [Paseo de olla, pastel de arroz y amarre en bijao](https://mng.mincultura.gov.co/Sitios/patrimonio/bibliotecas-de-cocinas/tomos/tomo10.pdf#page=72) y [Gran libro de la cocina colombiana, tamales regionales](https://mng.mincultura.gov.co/Sitios/patrimonio/bibliotecas-de-cocinas/tomos/tomo09.pdf#page=108).
+- [Ministerio de Cultura, Tolima](https://patrimonio.mincultura.gov.co/SiteAssets/Paginas/Publicaciones-biblioteca-cocinas/Tolima.pdf#page=10), [Mi Santander sabe](https://patrimonio.mincultura.gov.co/salvaguardiapci/Politica-para-el-Conocimiento/Documents/Publicaciones/Mi%20Santander%20Sabe.pdf#page=19) e [inventario de cocinas tradicionales, Cauca y Valle](https://patrimonio.mincultura.gov.co/SiteAssets/Paginas/INVENTARIO-DE-RECETAS-DE-COCINAS-TRADICIONALES-COLOMBIANAS/Matriz%20inventario%20actualizada.pdf#page=33).
+- [Huila Travel, tamal huilense](https://huila.travel/public/index.php/inventario/29) y [Recetario santafereño, tamal bogotano](https://repositoriosed.educacionbogota.edu.co/bitstream/001/1257/1/Recetario_santafereo.pdf#page=86).
+- [Temperaturas internas](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures), [refrigeración](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety), [arroz cocido](https://www.food.gov.uk/sites/default/files/media/document/sfbb-chinese-05-cooking-04-rice_0.pdf) y [preparación de la yuca](https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava).
 
 ## Pasabocas estilo sushi
 

@@ -90,6 +90,20 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (term==='tamal' || term==='tamales') {
+      if (recipe.wrappedType) return recipe.wrappedType!=='Envueltos';
+      return norm([recipe.title,...(recipe.searchAliases || [])].join(' ')).split(/[^a-z0-9]+/).some(w=>w==='tamal' || w==='tamales');
+    }
+    if (recipe.wrappedType) {
+      if (term==='tamales y pasteles' || term==='tamales pasteles y envueltos') return true;
+      if (term.startsWith('tamales de arroz ') || term.startsWith('pasteles de arroz ')) {
+        const singular=term.replace(/^tamales /,'tamal ').replace(/^pasteles /,'pastel ');
+        return [recipe.title,...recipe.searchAliases].some(name=>norm(name).includes(singular));
+      }
+
+      if (term==='envueltos') return recipe.wrappedType==='Envueltos';
+      if (term==='pasteles') return recipe.wrappedType==='Pasteles costeños';
+    }
     // Distingue papa de papaya y el dulce de coco del bollo dulce de coco.
     if (term === 'dulce de papa' || term === 'dulce de coco') {
       return [recipe.title,...(recipe.searchAliases || [])].some(name=>{

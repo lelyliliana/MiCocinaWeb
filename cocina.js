@@ -670,6 +670,7 @@ function matchingRecipes() {
   return catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
     && Kitchen.allergenAllowed(recipe,allergen,strict)
     && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (recipe.snackType && (category==='pasabocas' || category==='pasabocas:'+recipe.snackType))
+      || (recipe.wrappedType && (category==='envolturas' || category==='envolturas:'+recipe.wrappedType))
       || (recipe.lunchbox && category==='loncheras:'+recipe.lunchbox.type) || (recipe.drinkType && category==='bebidas:'+recipe.drinkType) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
     && (!ingredientFilter || recipe.ingredients.some(i=>i.canonicalId===ingredientFilter))
     && Kitchen.searchRecipe(recipe,query,byId));
@@ -699,6 +700,10 @@ function refreshRecipes() {
   const boxes = el('optgroup',null,$('category'));
   boxes.label = 'Loncheras por tipo';
   for (const type of lunchboxTypes.values()) el('option',type,boxes).value = 'loncheras:'+type;
+  const wraps = el('optgroup',null,$('category'));
+  wraps.label = 'Tamales, pasteles y envueltos';
+  el('option','Todos',wraps).value = 'envolturas';
+  for (const type of wrappedTypes.values()) el('option',type,wraps).value = 'envolturas:'+type;
   const snacks = el('optgroup',null,$('category'));
   snacks.label = 'Pasabocas estilo sushi';
   el('option','Pasabocas',snacks).value = 'pasabocas';
@@ -965,7 +970,8 @@ function recipeCard(recipe,parent,open = false,servings) {
   const badge = wine ? [recipe.category,recipe.alcohol] : recipe.drinkType && !recipe.personal ? [recipe.drinkType==='Frappés'?'Frappé':recipe.drinkType==='Cócteles sin alcohol'?'Cóctel':recipe.id==='COM-009'?'Batido verde':recipe.drinkType==='Jugos verdes'?'Jugo verde':'Jugo',recipe.alcohol] : [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
   const inLunchboxes = recipe.lunchbox && ($('category').value.startsWith('loncheras:') || $('category').value==='Loncheras' || recipe.category==='Loncheras');
   const inSnacks = recipe.snackType && $('category').value.startsWith('pasabocas');
-  el('span',inSnacks ? 'Pasabocas · '+recipe.snackType : inLunchboxes ? 'Loncheras · '+recipe.lunchbox.type : badge.join(' · '),card,'badge');
+  const inWraps = recipe.wrappedType && $('category').value.startsWith('envolturas');
+  el('span',inWraps ? recipe.wrappedType : inSnacks ? 'Pasabocas · '+recipe.snackType : inLunchboxes ? 'Loncheras · '+recipe.lunchbox.type : badge.join(' · '),card,'badge');
   if (recipe.personal) el('span','Mi receta',card,'badge');
   if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
     el('span',recipe.difficulty,card,'badge');
@@ -1419,6 +1425,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['tamales-de-arroz','Tamales de arroz'], ['pasteles-de-arroz','Pasteles de arroz'],
   ['tortas-de-maduro','Tortas de plátano maduro'], ['torta-de-platano-maduro','Tortas de plátano maduro'],
   ['maduro-con-queso','Torta de plátano maduro con queso costeño'], ['maduro-con-bocadillo','Torta de plátano maduro con queso y bocadillo'], ['maduro-en-sarten','Torta de plátano maduro en sartén'],
   ['semana-santa','Dulces de Semana Santa'], ['dulces-de-semana-santa','Dulces de Semana Santa'],
@@ -1471,7 +1478,10 @@ const lunchboxTypes = new Map([
   ['para-cuidarse','Para cuidarse'], ['economicas','Económicas']
 ]);
 const snackTypes = new Map([['salados','Salados'],['costenos','Costeños'],['dulces','Dulces']]);
+const wrappedTypes = new Map([['pasteles-costenos','Pasteles costeños'],['tamales','Tamales'],['envueltos','Envueltos']]);
 const categoryLinks = new Map([
+  ['tamales-y-pasteles','envolturas'], ['tamales-pasteles-y-envueltos','envolturas'],
+  ...Array.from(wrappedTypes, ([key,type])=>[key,'envolturas:'+type]),
   ['pasabocas','pasabocas'], ['sushi','pasabocas'], ['pasabocas-estilo-sushi','pasabocas'],
   ...Array.from(snackTypes, ([key,type])=>['pasabocas-'+key,'pasabocas:'+type]),
   ['frappes','bebidas:Frappés'], ['frappe','bebidas:Frappés'], ['frapes','bebidas:Frappés'], ['frape','bebidas:Frappés'],
@@ -1499,7 +1509,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=sushi901');
+    const response = await fetch('catalogo.json?v=tamales917');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
