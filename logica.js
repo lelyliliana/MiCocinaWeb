@@ -120,9 +120,23 @@ const Kitchen = (() => {
       const keys=norm([recipe.title,...(recipe.searchAliases||[])].join(' ')).split(/[^a-z0-9]+/);
       return words.every(w=>keys.includes(w));
     }
-    if (/^(jugos?|zumos?)(?: (?:de frutas?|naturales?))?$/.test(term)) return recipe.drinkType === 'Jugos de frutas';
-    if (/^(?:coctel(?:es)?(?: sin alcohol| virgen(?:es)?)?|mocktails?)$/.test(term)) return recipe.drinkType === 'Cócteles sin alcohol';
+    const green = recipe.drinkType === 'Jugos verdes';
+    const mixed = green || recipe.drinkType === 'Otros jugos mixtos';
+    const fruit = recipe.drinkType === 'Jugos de frutas';
+    if (/^(jugos?|zumos?)(?: naturales?)?$/.test(term)) return fruit || mixed;
+    if (/^(jugos?|zumos?) de frutas?$/.test(term)) return fruit;
+    if (/^(?:jugos?|zumos?|licuados?|batidos?) (?:mixtos?|(?:de )?(?:frutas? y )?(?:verduras?|vegetales?))$/.test(term)) return mixed;
     if (/^jugos y cocteles(?: sin alcohol)?$/.test(term)) return !!recipe.drinkType;
+    if (/^(?:jugos?|zumos?) sin alcohol$/.test(term)) return fruit || mixed;
+    const greenQuery = /^(?:jugos?|zumos?|licuados?|batidos?|smoothies?) verdes?(?:\s|$)/.test(term);
+    if (greenQuery && !recipe.personal && !green) return false;
+    if (mixed && (greenQuery || /^(?:jugos?|zumos?|licuados?|batidos?)\s/.test(term))) {
+      const words = term.split(/[^a-z0-9]+/).slice(greenQuery ? 2 : 1)
+        .filter(w=>w && !['de','del','con','y','la','el','en'].includes(w));
+      const names = norm([recipe.title,...(recipe.searchAliases||[]),...recipe.ingredients.map(i=>i.name)].join(' ')).split(/[^a-z0-9]+/);
+      return words.every(word=>names.includes(word));
+    }
+    if (/^(?:coctel(?:es)?(?: sin alcohol| virgen(?:es)?)?|mocktails?)$/.test(term)) return recipe.drinkType === 'Cócteles sin alcohol';
     if (recipe.drinkType && term) {
       if (/\bcon alcohol\b/.test(term)) return false;
       const kind = recipe.drinkType;

@@ -700,7 +700,7 @@ function refreshRecipes() {
   for (const type of lunchboxTypes.values()) el('option',type,boxes).value = 'loncheras:'+type;
   const drinks = el('optgroup',null,$('category'));
   drinks.label = 'Bebidas por tipo';
-  for (const type of ['Jugos de frutas','Cócteles sin alcohol','Sin alcohol','Alcohol opcional','Con alcohol']) {
+  for (const type of ['Jugos de frutas','Jugos verdes','Otros jugos mixtos','Cócteles sin alcohol','Sin alcohol','Alcohol opcional','Con alcohol']) {
     el('option',type,drinks).value = 'bebidas:'+type;
   }
   $('category').value = category;
@@ -957,7 +957,7 @@ function recipeCard(recipe,parent,open = false,servings) {
   const card = el('article',null,parent);
   const illustrated = artwork(recipe,card,'recipes');
   const wine=recipe.wineBatch && !recipe.personal;
-  const badge = wine ? [recipe.category,recipe.alcohol] : recipe.drinkType && !recipe.personal ? [recipe.drinkType==='Jugos de frutas'?'Jugo':'Cóctel',recipe.alcohol] : [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
+  const badge = wine ? [recipe.category,recipe.alcohol] : recipe.drinkType && !recipe.personal ? [recipe.drinkType==='Cócteles sin alcohol'?'Cóctel':recipe.id==='COM-009'?'Batido verde':recipe.drinkType==='Jugos verdes'?'Jugo verde':'Jugo',recipe.alcohol] : [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
   const inLunchboxes = recipe.lunchbox && ($('category').value.startsWith('loncheras:') || $('category').value==='Loncheras' || recipe.category==='Loncheras');
   el('span',inLunchboxes ? 'Loncheras · '+recipe.lunchbox.type : badge.join(' · '),card,'badge');
   if (recipe.personal) el('span','Mi receta',card,'badge');
@@ -1450,6 +1450,9 @@ const lunchboxTypes = new Map([
   ['para-cuidarse','Para cuidarse'], ['economicas','Económicas']
 ]);
 const categoryLinks = new Map([
+  ['jugos-mixtos','Jugos de frutas y verduras'], ['jugos-de-frutas-y-verduras','Jugos de frutas y verduras'],
+  ['jugos-verdes','bebidas:Jugos verdes'], ['jugo-verde','bebidas:Jugos verdes'],
+  ['otros-jugos-mixtos','bebidas:Otros jugos mixtos'],
   ['dips','Dips y cremas para picar'], ['dip','Dips y cremas para picar'],
   ['panaderia-colombiana','Panadería colombiana'], ['panaderia','Panadería colombiana'],
   ['loncheras','Loncheras'],
@@ -1471,7 +1474,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=dips840');
+    const response = await fetch('catalogo.json?v=jugos865');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

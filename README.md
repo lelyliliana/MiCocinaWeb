@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 840 recetas, 521 ingredientes y 36 técnicas. Las 1397 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 865 recetas, 521 ingredientes y 36 técnicas. Las 1422 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 840 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 367 recetas. Al excluir Aceites en Fritos se muestran las dos versiones de chicharrones, que se cocinan con su propia grasa. Al quitar el filtro se ven las 25 recetas de la categoría.
+Comprobación con el catálogo público de 865 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 392 recetas. Al excluir Aceites en Fritos se muestran las dos versiones de chicharrones, que se cocinan con su propia grasa. Al quitar el filtro se ven las 25 recetas de la categoría.
 
 ## Panadería colombiana
 
@@ -421,20 +421,30 @@ Referencias de consulta
 - [Australian Wine Research Institute, clarificantes](https://www.awri.com.au/industry_support/winemaking_resources/frequently_asked_questions/fining_agents/)
 - [Northeast Winemaking, vino de Jamaica](https://northeastwinemaking.com/pages/hibiscus-flower-wine)
 
+## Jugos de frutas y verduras
+
+[Las 26 preparaciones](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=jugos-mixtos) · [16 jugos verdes](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=jugos-verdes) · [10 combinaciones de otros colores](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=otros-jugos-mixtos)
+
+JUG-001 a JUG-015 reúnen los jugos verdes y JUG-016 a JUG-025 combinan frutas con zanahoria, remolacha, tomate u otras verduras. Cada receta nueva tiene su propia ilustración, rinde aproximadamente dos vasos y se prepara en licuadora sin azúcar añadida. Los pesos se refieren a la parte comestible. Las fichas indican cómo servir con pulpa o colar, según la preparación. Las cantidades y tiempos son estimados y quedan pendientes de prueba en cocina.
+
+COM-009 sigue en Desayunos y en el menú del día 3, con los mismos ingredientes y una porción. Comparte la selección verde sin duplicarse. BIZ-040 y la ficha de su ingrediente enlazan a JUG-001. Al excluir espinaca se ocultan también las preparaciones que la incluyen a través del jugo. La lista de compras conserva la medida de jugo que pide el bizcocho.
+
+Comprobaciones del catálogo público. «Jugo verde» y «jugos verdes» devuelven 16 bebidas. «Jugos mixtos» devuelve 26 y «jugo de remolacha» devuelve 4. Al excluir apio permanecen 23 combinaciones. La búsqueda «bizcocho de jugo verde» conserva el acceso al bizcocho. Para la manipulación se consultaron las recomendaciones de la FDA sobre [frutas y verduras crudas](https://www.fda.gov/media/83235/download) y [jugos preparados en casa](https://www.fda.gov/media/80001/download).
+
 ## Jugos y cócteles sin alcohol
 
-[Ver las 15 bebidas de frutas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=jugos-y-cocteles). La categoría «Jugos y cócteles» reúne doce preparaciones nuevas y tres fichas de Navidad que conservan sus identificadores, porciones y categorías. En «Bebidas por tipo» se puede elegir entre dos grupos.
+[Ver las 41 bebidas de la categoría](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=jugos-y-cocteles). Además de los dos grupos de jugos mixtos descritos arriba, «Bebidas por tipo» conserva las dos selecciones originales.
 
 - [7 jugos de frutas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=jugos). Maracuyá con naranja, mango con piña y jengibre, guayaba con fresa, lulo con piña, patilla con limón, guanábana con mandarina y el jugo festivo BEB-015.
 - [8 cócteles sin alcohol](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=cocteles-sin-alcohol). Piña colada sin alcohol, soda de mango y maracuyá, mora con mandarina, mojito de pepino, tamarindo con piña, soda de corozo con naranja, ponche de frutas BEB-012 y cóctel navideño BEB-016.
 
 Las fichas BEB-019 a BEB-030 rinden dos vasos y tienen ilustraciones propias generadas con IA. Las cantidades y los tiempos son estimaciones pendientes de prueba en cocina. Las preparaciones nuevas usan el dulzor de la fruta, sin agregar azúcar, miel ni panela. Las fichas anteriores conservan sus ingredientes opcionales. La piña colada con ron permanece como BEB-014 y se excluye de esta selección.
 
-El buscador admite «patilla» y «sandía», las dos variantes «maracuyá con naranja» y «naranja con maracuyá», y «mocktails». El grupo general de bebidas incluye 33 sin alcohol, 3 con alcohol opcional y 14 con alcohol.
+El buscador admite «patilla» y «sandía», las dos variantes «maracuyá con naranja» y «naranja con maracuyá», y «mocktails». El grupo general de bebidas incluye 59 sin alcohol, 3 con alcohol opcional y 14 con alcohol.
 
 ## Bebidas navideñas
 
-[Ver las 50 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
+[Ver las 76 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
 
 Cuando hay un intervalo de porciones, el cálculo parte del punto medio y muestra el rendimiento original. Ambos extremos de las cantidades cambian al ajustar las porciones. La lista usa el extremo inferior y la primera opción de cada alternativa. Por defecto excluye el licor opcional. Las recetas personales editadas mantienen el formato de cantidad única y no heredan la clasificación de alcohol.
 
