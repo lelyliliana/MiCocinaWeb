@@ -763,6 +763,12 @@ function ingredientCard(ingredient,parent) {
   el('summary','Selección, conservación y alternativas',details);
   ingredientDetails(ingredient,details);
   howToMake(ingredient.id,card);
+  const preparations = (ingredient.preparationIds || []).map(id => recipeById.get(id))
+    .filter(recipe => recipe && allowedSuggestion(recipe));
+  if (preparations.length) {
+    el('h3','Cómo prepararlo en casa',card);
+    preparations.forEach(recipe => button(recipe.title,card,() => showRecipe(recipe.id),{link:true}));
+  }
   cubeLink(ingredient,card);
   const actions = el('div',null,card,'tools');
   button(state.Despensa.some(i => i.id === ingredient.id) ? 'Quitar de despensa' : 'Tengo este ingrediente',actions,() => togglePantry(ingredient.id),{write:true});
@@ -1325,6 +1331,10 @@ function drawView() {
     if (category.startsWith('bebidas:') && rows.some(r=>r.drinkType && category==='bebidas:'+r.drinkType)) {
       rows.sort((a,b)=>Number(b.category==='Jugos y cócteles')-Number(a.category==='Jugos y cócteles'));
     }
+    if (/^chicharron(es)?$/.test(Kitchen.norm(query))) {
+      const direct = new Set(byId.get('chicharron-en-trozos')?.preparationIds);
+      rows.sort((a,b)=>Number(direct.has(b.id))-Number(direct.has(a.id)));
+    }
     componentFirst(rows,query);
     if (ingredientFilter) {
       el('p','Recetas con '+byId.get(ingredientFilter)?.name,parent);
@@ -1361,6 +1371,8 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['chicharrones','Chicharrones crocantes'], ['chicharrones-crocantes','Chicharrones crocantes'],
+  ['chicharrones-olla','Chicharrones crocantes en olla'], ['chicharrones-airfryer','Chicharrones crocantes en freidora de aire'],
   ['hallacas','Hallacas'], ['hayacas','Hallacas'], ['hallacas-costenas','Hallacas costeñas'], ['hallacas-venezolanas','Hallacas venezolanas'],
   ['pollo-apanado','Pollo apanado crujiente en sartén'], ['milanesa-de-pollo','Pollo apanado crujiente en sartén'],
   ['pandebono','pandebono'], ['pan-de-bono','pan de bono'],
@@ -1425,7 +1437,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=hallacas824');
+    const response = await fetch('catalogo.json?v=chicharrones826');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

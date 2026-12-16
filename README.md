@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 824 recetas, 519 ingredientes y 36 técnicas. Las 1379 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 826 recetas, 520 ingredientes y 36 técnicas. Las 1382 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,7 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 824 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 351 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 23 recetas.
+Comprobación con el catálogo público de 826 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 353 recetas. Al excluir Aceites en Fritos se muestran las dos versiones de chicharrones, que se cocinan con su propia grasa. Al quitar el filtro se ven las 25 recetas de la categoría.
 
 ## Panadería colombiana
 
@@ -69,6 +69,18 @@ Las categorías principales son Postres (15), Bebidas (10), Conservas y untables
 Se adaptaron las cantidades de endulzantes y se reemplazaron los jarabes por fruta, dátiles, panela o azúcar según el plato. La colección no garantiza ausencia de azúcares ni de alérgenos. El filtro «Azúcares» incluye azúcar común y de coco. La panela y el dátil se seleccionan por separado. Revisar las etiquetas de panes, bebidas vegetales y cacao. Las fichas con mantequillas de maní y almendras o crema de coco enlazan las bases caseras y el filtro incorpora sus ingredientes.
 
 Referencias para la cocción y el enfriado · [Temperatura de las preparaciones con huevo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [enfriamiento del arroz](https://www.food.gov.uk/print/pdf/node/4286#page=2).
+
+## Chicharrones crocantes
+
+[Las dos recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chicharrones) · [En olla](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chicharrones-olla) · [En freidora de aire](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chicharrones-airfryer)
+
+FRI-019 y FRI-020 se comparten entre Fritos, Acompañamientos y Proteínas. Cada ficha parte de cuatro porciones ajustables. Son adaptaciones caseras con tiempos orientativos, pendientes de prueba en cocina. Las tres ilustraciones se generaron con IA.
+
+La panceta fresca se registra como «tocino carnudo con cuero». El ingrediente ya cocinado «chicharrón en trozos» conserva sus cinco usos anteriores. Sus enlaces de preparación respetan los filtros activos sin sumar ingredientes adicionales a las compras. Al buscar «chicharrón» o «chicharrones» se muestran primero las dos recetas de base.
+
+- Para las tiras con paticas se tomó como referencia la cocción en agua y grasa propia del [recetario del ICBF](https://www.icbf.gov.co/sites/default/files/caracterizacion-composicion-18-preparaciones-tradicionales-icbf1_0.pdf#page=20).
+- Para los cubos se adaptaron la [distribución por tandas](https://www.almacenesfuller.com.co/chicharron-de-cerdo-en-freidora-de-aire/) y el [dorado a dos temperaturas](https://www.pulzo.com/vivir-bien/como-preparar-unos-crocantes-chicharrones-air-fryer-PP2027800A).
+- [Referencia para la temperatura interna y el reposo de los cortes de cerdo](https://www.foodsafety.gov/print/pdf/node/10?id=safe-min#page=2).
 
 ## Hallacas
 
