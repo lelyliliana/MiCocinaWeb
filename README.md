@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 800 recetas, 517 ingredientes y 36 técnicas. Las 1353 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 813 recetas, 517 ingredientes y 36 técnicas. Las 1366 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -16,7 +16,27 @@ En Recetas, Favoritos y Puedo preparar, abre los filtros junto a Categoría y el
 
 El filtro usa identificadores del catálogo, incluidos los ingredientes opcionales, las preparaciones vinculadas y las alternativas reconocidas en las notas de ingredientes. Considera también las recetas personales cargadas. No deduce la composición de productos envasados ni analiza todos los pasos. No certifica la ausencia de alérgenos.
 
-Comprobación con el catálogo público de 800 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 343 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+Comprobación con el catálogo público de 813 recetas sin otros filtros. Al excluir Aceites y Azúcares quedan 347 recetas. Con Aceites, la categoría Fritos queda vacía y al quitar el filtro vuelven sus 22 recetas.
+
+## Loncheras
+
+[24 ideas para llevar](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras) · [8 escolares](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-escolares) · [6 para el trabajo](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-trabajo) · [5 para cuidarse](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-para-cuidarse) · [5 económicas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-economicas)
+
+Desde el inicio o desde Categoría se accede a Loncheras. Las 13 recetas LON-001 a LON-013 cuentan con ilustraciones propias, porciones ajustables y perfiles de alérgenos. Las otras 11 mantienen su identificador, sus ingredientes y su categoría original. Así se conservan los favoritos y se evita contar dos veces la misma preparación.
+
+- Escolares comparte ARE-010 y AIR-003. Las arepitas usan la misma masa y el mismo relleno en formato pequeño.
+- Para el trabajo comparte ARR-002, BUR-003, ENS-036 y ENS-058.
+- Para cuidarse comparte ENS-077 y COM-021. Es una agrupación de ideas sin indicación dietética.
+- Económicas comparte COM-017, BLL-010 y AIR-051.
+
+Al abrir Ingredientes y preparación, el apartado Para llevar explica cómo empacar la comida. La fruta y el agua son sugerencias individuales que respetan las exclusiones y no se incorporan a las compras. Las minipizzas enlazan el pan pita ARA-007. El filtro de ingredientes considera también esa preparación. Las recetas nuevas son propuestas caseras sin prueba de cocina. Ajusta el corte y la porción a la edad de quien las va a comer.
+
+Referencias de conservación y cocción
+
+- [Transporte en frío en loncheras, Virginia Cooperative Extension](https://eatsmartmovemoreva.org/wp-content/uploads/2024/05/Pack-It-Cookbook_May-2024.pdf#page=29)
+- [Cadena de frío y conservación en caliente, USDA](https://ask.fsis.usda.gov/article/Que-es-la-Zona-de-peligro)
+- [Arroz cocido, Food Standards Agency](https://www.food.gov.uk/print/pdf/node/4286#page=2)
+- [Temperaturas internas, FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures)
 
 ## Antojos cremosos
 
