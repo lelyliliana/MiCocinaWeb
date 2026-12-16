@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 865 recetas, 521 ingredientes y 36 técnicas. Las 1422 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 874 recetas, 521 ingredientes y 36 técnicas. Las 1431 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Excluir ingredientes
 
@@ -420,6 +420,18 @@ Referencias de consulta
 - [Australian Wine Research Institute, estabilidad antes de embotellar](https://www.awri.com.au/industry_support/winemaking_resources/storage-and-packaging/pre-packaging-preparation/microbiological-stability-sterility-check/)
 - [Australian Wine Research Institute, clarificantes](https://www.awri.com.au/industry_support/winemaking_resources/frequently_asked_questions/fining_agents/)
 - [Northeast Winemaking, vino de Jamaica](https://northeastwinemaking.com/pages/hibiscus-flower-wine)
+
+## Frappés
+
+[Ver los 10 frappés](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=frappes). En Recetas, abre Categoría y elige Frappés en «Bebidas por tipo». El buscador admite «frapé», «frappe», «frappés» y combinaciones como «frappé de mango» o «frapé con café».
+
+Se conserva el frappé de café y crema de coco DUL-034 en Antojos cremosos. Las nueve recetas FRP-001 a FRP-009 se suman a Bebidas y cuentan con ilustraciones propias generadas con IA.
+
+- Con café se pueden preparar café con arequipe y moka con canela.
+- Las opciones cremosas incluyen vainilla, fresa con yogur, limón con coco y chocolate con banano.
+- Las tres a base de agua combinan mango con maracuyá, lulo con hierbabuena y piña con jengibre.
+
+Las cantidades, los tiempos y el rendimiento de dos vasos son orientativos y están pendientes de prueba en cocina. Usa ingredientes fríos y una licuadora apta para hielo. Para conservar los cristales, tritura por pulsos y sirve de inmediato.
 
 ## Jugos de frutas y verduras
 

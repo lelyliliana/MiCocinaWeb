@@ -120,13 +120,18 @@ const Kitchen = (() => {
       const keys=norm([recipe.title,...(recipe.searchAliases||[])].join(' ')).split(/[^a-z0-9]+/);
       return words.every(w=>keys.includes(w));
     }
+    if (recipe.drinkType === 'Frappés' && /^(?:frapp?es?|granizados?)(?:\s|$)/.test(term)) {
+      const words = term.split(/[^a-z0-9]+/).slice(1).filter(w=>w && !['de','del','con','y','la','el','en'].includes(w));
+      const names = norm([recipe.title,...(recipe.searchAliases || [])].join(' ')).split(/[^a-z0-9]+/);
+      return words.every(w=>names.includes(w));
+    }
     const green = recipe.drinkType === 'Jugos verdes';
     const mixed = green || recipe.drinkType === 'Otros jugos mixtos';
     const fruit = recipe.drinkType === 'Jugos de frutas';
     if (/^(jugos?|zumos?)(?: naturales?)?$/.test(term)) return fruit || mixed;
     if (/^(jugos?|zumos?) de frutas?$/.test(term)) return fruit;
     if (/^(?:jugos?|zumos?|licuados?|batidos?) (?:mixtos?|(?:de )?(?:frutas? y )?(?:verduras?|vegetales?))$/.test(term)) return mixed;
-    if (/^jugos y cocteles(?: sin alcohol)?$/.test(term)) return !!recipe.drinkType;
+    if (/^jugos y cocteles(?: sin alcohol)?$/.test(term)) return fruit || mixed || recipe.drinkType === 'Cócteles sin alcohol';
     if (/^(?:jugos?|zumos?) sin alcohol$/.test(term)) return fruit || mixed;
     const greenQuery = /^(?:jugos?|zumos?|licuados?|batidos?|smoothies?) verdes?(?:\s|$)/.test(term);
     if (greenQuery && !recipe.personal && !green) return false;
