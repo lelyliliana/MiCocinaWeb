@@ -1402,6 +1402,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['semana-santa','Dulces de Semana Santa'], ['dulces-de-semana-santa','Dulces de Semana Santa'],
   ['chocoflan','Chocoflan'], ['chocoflam','Chocoflan'], ['pastel-imposible','Chocoflan'],
   ['chorizos','Chorizos caseros'], ['chorizos-caseros','Chorizos caseros'],
   ['chorizos-con-tripa','Chorizos caseros con tripa natural'], ['chorizos-sin-tripa','Chorizos caseros sin tripa en sartén'],
@@ -1476,7 +1477,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=chocoflan875');
+    const response = await fetch('catalogo.json?v=dulces884');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

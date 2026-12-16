@@ -90,6 +90,13 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    // Distingue papa de papaya y el dulce de coco del bollo dulce de coco.
+    if (term === 'dulce de papa' || term === 'dulce de coco') {
+      return [recipe.title,...(recipe.searchAliases || [])].some(name=>{
+        const label = norm(name);
+        return label === term || label.startsWith(term+' ');
+      });
+    }
     // El bulgur también se llama «trigo para quibbe». Buscar el plato por sí solo
     // no debe devolver todas las recetas que usen ese grano.
     if (/^(?:quibbe|quibe|kibbe|kibe|quibbeh|kibbeh)s?$/.test(term)) {

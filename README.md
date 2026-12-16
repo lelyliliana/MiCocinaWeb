@@ -4,7 +4,23 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 875 recetas, 521 ingredientes y 36 técnicas. Las 1432 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 884 recetas, 522 ingredientes y 36 técnicas. Las 1442 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Dulces de Semana Santa
+
+[Ver las nueve recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=semana-santa) · Postres · POS-137 a POS-145
+
+La colección reúne preparaciones caseras de ñame, papa, papaya verde, arroz, pan, mongo mongo, coco, piña y corozo. Cada ficha explica cómo reconocer el punto del dulce por su textura. Los rendimientos y tiempos son orientativos. Las recetas están pendientes de prueba en cocina.
+
+El arroz con leche y canela es distinto de DUL-016, que lleva almendras y dátiles. El dulce de pan se cocina en olla con pan blanco del día anterior. El mongo mongo es una adaptación para una tanda pequeña en una jornada. El dulce de corozo se presenta colado y sin semillas.
+
+El acceso de inicio abre la misma colección que la búsqueda «Dulces de Semana Santa». Las búsquedas «dulce de papa» y «dulce de coco» distinguen el plato de la papaya y del bollo dulce de coco. El diccionario incluye el pan blanco y los vínculos con los ingredientes de las nueve fichas. Se ajustó el contador de Sabores de mi tierra a los 66 resultados de su búsqueda.
+
+### Referencias de la colección
+
+- [Alcaldía de Montería, feria de dulces de Semana Santa](https://www.monteria.gov.co/publicaciones/3952/monteria-me-sabe-a-tradicion-empezo-a-endulzar-la-semana-santa/) y [tradición del mongo mongo](https://www.monteria.gov.co/publicaciones/3972/mongo-mongo-el-rey-de-los-dulces-en-el-festival-monteria-me-sabe-a-tradicion/).
+- [Ministerio de Cultura, inventario de cocinas tradicionales colombianas](https://patrimonio.mincultura.gov.co/SiteAssets/Paginas/INVENTARIO-DE-RECETAS-DE-COCINAS-TRADICIONALES-COLOMBIANAS/Matriz%20inventario%20actualizada.pdf#page=96) y [Secretos para contar, Comidas de Semana Santa en Córdoba](https://secretosparacontar.org/wp-content/uploads/2024/01/El-hombre-y-su-cultura_0-9bc.pdf#page=129). Las versiones familiares varían en sus frutas, especias y leches.
+- [FoodSafety.gov, refrigeración](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety) y [Food Standards Agency, conservación del arroz cocido](https://www.food.gov.uk/sites/default/files/media/document/sfbb-childminders-pack_0_1.pdf#page=22).
 
 ## Chocoflan
 
