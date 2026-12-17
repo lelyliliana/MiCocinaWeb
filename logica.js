@@ -90,6 +90,19 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    const coffee = recipe.drinkType==='Cafés' || !!recipe.additionalDrinkTypes?.includes('Cafés');
+    if (term==='cafes' || term==='bebidas con cafe') return coffee;
+    if (coffee) {
+      if (term==='cafe') return true;
+      if (/^(?:cafes?|bebidas?) (?:con|sin) (?:alcohol|licor)$/.test(term)) {
+        return recipe.alcohol===(term.includes(' sin ') ? 'Sin alcohol' : 'Con alcohol');
+      }
+      if (term.startsWith('cafe ')) {
+        const names = norm([recipe.title,...(recipe.searchAliases || [])].join(' ')).split(/[^a-z0-9]+/);
+        const words = term.split(/\s+/).slice(1).filter(w=>!['con','de','del','la','en','y'].includes(w));
+        if (words.length && words.every(w=>names.includes(w))) return true;
+      }
+    }
     if (term==='tamal' || term==='tamales') {
       if (recipe.wrappedType) return recipe.wrappedType!=='Envueltos';
       return norm([recipe.title,...(recipe.searchAliases || [])].join(' ')).split(/[^a-z0-9]+/).some(w=>w==='tamal' || w==='tamales');

@@ -4,7 +4,17 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 917 recetas, 522 ingredientes y 37 técnicas. Las 1476 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 942 recetas, 524 ingredientes y 37 técnicas. Las 1503 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Cafés
+
+[Ver las 30 bebidas con café](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=cafes). En Recetas, abre Categoría y elige Cafés dentro de Bebidas por tipo.
+
+Las fichas CAF-001 a CAF-025 incluyen tinto colombiano, café con panela, preparaciones de cafetería, versiones con hielo y postres de café. La selección también muestra tres frappés (DUL-034, FRP-001 y FRP-002), la crema de whisky (BEB-009) y la crema de café (BEB-010). Estas cinco fichas conservan sus identificadores y filtros de origen. Busca «cafés» para ver las bebidas o «café» para incluir panes y postres.
+
+El diccionario distingue el café molido del soluble y del café ya preparado. La ficha de café preparado explica cómo hacer una base de filtro y enlaza tres métodos. También se incorporó el agua tónica. Las 27 ilustraciones nuevas se generaron con IA. Las proporciones y tiempos son orientativos y las recetas no se han probado en cocina.
+
+Las versiones caseras se adaptaron con apoyo de las guías de [espresso](https://coffeehow.co/how-to-make-espresso/), [café vietnamita con filtro phin](https://nguyencoffeesupply.com/blogs/vietnamese-coffee-brew-guide/vietnamese-iced-coffee), [extracción en frío](https://athome.starbucks.com/brewing-guide/how-make-cold-brew-coffee-mason-jar) y [café irlandés](https://iba-world.com/iba-cocktail/irish-coffee/). El cold brew de esta colección reposa en la nevera y la versión de café irlandés usa menos whisky que la fórmula de la IBA.
 
 ## Tamales, pasteles y envueltos
 

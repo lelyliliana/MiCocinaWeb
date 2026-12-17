@@ -671,6 +671,7 @@ function matchingRecipes() {
     && Kitchen.allergenAllowed(recipe,allergen,strict)
     && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (recipe.snackType && category==='pasabocas')
       || (recipe.wrappedType && category==='envolturas')
+      || (recipe.additionalDrinkTypes?.some(type=>category==='bebidas:'+type))
       || (recipe.drinkType && category==='bebidas:'+recipe.drinkType) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
     && (!ingredientFilter || recipe.ingredients.some(i=>i.canonicalId===ingredientFilter))
     && Kitchen.searchRecipe(recipe,query,byId));
@@ -704,7 +705,7 @@ function refreshRecipes() {
   }
   const drinks = el('optgroup',null,$('category'));
   drinks.label = 'Bebidas por tipo';
-  for (const type of ['Jugos de frutas','Jugos verdes','Otros jugos mixtos','Frappés','Cócteles sin alcohol','Sin alcohol','Alcohol opcional','Con alcohol']) {
+  for (const type of ['Jugos de frutas','Jugos verdes','Otros jugos mixtos','Cafés','Frappés','Cócteles sin alcohol','Sin alcohol','Alcohol opcional','Con alcohol']) {
     el('option',type,drinks).value = 'bebidas:'+type;
   }
   $('category').value = category;
@@ -961,7 +962,7 @@ function recipeCard(recipe,parent,open = false,servings) {
   const card = el('article',null,parent);
   const illustrated = artwork(recipe,card,'recipes');
   const wine=recipe.wineBatch && !recipe.personal;
-  const badge = wine ? [recipe.category,recipe.alcohol] : recipe.drinkType && !recipe.personal ? [recipe.drinkType==='Frappés'?'Frappé':recipe.drinkType==='Cócteles sin alcohol'?'Cóctel':recipe.id==='COM-009'?'Batido verde':recipe.drinkType==='Jugos verdes'?'Jugo verde':'Jugo',recipe.alcohol] : [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
+  const badge = wine ? [recipe.category,recipe.alcohol] : recipe.drinkType && !recipe.personal ? [recipe.drinkType==='Cafés'?'Café':recipe.drinkType==='Frappés'?'Frappé':recipe.drinkType==='Cócteles sin alcohol'?'Cóctel':recipe.id==='COM-009'?'Batido verde':recipe.drinkType==='Jugos verdes'?'Jugo verde':'Jugo',recipe.alcohol] : [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
   const inLunchboxes = recipe.lunchbox && ($('category').value==='Loncheras' || recipe.category==='Loncheras');
   const inSnacks = recipe.snackType && $('category').value==='pasabocas';
   const inWraps = recipe.wrappedType && $('category').value==='envolturas';
@@ -973,6 +974,7 @@ function recipeCard(recipe,parent,open = false,servings) {
     el('span',recipe.cookMinutes ? 'Cocción '+Kitchen.duration(recipe.cookMinutes) : 'Sin cocción',card,'badge');
     if (wine) el('span','Maduración de varios meses',card,'badge');
     if (recipe.chillTime) el('span','En nevera · '+recipe.chillTime,card,'badge');
+    if (recipe.freezeTime) el('span','Congelación · '+recipe.freezeTime,card,'badge');
     if (recipe.cubeMl) el('span','Congelación · unas 6 h',card,'badge');
     if(recipe.marinade) el('span','Adobo '+recipe.marinade,card,'badge');
   }
@@ -1089,6 +1091,7 @@ function recipeCard(recipe,parent,open = false,servings) {
     if (recipe[key] != null) preparation.push(label+': '+Kitchen.cookingValue(key,recipe[key],suffix));
   }
   if (recipe.chillTime && !recipe.personal) preparation.push('En nevera · '+recipe.chillTime);
+  if (recipe.freezeTime && !recipe.personal) preparation.push('Congelación · '+recipe.freezeTime);
   if (preparation.length) el('p',preparation.join(' · '),details,'notice');
   preparationList(details,'Preparación',recipe.steps); preparationList(details,'Montaje por capas',recipe.layers);
   if (!wine) techniqueLinks(recipe,details);
@@ -1383,6 +1386,10 @@ function drawView() {
       const direct = new Set(byId.get('chicharron-en-trozos')?.preparationIds);
       rows.sort((a,b)=>Number(direct.has(b.id))-Number(direct.has(a.id)));
     }
+    if (category==='bebidas:Cafés' || /^cafes?$/.test(Kitchen.norm(query))) {
+      const rank = r => r.drinkType==='Cafés' ? 0 : r.additionalDrinkTypes?.includes('Cafés') ? 1 : 2;
+      rows.sort((a,b)=>rank(a)-rank(b));
+    }
     componentFirst(rows,query);
     if (ingredientFilter) {
       el('p','Recetas con '+byId.get(ingredientFilter)?.name,parent);
@@ -1481,6 +1488,7 @@ collections.set('envueltos', 'Envueltos colombianos');
 const categoryLinks = new Map([
   ['tamales-y-pasteles','envolturas'], ['tamales-pasteles-y-envueltos','envolturas'],
   ['pasabocas','pasabocas'], ['sushi','pasabocas'], ['pasabocas-estilo-sushi','pasabocas'],
+  ['cafes','bebidas:Cafés'], ['cafe','bebidas:Cafés'],
   ['frappes','bebidas:Frappés'], ['frappe','bebidas:Frappés'], ['frapes','bebidas:Frappés'], ['frape','bebidas:Frappés'],
   ['jugos-mixtos','Jugos de frutas y verduras'], ['jugos-de-frutas-y-verduras','Jugos de frutas y verduras'],
   ['jugos-verdes','bebidas:Jugos verdes'], ['jugo-verde','bebidas:Jugos verdes'],
@@ -1505,7 +1513,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=tamales917');
+    const response = await fetch('catalogo.json?v=cafes942');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
