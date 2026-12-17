@@ -90,6 +90,8 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^camaron(?:es)?$/.test(term) && recipe.ingredients.some(i=>i.canonicalId==='camaron' || i.canonicalId==='camaron-cocido')) return true;
+    if (term==='coctel' && recipe.category==='Entradas' && norm(recipe.title).startsWith('coctel ')) return true;
     const coffee = recipe.drinkType==='Cafés' || !!recipe.additionalDrinkTypes?.includes('Cafés');
     if (term==='cafes' || term==='bebidas con cafe') return coffee;
     if (coffee) {

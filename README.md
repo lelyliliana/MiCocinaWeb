@@ -4,7 +4,21 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 942 recetas, 524 ingredientes y 37 técnicas. Las 1503 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 945 recetas, 524 ingredientes y 37 técnicas. Las 1506 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Camarones
+
+[Ver las ocho recetas con camarón](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=camarones). Las búsquedas «camarón» y «camarones» muestran primero las tres preparaciones nuevas, seguidas de cuatro ensaladas y un burrito.
+
+| Ficha | Preparación | Categoría principal |
+| --- | --- | --- |
+| CAM-001 | [Cóctel de camarón](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=coctel-de-camaron) con salsa rosada y cebolla morada | Entradas |
+| CAM-002 | [Camarones al ajillo](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=camarones-al-ajillo) con ajo dorado, mantequilla y perejil | Almuerzos y cenas |
+| CAM-003 | [Camarones apanados crujientes](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=camarones-apanados) en sartén | Fritos |
+
+La ficha del cóctel usa el peso escurrido del camarón cocido. Las otras dos usan el peso del camarón crudo ya pelado. El aceite de fritura se calcula por sartén. Las tres fichas declaran crustáceos. El ajillo enlaza la ensalada ENS-023 como variante y conserva su ficha original.
+
+Recetas caseras con ilustraciones generadas con IA y tiempos orientativos, pendientes de prueba en cocina. Se consultaron la [versión colombiana del cóctel](https://www.mycolombianrecipes.com/es/coctel-de-camarones/) y las [recomendaciones de la FDA sobre cocción y refrigeración](https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling).
 
 ## Cafés
 
