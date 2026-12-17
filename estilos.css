@@ -241,7 +241,6 @@ footer summary::after { margin-left:8px; width:4px; height:4px }
 .dinner p{margin:4px 0 12px}
 .dinner .tech-link{white-space:normal;overflow-wrap:anywhere;text-align:left}
 
-.welcome button[data-collection]{width:min(100%,320px);margin-bottom:8px;white-space:normal}
 
 /* El mismo selector sirve para escritorio y para el panel de filtros compacto. */
 #editExclusions{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:650;padding:8px 11px;min-height:44px;border:1px solid #bfcbb8;background:#fffefa}

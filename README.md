@@ -16,7 +16,7 @@ Aplicación unificada con 917 recetas, 522 ingredientes y 37 técnicas. Las 1476
 | [Tamales](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tamales) | TAM-006 a TAM-012 y TAM-016 | Tolimense, santandereano, valluno, antioqueño, huilense, bogotano, de pipián y vegetariano de arroz. |
 | [Envueltos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=envueltos) | TAM-013 a TAM-015 | Mazorca con queso campesino, maduro con coco y panela, yuca con carne. |
 
-Los grupos del selector se basan en `wrappedType`. La búsqueda «tamales de arroz» reúne los cinco pasteles del Caribe, el huilense y el vegetariano. El tolimense combina maíz y arroz. La búsqueda de la palabra «tamal» evita coincidencias dentro de «nixtamalizada».
+El selector reúne las 16 fichas en «Tamales, pasteles y envueltos». Los enlaces por variedad usan el buscador. La búsqueda «tamales de arroz» reúne los cinco pasteles del Caribe, el huilense y el vegetariano. El tolimense combina maíz y arroz. La búsqueda de la palabra «tamal» evita coincidencias dentro de «nixtamalizada».
 
 Cada ficha enlaza a la técnica ilustrada «Cómo envolver y amarrar tamales y pasteles», accesible también desde Técnicas. Incluye el amarre en cruz, el cierre superior del tolimense y el uso de ameros. Los recortes de hoja figuran en la lista de ingredientes y el hilo de cocina en los utensilios.
 
@@ -31,7 +31,7 @@ Son adaptaciones caseras con tiempos y porciones orientativos, pendientes de pru
 
 ## Pasabocas estilo sushi
 
-[Las 18 recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pasabocas) están disponibles desde el inicio y en el selector de categorías. Las búsquedas «sushi» y «pasabocas» también muestran el conjunto.
+[Las 18 recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pasabocas) se encuentran en la categoría «Pasabocas estilo sushi». Las búsquedas «sushi» y «pasabocas» también muestran el conjunto.
 
 | Grupo | Recetas | Contenido |
 | --- | --- | --- |
@@ -67,7 +67,7 @@ La colección reúne preparaciones caseras de ñame, papa, papaya verde, arroz, 
 
 El arroz con leche y canela es distinto de DUL-016, que lleva almendras y dátiles. El dulce de pan se cocina en olla con pan blanco del día anterior. El mongo mongo es una adaptación para una tanda pequeña en una jornada. El dulce de corozo se presenta colado y sin semillas.
 
-El acceso de inicio abre la misma colección que la búsqueda «Dulces de Semana Santa». Las búsquedas «dulce de papa» y «dulce de coco» distinguen el plato de la papaya y del bollo dulce de coco. El diccionario incluye el pan blanco y los vínculos con los ingredientes de las nueve fichas. Se ajustó el contador de Sabores de mi tierra a los 66 resultados de su búsqueda.
+Busca «Dulces de Semana Santa» para reunir las nueve recetas. Las búsquedas «dulce de papa» y «dulce de coco» distinguen el plato de la papaya y del bollo dulce de coco. El diccionario incluye el pan blanco y los vínculos con los ingredientes de las nueve fichas. La búsqueda «Sabores de mi tierra» reúne 66 recetas.
 
 ### Referencias de la colección
 
@@ -119,7 +119,7 @@ Referencias culinarias para las adaptaciones
 
 [27 ideas para llevar](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras) · [10 escolares](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-escolares) · [7 para el trabajo](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-trabajo) · [5 para cuidarse](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-para-cuidarse) · [5 económicas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=loncheras-economicas)
 
-Desde el inicio o desde Categoría se accede a Loncheras. Las 13 recetas LON-001 a LON-013 cuentan con ilustraciones propias, porciones ajustables y perfiles de alérgenos. Las otras 14 mantienen su identificador, sus ingredientes y su categoría original. Así se conservan los favoritos y se evita contar dos veces la misma preparación.
+La categoría «Loncheras» reúne las 27 ideas. Las 13 recetas LON-001 a LON-013 cuentan con ilustraciones propias, porciones ajustables y perfiles de alérgenos. Las otras 14 mantienen su identificador, sus ingredientes y su categoría original. Así se conservan los favoritos y se evita contar dos veces la misma preparación.
 
 - Escolares comparte ARE-010, AIR-003, PAN-041 y PAN-046. Las arepitas usan la misma masa y el mismo relleno en formato pequeño.
 - Para el trabajo comparte ARR-002, BUR-003, ENS-036, ENS-058 y PAN-044.
@@ -261,6 +261,8 @@ El diccionario incorpora pan pita de trigo, zumaque molido, rábano rojo, dátil
 
 ## Portada y navegación
 
+La portada conserva los cuatro accesos principales y el ingreso con Google. Para mantenerla breve, las colecciones se consultan dentro de Recetas. El selector presenta una opción por categoría y solo desglosa «Bebidas por tipo». Los enlaces anteriores a variedades de loncheras, pasabocas, tamales, pasteles y envueltos abren una búsqueda que se puede borrar para volver a ver el recetario completo.
+
 El botón «Ejecutar cocina» aparece debajo del logo y antes de la presentación y la terminal de chistes. Al entrar desde la portada o mediante un enlace de colección se registra la primera ficha. Al avanzar se añade una sola entrada para el resto del carrusel. Atrás regresa a la primera tarjeta de los resultados actuales y conserva los filtros. Desde la primera tarjeta, Atrás vuelve a la portada. En la portada se mantiene la salida normal del navegador. El botón Inicio va directamente a la portada.
 
 El historial contiene únicamente el nivel de navegación. Las posiciones y los borradores del carrusel se conservan en memoria mientras la vista siga montada. El cambio de lista reinicia el carrusel.
@@ -307,7 +309,7 @@ Se preparan lotes pequeños para refrigerar a 4 °C o menos. Los plazos de consu
 
 ## Sabores de mi tierra
 
-[Ver las 64 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o entrar desde Inicio. La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
+[Ver las 66 fichas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sabores-de-mi-tierra) o buscar «Sabores de mi tierra». La primera entrega añadió 16 preparaciones, ocho ingredientes y 24 ilustraciones originales generadas con IA. La segunda suma 12 bollos, tres ingredientes, una técnica y 16 ilustraciones. El mote de queso SOP-001 conserva sus ingredientes, porciones y preparación. Se agregan dos términos de búsqueda. Las versiones domésticas son adaptaciones con asistencia de IA, con tiempos y rendimientos aproximados y pendientes de prueba en cocina.
 
 - [Buñuelos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bunuelos). Seis recetas BUN-001 a BUN-006. Las dos primeras aparecen también en Navidad. La porción representa una pieza. Para fritura por inmersión, la cantidad de aceite depende del recipiente. El cálculo de ingredientes, despensa y compras conserva un baño de aceite por preparación al variar las porciones.
 - [Peto](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=peto). BEB-017 y BEB-018 se agregan a las bebidas sin alcohol.
@@ -533,7 +535,7 @@ El buscador admite «patilla» y «sandía», las dos variantes «maracuyá con 
 
 ## Bebidas navideñas
 
-[Ver las 76 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
+[Ver las 85 bebidas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bebidas). Las fichas BEB-001 a BEB-016 incluyen 9 bebidas sin alcohol, 3 con licor opcional y 4 con alcohol. En Categoría, el grupo «Bebidas por tipo» permite filtrarlas. Se incorporaron 12 ingredientes y 28 ilustraciones generadas con IA.
 
 Cuando hay un intervalo de porciones, el cálculo parte del punto medio y muestra el rendimiento original. Ambos extremos de las cantidades cambian al ajustar las porciones. La lista usa el extremo inferior y la primera opción de cada alternativa. Por defecto excluye el licor opcional. Las recetas personales editadas mantienen el formato de cantidad única y no heredan la clasificación de alcohol.
 
@@ -559,7 +561,7 @@ Los enlaces entre platos son sugerencias independientes, respetan el filtro de a
 
 ## Navidad en Mi Cocina
 
-[Ver las 69 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). Acceso desde Inicio o buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
+[Ver las 69 recetas de Navidad](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=navidad). También se encuentran buscando «Navidad». Las recetas NAV-001 a NAV-017 incluyen preparación, cocción, marinado cuando corresponde, dificultad, consejos, acompañamientos y presentación. Se añadieron 19 ingredientes y 36 ilustraciones generadas con IA.
 
 Las porciones de 6 a 8 y de 8 a 10 usan 7 y 9 como base para escalar. En la lasaña se parte de 12 láminas y se indica el rango de 12 a 15. Los tiempos orientativos no se escalan con las cantidades. Las compras agrupan ingredientes de las distintas etapas por unidad y dejan por fuera acompañamientos y decoración. Los opcionales solo se incluyen al seleccionarlos. Las recetas no han sido probadas en cocina.
 

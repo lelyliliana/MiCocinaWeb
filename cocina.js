@@ -669,9 +669,9 @@ function matchingRecipes() {
   const allergen=$('allergen').value, strict=$('strict').checked;
   return catalog.recipes.filter(recipe => (view !== 'Favoritos' || favorites.has(recipe.id))
     && Kitchen.allergenAllowed(recipe,allergen,strict)
-    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (recipe.snackType && (category==='pasabocas' || category==='pasabocas:'+recipe.snackType))
-      || (recipe.wrappedType && (category==='envolturas' || category==='envolturas:'+recipe.wrappedType))
-      || (recipe.lunchbox && category==='loncheras:'+recipe.lunchbox.type) || (recipe.drinkType && category==='bebidas:'+recipe.drinkType) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
+    && (!category || recipe.category===category || recipe.additionalCategories?.includes(category) || (recipe.snackType && category==='pasabocas')
+      || (recipe.wrappedType && category==='envolturas')
+      || (recipe.drinkType && category==='bebidas:'+recipe.drinkType) || (recipe.alcohol && category==='bebidas:'+recipe.alcohol))
     && (!ingredientFilter || recipe.ingredients.some(i=>i.canonicalId===ingredientFilter))
     && Kitchen.searchRecipe(recipe,query,byId));
 }
@@ -696,18 +696,12 @@ function refreshRecipes() {
   exclusions.refresh();
   const category = $('category').value, allergen = $('allergen').value;
   $('category').replaceChildren(); el('option','Todas',$('category')).value = '';
-  [...new Set(catalog.recipes.map(r => r.category))].sort().forEach(value => { el('option',value,$('category')).value = value; });
-  const boxes = el('optgroup',null,$('category'));
-  boxes.label = 'Loncheras por tipo';
-  for (const type of lunchboxTypes.values()) el('option',type,boxes).value = 'loncheras:'+type;
-  const wraps = el('optgroup',null,$('category'));
-  wraps.label = 'Tamales, pasteles y envueltos';
-  el('option','Todos',wraps).value = 'envolturas';
-  for (const type of wrappedTypes.values()) el('option',type,wraps).value = 'envolturas:'+type;
-  const snacks = el('optgroup',null,$('category'));
-  snacks.label = 'Pasabocas estilo sushi';
-  el('option','Pasabocas',snacks).value = 'pasabocas';
-  for (const type of snackTypes.values()) el('option',type,snacks).value = 'pasabocas:'+type;
+  const categories = new Map(catalog.recipes.map(r => [r.category, r.category]));
+  categories.set('pasabocas', 'Pasabocas estilo sushi');
+  categories.set('envolturas', 'Tamales, pasteles y envueltos');
+  for (const [value, label] of [...categories].sort((a,b) => a[1].localeCompare(b[1], 'es'))) {
+    el('option',label,$('category')).value = value;
+  }
   const drinks = el('optgroup',null,$('category'));
   drinks.label = 'Bebidas por tipo';
   for (const type of ['Jugos de frutas','Jugos verdes','Otros jugos mixtos','Frappés','Cócteles sin alcohol','Sin alcohol','Alcohol opcional','Con alcohol']) {
@@ -968,9 +962,9 @@ function recipeCard(recipe,parent,open = false,servings) {
   const illustrated = artwork(recipe,card,'recipes');
   const wine=recipe.wineBatch && !recipe.personal;
   const badge = wine ? [recipe.category,recipe.alcohol] : recipe.drinkType && !recipe.personal ? [recipe.drinkType==='Frappés'?'Frappé':recipe.drinkType==='Cócteles sin alcohol'?'Cóctel':recipe.id==='COM-009'?'Batido verde':recipe.drinkType==='Jugos verdes'?'Jugo verde':'Jugo',recipe.alcohol] : [recipe.category,...(recipe.additionalCategories || []),recipe.alcohol].filter(Boolean);
-  const inLunchboxes = recipe.lunchbox && ($('category').value.startsWith('loncheras:') || $('category').value==='Loncheras' || recipe.category==='Loncheras');
-  const inSnacks = recipe.snackType && $('category').value.startsWith('pasabocas');
-  const inWraps = recipe.wrappedType && $('category').value.startsWith('envolturas');
+  const inLunchboxes = recipe.lunchbox && ($('category').value==='Loncheras' || recipe.category==='Loncheras');
+  const inSnacks = recipe.snackType && $('category').value==='pasabocas';
+  const inWraps = recipe.wrappedType && $('category').value==='envolturas';
   el('span',inWraps ? recipe.wrappedType : inSnacks ? 'Pasabocas · '+recipe.snackType : inLunchboxes ? 'Loncheras · '+recipe.lunchbox.type : badge.join(' · '),card,'badge');
   if (recipe.personal) el('span','Mi receta',card,'badge');
   if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
@@ -1366,13 +1360,13 @@ function drawView() {
   } else {
     const category = $('category').value;
     rows = matchingRecipes().filter(recipe=>exclusions.allows(recipe));
-    if (category.startsWith('pasabocas') || (!category && /^(sushi|pasabocas|pasabocas estilo sushi)$/.test(Kitchen.norm(query)))) {
+    if (category==='pasabocas' || (!category && /^(sushi|pasabocas|pasabocas estilo sushi)$/.test(Kitchen.norm(query)))) {
       const order = [...snackTypes.values()];
       rows.sort((a,b)=>order.indexOf(a.snackType)-order.indexOf(b.snackType) ||
         Number(b.collection==='Pasabocas estilo sushi')-Number(a.collection==='Pasabocas estilo sushi'));
     }
     // Las recetas propias de la categoría aparecen antes de las compartidas.
-    if (category.startsWith('loncheras:') || category==='Loncheras') {
+    if (category==='Loncheras') {
       const order = [...lunchboxTypes.values()];
       rows.sort((a,b)=>(order.indexOf(a.lunchbox?.type)-order.indexOf(b.lunchbox?.type)) ||
         Number(b.category==='Loncheras')-Number(a.category==='Loncheras'));
@@ -1478,12 +1472,15 @@ const lunchboxTypes = new Map([
   ['para-cuidarse','Para cuidarse'], ['economicas','Económicas']
 ]);
 const snackTypes = new Map([['salados','Salados'],['costenos','Costeños'],['dulces','Dulces']]);
-const wrappedTypes = new Map([['pasteles-costenos','Pasteles costeños'],['tamales','Tamales'],['envueltos','Envueltos']]);
+// Los enlaces de variedades abren búsquedas visibles que se pueden borrar.
+for (const [key,type] of lunchboxTypes) collections.set('loncheras-'+key, 'Loncheras '+type.toLowerCase());
+for (const [key,type] of snackTypes) collections.set('pasabocas-'+key, 'Pasabocas '+type.toLowerCase());
+collections.set('pasteles-costenos', 'Pasteles costeños');
+collections.set('tamales', 'Tamales regionales');
+collections.set('envueltos', 'Envueltos colombianos');
 const categoryLinks = new Map([
   ['tamales-y-pasteles','envolturas'], ['tamales-pasteles-y-envueltos','envolturas'],
-  ...Array.from(wrappedTypes, ([key,type])=>[key,'envolturas:'+type]),
   ['pasabocas','pasabocas'], ['sushi','pasabocas'], ['pasabocas-estilo-sushi','pasabocas'],
-  ...Array.from(snackTypes, ([key,type])=>['pasabocas-'+key,'pasabocas:'+type]),
   ['frappes','bebidas:Frappés'], ['frappe','bebidas:Frappés'], ['frapes','bebidas:Frappés'], ['frape','bebidas:Frappés'],
   ['jugos-mixtos','Jugos de frutas y verduras'], ['jugos-de-frutas-y-verduras','Jugos de frutas y verduras'],
   ['jugos-verdes','bebidas:Jugos verdes'], ['jugo-verde','bebidas:Jugos verdes'],
@@ -1491,7 +1488,6 @@ const categoryLinks = new Map([
   ['dips','Dips y cremas para picar'], ['dip','Dips y cremas para picar'],
   ['panaderia-colombiana','Panadería colombiana'], ['panaderia','Panadería colombiana'],
   ['loncheras','Loncheras'],
-  ...Array.from(lunchboxTypes, ([key,type])=>['loncheras-'+key,'loncheras:'+type]),
   ['ensaladas','Ensaladas'], ['comida-arabe','Comida árabe'], ['arabe','Comida árabe'],
   ['burritos','Burritos'], ['burrito','Burritos'],
   ['conservas','Conservas y untables'], ['conservas-y-untables','Conservas y untables'],
@@ -1563,11 +1559,7 @@ new IntersectionObserver(([entry]) => {
 }).observe($('appHeader'));
 $('retryHome').onclick = init;
 $('reloadJoke').onclick = () => { jokeNumber = (jokeNumber+1)%culinaryJokes.length; $('jokeText').textContent = culinaryJokes[jokeNumber]; };
-document.querySelectorAll('[data-open-view]').forEach(node => { node.onclick = () => {
-  enterApp(node.dataset.openView);
-  const category = categoryLinks.get(node.dataset.collection);
-  if (category) { $('category').value = category; $('category').onchange(); return; }
-  const query = collections.get(node.dataset.collection);
-  if (query) { $('search').value = query; $('search').oninput(); }
-}; });
+document.querySelectorAll('[data-open-view]').forEach(node => {
+  node.onclick = () => enterApp(node.dataset.openView);
+});
 init();
