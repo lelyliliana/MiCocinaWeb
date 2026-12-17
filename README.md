@@ -4,7 +4,15 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 945 recetas, 524 ingredientes y 37 técnicas. Las 1506 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 955 recetas, 524 ingredientes y 37 técnicas. Las 1516 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Purés de papa
+
+[Ver las diez variedades](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pures-de-papa) en Acompañamientos. También puedes buscar «purés de papa», «pure de papas» o «puré de patatas».
+
+Las fichas PUR-001 a PUR-010 incluyen el [puré tradicional](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pure-de-papa), papa criolla, queso costeño, ajo asado, tocineta, gratinado, zanahoria, champiñones, cebolla caramelizada y aceite de oliva con romero. Esta última versión utiliza agua de cocción y aceite, sin ingredientes lácteos. Cada ficha parte de cuatro porciones ajustables. Los tiempos son orientativos y las recetas están pendientes de prueba en cocina. Las ilustraciones se generaron con IA.
+
+El puré tradicional se agregó a las guarniciones de NAV-002, NAV-008, NAV-009, NAV-010, NAV-012, NAV-013 y NAV-014. Los enlaces entre recetas respetan los filtros de ingredientes y alérgenos.
 
 ## Camarones
 

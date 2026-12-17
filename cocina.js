@@ -1430,6 +1430,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['pures-de-papa','Purés de papa'], ['pure-de-papa','Puré de papa tradicional'],
   ['camarones','Camarones'], ['camaron','Camarón'],
   ['coctel-de-camaron','Cóctel de camarón'], ['camarones-al-ajillo','Camarones al ajillo'],
   ['camarones-apanados','Camarones apanados'],
@@ -1520,7 +1521,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=camarones945');
+    const response = await fetch('catalogo.json?v=pures955');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
