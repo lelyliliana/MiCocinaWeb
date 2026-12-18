@@ -971,7 +971,9 @@ function recipeCard(recipe,parent,open = false,servings) {
   if (recipe.difficulty && !recipe.personal && recipe.prepMinutes) {
     el('span',recipe.difficulty,card,'badge');
     el('span','Preparación '+Kitchen.duration(recipe.prepMinutes),card,'badge');
-    el('span',recipe.cookMinutes ? 'Cocción '+Kitchen.duration(recipe.cookMinutes) : 'Sin cocción',card,'badge');
+    const cookingLabel = recipe.cookMinutes ? 'Cocción '+Kitchen.duration(recipe.cookMinutes)
+      : recipe.variantGroup==='ceviches-de-chicharron' ? 'Con chicharrón ya cocido' : 'Sin cocción';
+    el('span',cookingLabel,card,'badge');
     if (wine) el('span','Maduración de varios meses',card,'badge');
     if (recipe.chillTime) el('span','En nevera · '+recipe.chillTime,card,'badge');
     if (recipe.freezeTime) el('span','Congelación · '+recipe.freezeTime,card,'badge');
@@ -1084,6 +1086,17 @@ function recipeCard(recipe,parent,open = false,servings) {
       if (ingredient.note) el('small',' · '+ingredient.note,row);
       cubeLink(byId.get(ingredient.canonicalId),row);
       if (ingredient.recipeId || ingredient.canonicalId==='guacamole' || ingredient.canonicalId==='tortilla-de-maiz') howToMake(ingredient.canonicalId,row,ingredient.recipeId);
+    }
+  }
+  if (!recipe.personal && recipe.variantGroup==='ceviches-de-chicharron') {
+    const options = (byId.get('chicharron-en-trozos')?.preparationIds || [])
+      .map(id=>recipeById.get(id)).filter(r=>r && allowedSuggestion(r));
+    if (options.length) {
+      const section = el('div',null,details,'tech-links');
+      el('h3','Cómo preparar el chicharrón',section);
+      for (const option of options) {
+        button(option.title,section,()=>showRecipe(option.id),{link:true}).classList.add('tech-link');
+      }
     }
   }
   const preparation = [];
@@ -1438,6 +1451,9 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['ceviches','Ceviches'], ['cebiches','Ceviches'],
+  ['ceviches-de-chicharron','Ceviches de chicharrón'], ['ceviche-de-chicharron','Ceviche de chicharrón'],
+  ['cebiches-de-chicharron','Ceviches de chicharrón'], ['cebiche-de-chicharron','Ceviche de chicharrón'],
   ['sandwiches','Sándwiches'], ['sanduches','Sándwiches'], ['emparedados','Sándwiches'],
   ['salsas-para-asados','Salsas para asados'], ['salsas-parrilleras','Salsas para asados'],
   ['salsas-bbq','Salsas BBQ'], ['chimichurris','Chimichurris'],
@@ -1532,7 +1548,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=sandwiches985');
+    const response = await fetch('catalogo.json?v=ceviches990');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

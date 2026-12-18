@@ -90,6 +90,14 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    const ceviche = /^[cs]e[bv]iches?\b\s*/;
+    if (ceviche.test(term) && ceviche.test(norm(recipe.title))) {
+      const words = term.replace(ceviche,'').split(/\s+/)
+        .filter(w=>w && !['de','con','y','el','la','al'].includes(w))
+        .map(w=>w==='chicharrones' ? 'chicharron' : w);
+      const keys = norm([recipe.title,...(recipe.searchAliases || []),...recipe.ingredients.map(i=>i.name)].join(' ')).split(/[^a-z0-9]+/);
+      return words.every(w=>keys.includes(w));
+    }
     const sandwich = /^(?:sandwich(?:es)?|sanduches?|emparedados?)\b\s*/;
     if (sandwich.test(term) && sandwich.test(norm(recipe.title))) {
       const words = term.replace(sandwich,'').split(/\s+/).filter(w=>w && !['de','con','y','el','la','al'].includes(w));

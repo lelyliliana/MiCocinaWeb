@@ -4,7 +4,13 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 985 recetas, 525 ingredientes y 37 técnicas. Las 1547 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 990 recetas, 525 ingredientes y 37 técnicas. Las 1552 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Ceviches
+
+[Cinco ceviches de chicharrón](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=ceviches-de-chicharron) en Entradas. Las fichas CEV-001 a CEV-005 incluyen el clásico, el de mango biche, el de aguacate y tomate, el de piña y el picante con ají y maracuyá. La búsqueda [de todos los ceviches](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=ceviches) incluye el vegetal de palmito y pepino (ENS-039). Se admiten «ceviche», «cebiche» y sus plurales.
+
+Cada receta rinde cuatro entradas y parte de 320 g de chicharrón ya cocido y escurrido. El peso y las porciones son ajustables. Las fichas enlazan las preparaciones en olla (FRI-019) y en freidora de aire (FRI-020) según los filtros activos. Las compras cuentan solo el chicharrón preparado. Los tiempos excluyen la cocción de la carne. Las cinco ilustraciones se generaron con IA y las recetas están pendientes de prueba en cocina.
 
 ## Sándwiches
 
