@@ -4,7 +4,23 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 990 recetas, 525 ingredientes y 37 técnicas. Las 1552 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 1.000 recetas, 527 ingredientes y 37 técnicas. Las 1.564 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## La receta número 1.000
+
+Los [chuzos de cerdo marinados](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chuzos-de-cerdo) cierran el primer millar del recetario. La bondiola se adoba en la nevera con naranja agria, cebolla larga, comino, ajo y orégano. Los [pinchos mixtos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=pinchos-mixtos) combinan res y pollo. Busca «chuzos», «brochetas» o «pinchos» para ver ambos.
+
+Los [siete asados](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=asados) (ASA-001 a ASA-007) se reparten entre Almuerzos y cenas y Acompañamientos. En conjunto enlazan las 25 salsas para asados según los filtros activos. La BBQ tradicional forma parte de las costillas. Las sugerencias para servir no alteran las compras. El diccionario incorpora punta de anca y alitas de pollo.
+
+Los [aros de cebolla](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=aros-de-cebolla) (ARO-001 a ARO-003) están en Entradas. Las versiones apanada y rebozada usan una cantidad fija de aceite para todas las tandas. La versión en freidora de aire ajusta el aceite de pincelado según las porciones. El rebozado con cerveza advierte de la posible presencia de alcohol y ofrece una alternativa.
+
+Las diez recetas rinden cuatro porciones ajustables. Los tiempos son orientativos y las preparaciones están pendientes de prueba en cocina. Se añadieron doce ilustraciones generadas con IA.
+
+### Referencias de seguridad alimentaria
+
+- [Temperaturas internas y reposo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures) y [conservación en frío](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts).
+- [Manejo de marinadas y utensilios en la parrilla](https://www.fda.gov/consumers/consumer-updates/barbecue-basics-tips-prevent-foodborne-illness) y [uso del carbón al aire libre](https://www.cpsc.gov/s3fs-public/465CharcoalGrillSafetyTipsWEB_0.pdf).
+- [Precauciones al freír](https://www.canada.ca/en/health-canada/services/general-food-safety-tips/cooking-safety.html) y [alcohol en preparaciones cocidas](https://blogs.extension.iastate.edu/answerline/tag/alcohol/).
 
 ## Ceviches
 

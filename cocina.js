@@ -812,12 +812,15 @@ function relatedRecipes(recipe,parent) {
   if (!recipe.personal && recipe.pairingIds?.length) {
     const choices = recipe.pairingIds.map(id => recipeById.get(id)).filter(item =>
       item && !item.personal && allowedSuggestion(item));
+    if (choices.length && (recipe.collection==='Asados' || recipe.variantGroup==='aros-de-cebolla')) {
+      el('small','Las salsas sugeridas son opcionales y no se suman a las compras.',parent);
+    }
     const groups = new Map();
     for (const item of choices) {
       const heading = item.category === 'Arroces' ? 'Arroces para acompañar'
         : item.category === 'Ensaladas' ? 'Ensaladas para acompañar'
         : item.category === 'Acompañamientos' ? 'Guarniciones'
-        : item.category === 'Aderezos' ? 'Salsas para servir' : 'Carnes y aves para acompañar';
+        : (item.category === 'Aderezos' || item.grillPairing) ? 'Salsas para servir' : 'Carnes y aves para acompañar';
       if (!groups.has(heading)) {
         const section = el('div',null,parent,'tech-links');
         el('h3',heading,section);
@@ -1451,6 +1454,9 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['asados','Asados'], ['parrillada','Asados'], ['aros-de-cebolla','Aros de cebolla'],
+  ['chuzos','Chuzos'], ['chuzos-de-cerdo','Chuzos de cerdo marinados'],
+  ['pinchos-mixtos','Pinchos mixtos de carne y pollo'],
   ['ceviches','Ceviches'], ['cebiches','Ceviches'],
   ['ceviches-de-chicharron','Ceviches de chicharrón'], ['ceviche-de-chicharron','Ceviche de chicharrón'],
   ['cebiches-de-chicharron','Ceviches de chicharrón'], ['cebiche-de-chicharron','Ceviche de chicharrón'],
@@ -1548,7 +1554,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=ceviches990');
+    const response = await fetch('catalogo.json?v=parrilla1000');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

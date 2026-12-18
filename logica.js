@@ -90,6 +90,22 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^(?:asados?|parrilladas?|a la parrilla|parrilla|al carbon)$/.test(term)) {
+      return recipe.collection==='Asados' || (recipe.personal && norm(recipe.title).includes(term));
+    }
+    if (recipe.collection==='Asados' && /^(?:asados?|parrilladas?|chuzos?|pinchos?|brochetas?)\b/.test(term)) {
+      const words = term.split(/\s+/).filter(w=>!['a','al','con','de','la','y','para'].includes(w));
+      const root = w=>/^(?:chuzos?|pinchos?|brochetas?)$/.test(w) ? 'pincho'
+        : /^(?:asados?|parrilladas?)$/.test(w) ? 'asado' : w.replace(/s$/,'');
+      const keys = norm([recipe.title, recipe.collection,...(recipe.searchAliases||[]),...recipe.ingredients.map(i=>i.name)].join(' ')).split(/[^a-z0-9]+/).map(root);
+      return words.every(w=>keys.includes(root(w)));
+    }
+    if (recipe.variantGroup==='aros-de-cebolla' && /^(?:aros?|onion rings?)\b/.test(term)) {
+      const root = w=>w.replace(/s$/,'');
+      const words = term.replace(/air fryer/g,'airfryer').replace(/^onion rings?/,'aros').split(/\s+/).filter(w=>!['a','la','de','en','con','al','y'].includes(w));
+      const keys = norm([recipe.title,...recipe.searchAliases].join(' ')).split(/[^a-z0-9]+/).map(root);
+      return words.every(w=>keys.includes(root(w)));
+    }
     const ceviche = /^[cs]e[bv]iches?\b\s*/;
     if (ceviche.test(term) && ceviche.test(norm(recipe.title))) {
       const words = term.replace(ceviche,'').split(/\s+/)
