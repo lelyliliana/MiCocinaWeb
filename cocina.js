@@ -1438,6 +1438,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['sandwiches','Sándwiches'], ['sanduches','Sándwiches'], ['emparedados','Sándwiches'],
   ['salsas-para-asados','Salsas para asados'], ['salsas-parrilleras','Salsas para asados'],
   ['salsas-bbq','Salsas BBQ'], ['chimichurris','Chimichurris'],
   ['pures-de-papa','Purés de papa'], ['pure-de-papa','Puré de papa tradicional'],
@@ -1531,7 +1532,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=asados970');
+    const response = await fetch('catalogo.json?v=sandwiches985');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

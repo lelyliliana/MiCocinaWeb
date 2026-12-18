@@ -4,7 +4,15 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 970 recetas, 525 ingredientes y 37 técnicas. Las 1532 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 985 recetas, 525 ingredientes y 37 técnicas. Las 1547 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Sándwiches
+
+[Ver los 18 sándwiches](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=sandwiches). El buscador admite «sándwich», «sandwiches», «sánduches» y «emparedados», con o sin tilde. Para acotar la lista, escribe «sánduche de atún» o «sándwiches de pollo». Se mantienen las categorías existentes.
+
+Las 15 recetas SAN-001 a SAN-015 se suman a las de pavo y vegetales, tortilla de repollo y huevo con cebollín. Cada receta nueva rinde dos sándwiches y admite ajustes de porciones. El cerdo BBQ enlaza la salsa tradicional (ADE-058) y el vegetariano enlaza el hummus (ARA-005). Las listas de compras usan la cantidad del aderezo preparado. Los perfiles de alérgenos incluyen los posibles alérgenos de esas preparaciones.
+
+Son versiones caseras con 15 ilustraciones generadas con IA, pendientes de prueba en cocina. Los tiempos son orientativos y parten del estado de los ingredientes indicado en cada ficha. Se consultó la [tabla de temperaturas internas de FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
 
 ## Salsas para asados
 
