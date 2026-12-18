@@ -1104,6 +1104,10 @@ function recipeCard(recipe,parent,open = false,servings) {
     el('h3','Alérgenos',details);
     el('p',Kitchen.allergenText(p),details);
   }
+  if (recipe.grillPairing && !recipe.personal) {
+    el('h3','¿Con qué carnes combina?',details);
+    el('p',recipe.grillPairing,details);
+  }
   if (recipe.sides && !recipe.personal) {
     el('h3','Para acompañar',details);
     el('p',recipe.sides,details);
@@ -1394,6 +1398,10 @@ function drawView() {
       const main = new Set(['camaron','camaron-cocido'].flatMap(id=>byId.get(id)?.preparationIds || []));
       rows.sort((a,b)=>Number(main.has(b.id))-Number(main.has(a.id)));
     }
+    if (/^(salsas? |chimichurri|bbq|barbacoa|barbecue|aji colombiano|mojo )/.test(Kitchen.norm(query))) {
+      const rank = r => !r.grillPairing ? 2 : r.collection==='Salsas para asados' ? 0 : 1;
+      rows.sort((a,b)=>rank(a)-rank(b));
+    }
     componentFirst(rows,query);
     if (ingredientFilter) {
       el('p','Recetas con '+byId.get(ingredientFilter)?.name,parent);
@@ -1430,6 +1438,8 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['salsas-para-asados','Salsas para asados'], ['salsas-parrilleras','Salsas para asados'],
+  ['salsas-bbq','Salsas BBQ'], ['chimichurris','Chimichurris'],
   ['pures-de-papa','Purés de papa'], ['pure-de-papa','Puré de papa tradicional'],
   ['camarones','Camarones'], ['camaron','Camarón'],
   ['coctel-de-camaron','Cóctel de camarón'], ['camarones-al-ajillo','Camarones al ajillo'],
@@ -1521,7 +1531,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=pures955');
+    const response = await fetch('catalogo.json?v=asados970');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

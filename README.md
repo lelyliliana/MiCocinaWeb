@@ -4,7 +4,21 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 955 recetas, 524 ingredientes y 37 técnicas. Las 1516 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 970 recetas, 525 ingredientes y 37 técnicas. Las 1532 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Salsas para asados
+
+[Ver las 25 opciones](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=salsas-para-asados) desde la búsqueda «salsas para asados». También se pueden consultar [los dos chimichurris](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=chimichurris) y [las tres BBQ](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=salsas-bbq). La categoría sigue siendo Aderezos. El ají con suero conserva su ficha en Conservas y untables y también aparece en Aderezos.
+
+Las 15 recetas nuevas (ADE-056 a ADE-070) y diez preparaciones existentes indican con qué carnes combinan. Las búsquedas «salsas para pollo», «salsas para cerdo» y «salsas para res» consultan esas recomendaciones. Las carnes mencionadas como sugerencias no se agregan a la lista de compras. La salsa barbacoa del diccionario enlaza las tres versiones. Los tacos AIR-016 enlazan la tradicional y la ensalada ENS-049 ofrece el chimichurri argentino como opción. El mojo cubano incorpora la naranja agria al diccionario.
+
+Se revisaron los ingredientes y sus perfiles de alérgenos, incluidas la salsa inglesa y la cerveza rubia. La receta de cerveza advierte que puede quedar alcohol. Las cantidades y los tiempos son orientativos. Son versiones caseras pendientes de prueba en cocina. Se generaron con IA 16 ilustraciones.
+
+### Referencias culinarias y de conservación
+
+- [Chimichurri y salsa criolla argentinos](https://alimentosargentinos.magyp.gob.ar/HomeAlimentos/Marco_Regulatorio/ultimas%20modificaciones/Capitulo_XVI.pdf#page=58)
+- [Guasacaca venezolana](https://www.sabrinaseaofcolors.com/2014/11/guasacaca-receta-casera-venezolana.html) y [mojo cubano](https://asassyspoon.com/mojo-marinade/)
+- [USDA sobre la separación de las marinadas](https://ask.fsis.usda.gov/article/Se-pueden-volver-a-utilizar-las-marinadas-para-carnes) y [Penn State Extension sobre las hierbas y el ajo en aceite](https://extension.psu.edu/canning-and-freezing-questions-and-answers)
 
 ## Purés de papa
 

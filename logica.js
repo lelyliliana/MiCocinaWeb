@@ -90,6 +90,13 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    if (/^salsas? (?:para (?:el |la )?(?:asados?|parrilla(?:das?)?|carnes?(?: asadas?)?)|parrilleras?)$/.test(term)) return !!recipe.grillPairing;
+    if (/^salsas? para (?:pollo|cerdo|res|costillas|chorizo|alitas|hamburguesas)$/.test(term)) {
+      const meat=term.split(' ').pop();
+      return !!recipe.grillPairing && norm(recipe.grillPairing).split(/[^a-z]+/).some(w=>w===meat || w===meat+'s');
+    }
+    if (/^(?:salsas? )?(?:bbq|barbacoa|barbecue)(?: caseras?)?$/.test(term) && recipe.variantGroup==='bbq-casera') return true;
+    if (/^chimichurris?$/.test(term) && recipe.variantGroup==='chimichurris') return true;
     if (recipe.variantGroup==='pures-de-papa' && /^pures?(?: |$)/.test(term)) {
       const words = term.split(/\s+/).slice(1).filter(w=>!['de','con','y','al','la','las','el','a','papa','papas','patata','patatas'].includes(w));
       const names = [recipe.title,...(recipe.searchAliases || []),...recipe.ingredients.map(i=>i.name)];
