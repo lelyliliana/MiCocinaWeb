@@ -4,7 +4,13 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 1.006 recetas, 527 ingredientes y 37 técnicas. Las 1.570 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 1.169 recetas, 541 ingredientes y 37 técnicas. Las 1.747 ilustraciones se sirven desde img/ en SVG vectorial o con WebP integrado. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Bocaditos para compartir
+
+La [búsqueda de bocaditos](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=bocaditos) reúne 163 preparaciones en 7 categorías existentes. Cada receta rinde unas 12 piezas o vasos. Se pueden buscar también [tartaletas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=tartaletas), [miniempanadas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=miniempanadas) y [minipostres](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=minipostres).
+
+Se conservaron las 1.006 recetas anteriores. Ver el [registro de las 200 preparaciones revisadas](docs/bocaditos.md) para identificar variantes y equivalencias.
 
 ## Recetas con candia
 

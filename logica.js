@@ -90,6 +90,19 @@ const Kitchen = (() => {
   }
   function searchRecipe(recipe, query, ingredients) {
     const term = norm(query).replace(/^[mn]a[sz]amorra/, 'mazamorra');
+    // Las formas pequeñas también aparecen al buscar el nombre habitual.
+    if (term && recipe.id.startsWith('BOC-') && !recipe.personal) {
+      if (term==='bocaditos' || term==='pasabocas' || term===norm(recipe.title)) return true;
+      const stem = w => /^(?:pinchos?|brochetas?|chuzos?)$/.test(w) ? 'pincho'
+        : /^(?:sandwich(?:es)?|sanduches?|emparedados?)$/.test(w) ? 'sandwich'
+        : /^(?:hamburguesitas?|hamburguesas?)$/.test(w) ? 'hamburguesa'
+        : w.replace(/^camarones$/, 'camaron').replace(/^patacones$/, 'patacon').replace(/s$/, '');
+      const words = text => norm(text).replace(/\bmini\s+(?=\w)/g,'mini').split(/[^a-z0-9]+/)
+        .filter(w=>w && !['de','del','en','con','y','al','la','el','para','a'].includes(w)).map(stem);
+      const queryWords = words(term);
+      const keys = words([recipe.title,...(recipe.searchAliases || []),...recipe.ingredients.map(i=>i.name)].join(' '));
+      if (queryWords.length && queryWords.every(w=>keys.includes(w))) return true;
+    }
     if (/^(?:asados?|parrilladas?|a la parrilla|parrilla|al carbon)$/.test(term)) {
       return recipe.collection==='Asados' || (recipe.personal && norm(recipe.title).includes(term));
     }
@@ -319,7 +332,7 @@ const Kitchen = (() => {
     return (quantityText(n)+' '+(forms ? forms[n>1 ? 1 : 0] : u || '')).trim();
   }
   const plurals = new Map(Object.entries({
-    'limón':'limones', 'calabacín':'calabacines', 'pimentón':'pimentones', 'ají':'ajíes',
+    'camarón':'camarones', 'limón':'limones', 'calabacín':'calabacines', 'pimentón':'pimentones', 'ají':'ajíes',
     'integral':'integrales','cherry':'cherry','aceitunas':'aceitunas','coliflor':'coliflores'
   }));
   function ingredientLine(item,factor) {
