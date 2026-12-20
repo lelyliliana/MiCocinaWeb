@@ -4,7 +4,15 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 1.169 recetas, 541 ingredientes y 37 técnicas. Las 1.747 ilustraciones se sirven desde img/ en archivos SVG. Las 163 recetas de bocaditos y sus 14 ingredientes nuevos usan imágenes de estilo fotográfico generadas con IA, en WebP de 480 × 320 píxeles dentro de cada SVG. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 1.282 recetas, 545 ingredientes y 37 técnicas. Las 1.864 ilustraciones se sirven desde img/ en archivos SVG. Las 177 imágenes de bocaditos y las 117 de Cocina de diario usan imágenes de estilo fotográfico generadas con IA, en WebP de 480 × 320 píxeles dentro de cada SVG. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Cocina de diario
+
+[Ver las 113 recetas](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=cocina-de-diario) · [62 ideas con huevo](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=ideas-con-huevo) · [16 omelets](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=omelets)
+
+Las recetas se distribuyen en 17 categorías existentes, entre ellas Desayunos, Arroces, Sopas y Postres. Para ver el grupo completo escribe «Cocina de diario» en el buscador. El diccionario ahora incluye huevo de codorniz, hígado de res, hígado de pollo y mollejas de pollo.
+
+Consulta el [registro de incorporación](docs/cocina-de-diario.md) para revisar las adaptaciones, las fichas y las comprobaciones.
 
 ## Bocaditos para compartir
 

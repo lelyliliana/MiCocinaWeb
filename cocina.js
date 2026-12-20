@@ -84,7 +84,7 @@ function artworkUrl(key) {
   const path = 'img/'+key+'.svg';
   // Usa la misma versión en la precarga y en la ficha para evitar descargas repetidas.
   const version = catalog.illustrations?.assets?.[key]?.version;
-  return key.startsWith('boc-') && version ? path+'?v='+encodeURIComponent(version) : path;
+  return (key.startsWith('boc-') || key.startsWith('cas-')) && version ? path+'?v='+encodeURIComponent(version) : path;
 }
 function prepareArtwork(kind, rows, index, direction) {
   const network = navigator.connection;
@@ -1444,6 +1444,7 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['cocina-de-diario','Cocina de diario'], ['ideas-con-huevo','Ideas con huevo'], ['omelets','Omelets'],
   ['bocaditos','Bocaditos'], ['miniempanadas','Miniempanadas'], ['tartaletas','Tartaletas'],
   ['hamburguesitas','Hamburguesitas'], ['minipostres','Minipostres'], ['hojaldres','Hojaldres'],
   ['minisandwiches','Minisándwiches'], ['brochetas','Brochetas'], ['canapes','Canapés'],
@@ -1549,7 +1550,7 @@ async function init() {
   $('retryCatalog').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=fotos-bocaditos-1');
+    const response = await fetch('catalogo.json?v=diario-1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};
