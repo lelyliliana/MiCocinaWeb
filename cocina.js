@@ -1454,6 +1454,8 @@ function drawView() {
   parent.querySelectorAll('details[data-key]').forEach(node => { if (open.has(node.dataset.key)) node.open = true; });
 }
 const collections = new Map([
+  ['candias','Candias'], ['candia','Candia'], ['okra','Okra'],
+  ['candias-al-ajillo','Candias al ajillo con limón'],
   ['asados','Asados'], ['parrillada','Asados'], ['aros-de-cebolla','Aros de cebolla'],
   ['chuzos','Chuzos'], ['chuzos-de-cerdo','Chuzos de cerdo marinados'],
   ['pinchos-mixtos','Pinchos mixtos de carne y pollo'],
@@ -1554,7 +1556,7 @@ async function init() {
   $('retryHome').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=parrilla1000');
+    const response = await fetch('catalogo.json?v=recetas1006');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

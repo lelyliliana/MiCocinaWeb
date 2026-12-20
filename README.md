@@ -4,7 +4,24 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 1.000 recetas, 527 ingredientes y 37 técnicas. Las 1.564 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 1.006 recetas, 527 ingredientes y 37 técnicas. Las 1.570 ilustraciones se sirven desde img/. Cada SVG contiene una imagen WebP. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+
+## Recetas con candia
+
+La [búsqueda de candias](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=candias) reúne el mote de berenjena con candia dorada (SOP-016) y seis recetas nuevas. También se encuentran por «okra» y «quimbombó». Se conserva la ficha de candia en Verduras y se mantienen las categorías y la portada.
+
+| Categoría | Receta | Porciones | Candia |
+| --- | --- | ---: | ---: |
+| Acompañamientos | [Candias al ajillo con limón](https://lelyliliana.github.io/MiCocinaWeb/?coleccion=candias-al-ajillo) | 2 | 200 g |
+| Acompañamientos | Candias guisadas en leche de coco | 4 | 400 g |
+| Arroces | Arroz con candias y maíz tierno | 4 | 240 g |
+| Entradas | Candias crocantes en freidora de aire | 2 | 200 g |
+| Sopas | Sopa de candias con ñame y guandú | 4 | 240 g |
+| Desayunos | Huevos pericos con candias | 2 | 100 g |
+
+Las fichas CND-001 a CND-006 incluyen ilustraciones generadas con IA, cantidades ajustables y enlaces a técnicas cuando corresponden. El filtro de alérgenos identifica el huevo en los pericos y el posible contacto con trigo en la harina de maíz precocida. Los tiempos son orientativos y las recetas están pendientes de prueba en cocina.
+
+Referencias consultadas para el [corte y salteado de la candia](https://www.butler.k-state.edu/horticulture/gardener-resources/seed-libraries/okra.html), la [cocción con tomate](https://www.nutrition.va.gov/NUTRITION/docs/Recipes/SideDishes/Okra-with-Tomatoes-APR2021.pdf) y la [preparación de los huevos](https://www.fda.gov/food/buy-store-serve-safe-food/seguridad-con-los-huevos).
 
 ## La receta número 1.000
 
