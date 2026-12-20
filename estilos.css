@@ -7,11 +7,11 @@
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 92% 15%,#d9e5b6 0,transparent 48%),linear-gradient(120deg,#e8e9cd,#f5e5d0 80%);border:1px solid #e0dac7;border-radius:30px;padding:clamp(24px,5vw,60px);display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
 .hero .eyebrow{color:#405a38;font-weight:800;letter-spacing:.15em;font-size:11px}.hero h1{font:700 clamp(44px,7vw,76px)/1 Georgia,serif;letter-spacing:-.05em;margin:12px 0;color:#29452d}.hero .subtitle{font-size:clamp(15px,2vw,19px);max-width:520px;margin:0}.hero-art{width:clamp(100px,20vw,220px);height:auto;filter:none}
 /* A playful welcome screen, distinct from the practical recipe library. */
-.welcome{max-width:1000px;margin:0 auto;padding:22px 0 8px;text-align:center;min-height:calc(100svh - 84px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.welcome{max-width:1000px;margin:0 auto;padding:22px 0 8px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 .welcome-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-bottom:24px;font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
 .repo-badge{background:#222b22;color:#a5e6bf;padding:8px 13px;border-radius:999px;overflow-wrap:anywhere}.private-badge{background:#ece8da;color:#505a44;padding:8px 12px;border-radius:999px}
 
-.welcome h1{margin:0;max-width:100%}
+
 .brand-logo{display:block;width:clamp(174px,25svh,224px);max-width:100%;height:auto}
 .brand-name{display:block;width:4.5em;max-width:100%;height:auto}
 .welcome-description{font-size:clamp(16px,2vw,19px);max-width:520px;margin:20px 0 6px;color:var(--muted)}
@@ -24,8 +24,8 @@
 .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:790px;margin:3px 0 16px}
 .quick-grid button{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:17px;padding:15px 7px 13px;display:flex;align-items:center;flex-direction:column;gap:6px;box-shadow:var(--shadow);min-width:0;font-size:13px;line-height:1.3}.quick-grid button:hover:not(:disabled){color:var(--dark);background:#eef2e6}.quick-grid svg{width:24px;height:24px;stroke:var(--clay);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.quick-grid button:nth-child(2) svg{stroke:var(--olive)}.quick-grid button:nth-child(3) svg{stroke:#a67129}.quick-grid button:nth-child(4) svg{stroke:#a34d45}.quick-grid small{font-size:11px;font-weight:400}
 .welcome-footer{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin:9px 0 0}.welcome-footer strong{color:var(--clay)}
-#homeStatus{font-size:13px;color:var(--muted);min-height:1.5em;margin:0 0 6px}.app-home-button{background:transparent;color:var(--olive);border:1px solid #bfc9b4;font-size:13px;padding:6px 12px;margin:0 0 9px}.app-home-button:hover:not(:disabled){background:var(--dark);color:white}.app-signature{color:var(--muted);font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;display:block;margin-bottom:8px}
-@media(max-width:620px){.welcome{min-height:calc(100svh - 50px);padding:7px 0 12px}.welcome-top{font-size:10px;margin-bottom:16px}.repo-badge,.private-badge{padding:7px 9px}.welcome-description{margin:13px 0 3px}.console{padding:14px;margin:13px 0 18px;font-size:13px}.console-message{min-height:3.3em}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-grid button{padding:12px 6px}.welcome-primary{padding:13px 22px}}
+.about-button{background:transparent;color:var(--olive);border:1px solid #bfc9b4;font-size:13px;padding:6px 12px;margin:0 0 9px}.about-button:hover:not(:disabled){background:var(--dark);color:white}.app-signature{color:var(--muted);font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;display:block;margin-bottom:8px}
+@media(max-width:620px){.welcome{padding:7px 0 12px}.welcome-top{font-size:10px;margin-bottom:16px}.repo-badge,.private-badge{padding:7px 9px}.welcome-description{margin:13px 0 3px}.console{padding:14px;margin:13px 0 18px;font-size:13px}.console-message{min-height:3.3em}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-grid button{padding:12px 6px}.welcome-primary{padding:13px 22px}}
 
 .quick-grid button{background:#fff}.hero{margin-bottom:20px}.hero h1{margin:12px 0}.hero-art{max-width:148px;display:block}@media(max-width:650px){.hero{padding:24px 18px;gap:8px;grid-template-columns:1fr 80px}.hero-art{width:80px}.hero .subtitle{font-size:14px}.hero h1{font-size:42px}}
 #application{padding-bottom:72px}
@@ -292,3 +292,23 @@ body:has(#exclusionDialog[open]){overflow:hidden}
 
 /* Mantener la entrada de consultas con espacios al reemplazar una selección. */
 #filters #search { font-family: Arial, sans-serif }
+
+/* La presentación es opcional. El recetario se mantiene detrás del diálogo. */
+body:has(#about[open]) { overflow:hidden }
+#about { width:min(94vw,760px); padding-top:0; overscroll-behavior:contain }
+.about-bar { position:sticky; top:0; z-index:1; background:var(--paper); display:flex;
+  align-items:center; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--border) }
+.about-bar h2 { margin:0; font-size:clamp(18px,5vw,25px) }
+#closeAbout { padding:7px 12px; font-size:15px }
+.menu-actions .about-button { margin:0 }
+#about .welcome-top { flex-wrap:wrap; justify-content:space-around; margin-top:6px }
+#retryCatalog { margin-bottom:12px }
+/* En escritorio, dar prioridad a las fichas incluso en pantallas de poca altura. */
+@media screen and (min-width:1101px) {
+  .hero:has(.about-button) { padding:18px 26px; margin-bottom:10px; gap:18px; grid-template-columns:auto 1fr }
+  .hero:has(.about-button) .hero-art { grid-area:1/1; width:72px }
+  .hero:has(.about-button) h1 { font-size:46px; margin:0 0 6px }
+  .hero:has(.about-button) :is(.eyebrow,.app-signature) { display:none }
+  .hero:has(.about-button) .subtitle { font-size:16px; max-width:calc(100% - 180px) }
+  .hero .about-button { position:absolute; right:26px; top:50%; transform:translateY(-50%); margin:0; font-size:15px }
+}

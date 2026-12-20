@@ -352,17 +352,17 @@ El diccionario incorpora pan pita de trigo, zumaque molido, rábano rojo, dátil
 - [Balela](https://www.themediterraneandish.com/balela-salad-recipe/), The Mediterranean Dish. [Sunomono](https://www.justonecookbook.com/sunomono-with-cucumber-and-wakame/), Just One Cookbook.
 - [Productos frescos](https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely), FDA. [Yuca de mesa](https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava), FSANZ. [Cocción de legumbres](https://reallifegoodfood.umn.edu/kitchen-skills-and-tips/preparing-dried-beans-and-peas), Universidad de Minnesota.
 
-## Portada y navegación
+## Inicio y navegación
 
-La portada conserva los cuatro accesos principales y el ingreso con Google. Para mantenerla breve, las colecciones se consultan dentro de Recetas. El selector presenta una opción por categoría y solo desglosa «Bebidas por tipo». Los enlaces anteriores a variedades de loncheras, pasabocas, tamales, pasteles y envueltos abren una búsqueda que se puede borrar para volver a ver el recetario completo.
+[Mi Cocina](https://lelyliliana.github.io/MiCocinaWeb/) abre directamente en Recetas. El buscador, la categoría y la primera ficha están disponibles sin iniciar sesión. Los enlaces de colección conservan su filtro inicial. El selector presenta una opción por categoría y solo desglosa «Bebidas por tipo». Los enlaces anteriores a variedades de loncheras, pasabocas, tamales, pasteles y envueltos abren una búsqueda que se puede borrar para volver a ver el recetario completo.
 
-El botón «Ejecutar cocina» aparece debajo del logo y antes de la presentación y la terminal de chistes. Al entrar desde la portada o mediante un enlace de colección se registra la primera ficha. Al avanzar se añade una sola entrada para el resto del carrusel. Atrás regresa a la primera tarjeta de los resultados actuales y conserva los filtros. Desde la primera tarjeta, Atrás vuelve a la portada. En la portada se mantiene la salida normal del navegador. El botón Inicio va directamente a la portada.
+«Acerca de Mi Cocina» reúne la presentación, la terminal de chistes y los accesos rápidos. En celular y tableta se abre desde el menú de la sección actual, arriba a la derecha. En escritorio se accede desde la cabecera. Al cerrar el diálogo se mantienen la ficha, la búsqueda y los filtros.
 
-El historial contiene únicamente el nivel de navegación. Las posiciones y los borradores del carrusel se conservan en memoria mientras la vista siga montada. El cambio de lista reinicia el carrusel.
+Al avanzar en el carrusel se añade una sola entrada al historial. Atrás regresa a la primera tarjeta de los resultados actuales y conserva los filtros. Desde la primera tarjeta se mantiene la salida normal del navegador. El historial contiene únicamente el nivel de navegación. Las posiciones y los borradores del carrusel se conservan en memoria mientras la vista siga montada. El cambio de lista reinicia el carrusel.
 
 ## Identidad visual
 
-La portada muestra [Mi Cocina con la firma de lelyliliana](marca/mi-cocina.svg). La cabecera usa el [símbolo](marca/simbolo.svg) y el [nombre](marca/nombre.svg) por separado para ajustarlos al ancho de la pantalla. Los trazos del gorro evocan el vapor y las pistas de un circuito. El diseño adapta la imagen aportada por Leli con asistencia de IA y se sirve como SVG sin fuentes externas.
+«Acerca de Mi Cocina» muestra [Mi Cocina con la firma de lelyliliana](marca/mi-cocina.svg). La cabecera usa el [símbolo](marca/simbolo.svg) y el [nombre](marca/nombre.svg) por separado para ajustarlos al ancho de la pantalla. Los trazos del gorro evocan el vapor y las pistas de un circuito. El diseño adapta la imagen aportada por Leli con asistencia de IA y se sirve como SVG sin fuentes externas.
 
 El [icono](marca/icono.svg) lleva un fondo crema para mantener el contraste en pestañas claras y oscuras. Las versiones PNG se usan en los accesos directos de la pantalla de inicio. El manifiesto conserva la navegación en el navegador.
 

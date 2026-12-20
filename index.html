@@ -7,29 +7,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="marca/icono-180.png">
   <link rel="manifest" href="mi-cocina.webmanifest">
   <link rel="preload" as="fetch" href="catalogo.json?v=recetas1006" crossorigin>
-  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=inicio-simple-1">
+  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=recetas-directo-1">
 </head>
 <body>
   <a class="skip" href="#results">Ir al contenido</a>
   <main>
-    <section id="welcome" class="welcome" aria-label="Bienvenida a Mi Cocina">
-<div class="welcome-top"><span class="repo-badge">● ~/lelyliliana/mi-cocina</span><span class="private-badge">modo invitado</span></div>
-<h1><img class="brand-logo" src="marca/mi-cocina.svg" width="980" height="1100" fetchpriority="high" alt="Mi Cocina by lelyliliana"></h1>
-<button type="button" class="welcome-primary" id="startCooking" data-open-view="Recetas" disabled>&gt;_ Ejecutar cocina()</button>
-<p class="welcome-description">No soy chef. Soy ingeniera de sistemas. Pero si la cocina tiene instrucciones, por algo se empieza.</p>
-<section class="console" aria-label="Terminal culinaria"><div class="console-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>status_culinario.log</span><button type="button" id="reloadJoke" aria-label="Mostrar otro mensaje divertido">↻ reload()</button></div><p class="console-message"><span class="console-prompt" aria-hidden="true">&gt; </span><span id="jokeText" aria-live="polite">Compilo código, pero el arroz todavía está en fase de pruebas.</span></p></section>
-<div class="quick-grid" aria-label="Accesos rápidos">
-<button type="button" data-open-view="Recetas" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/></svg><span>Mis algoritmos</span><small>Recetas</small></button>
-<button type="button" data-open-view="Ingredientes" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Zm4 0 4-6m6 6-4-6M9 12v5m6-5v5"/></svg><span>Dependencias</span><small>Ingredientes</small></button>
-<button type="button" data-open-view="Puedo preparar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3c4 0 6-12 12-12h3m-4-4 4 4-4 4"/></svg><span>¿Qué cocino?</span><small>Con mi despensa</small></button>
-<button type="button" data-open-view="Compras" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 0 1 8 0v2H8V7Zm-2 5a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0v-3ZM12 10v11M4 7l3 3m13-3-3 3M3 13h3m12 0h3M4 19l3-2m13 2-3-2"/></svg><span>Debug culinario</span><small>Revisar compras</small></button>
-</div>
-<p id="homeStatus" role="status"></p>
-<button type="button" id="retryHome" class="secondary" hidden>Reintentar carga del recetario</button>
-<div class="cuenta"><span class="identidad">Explora sin iniciar sesión</span><button type="button" class="acceso secondary">Entrar con Google</button></div><p class="welcome-footer">Hecho con <strong>♥</strong>, lógica y una sana dosis de improvisación · lelyliliana</p>
-</section>
-    <div id="application" hidden>
-    <header id="appHeader" class="hero"><div><button type="button" id="backHome" class="app-home-button">← Inicio</button><div class="eyebrow">Recetario</div><span class="app-signature">by lelyliliana</span><h1 id="appHeading" tabindex="-1"><img class="brand-name" src="marca/nombre.svg" width="972" height="190" alt="Mi Cocina"></h1><p class="subtitle">Recetas para disfrutar, ingredientes para conocer y un espacio para organizar lo que cocinas.</p></div><img class="hero-art" src="marca/simbolo.svg" width="614" height="782" alt="">
+    <div id="application">
+    <header id="appHeader" class="hero"><div><button type="button" id="openAbout" class="about-button" aria-haspopup="dialog" aria-controls="about">Acerca de Mi Cocina</button><div class="eyebrow">Recetario</div><span class="app-signature">by lelyliliana</span><h1 id="appHeading" tabindex="-1"><img class="brand-name" src="marca/nombre.svg" width="972" height="190" alt="Mi Cocina"></h1><p class="subtitle">Recetas para disfrutar, ingredientes para conocer y un espacio para organizar lo que cocinas.</p></div><img class="hero-art" src="marca/simbolo.svg" width="614" height="782" alt="">
       <button type="button" id="sections" aria-controls="sectionsPanel" aria-expanded="false">Recetas</button>
     </header>
     <div class="cuenta"><span class="identidad">Explora sin iniciar sesión</span><button type="button" class="acceso secondary">Entrar con Google</button></div><p id="preview-notice" class="notice" hidden></p>
@@ -38,6 +22,7 @@
       <div class="menu-actions"></div>
     </div>
     <div class="status-row"><p id="status" role="status" aria-live="polite">Preparando tu cocina…</p><button id="reload" type="button" class="secondary">Recargar datos</button></div>
+    <button type="button" id="retryCatalog" class="secondary" hidden>Reintentar carga del recetario</button>
     <div id="filters" class="filters">
       <label class="search-label"><span>Buscar</span><input id="search" type="search" placeholder="Nombre, ingrediente o categoría"></label>
       <label id="categoryLabel"><span>Categoría</span><select id="category"></select></label>
@@ -58,6 +43,26 @@
     <footer><details><summary>Hecho por lelyliliana</summary><p>Tu recetario, a tu ritmo. Las cantidades estimadas y las revisiones pendientes se indican en cada ficha. Ilustraciones originales creadas con IA para MiCocina. Cada ilustración corresponde a una ficha. Consulta la lista de ingredientes para conocer la composición.</p></details><leli-cafe recetario></leli-cafe></footer><script defer src="https://lelyliliana.com/assets/js/cafe-v2.js" integrity="sha384-0EBT7tECSTE17wgUopCqtWlYd4viOY2keA2rYOR3eVV3OXpwXP4Fq5Y6vq3JSpcl" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </div>
   </main>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <div class="about-bar">
+      <h2 id="aboutTitle">Acerca de Mi Cocina</h2>
+      <button type="button" id="closeAbout" class="secondary" autofocus>Cerrar</button>
+    </div>
+    <div class="welcome">
+<div class="welcome-top"><span class="repo-badge">● ~/lelyliliana/mi-cocina</span><span class="private-badge">modo invitado</span></div>
+<img class="brand-logo" src="marca/mi-cocina.svg" width="980" height="1100" loading="lazy" alt="Mi Cocina by lelyliliana">
+<button type="button" class="welcome-primary" data-open-view="Recetas" disabled>Ver recetas</button>
+<p class="welcome-description">No soy chef. Soy ingeniera de sistemas. Pero si la cocina tiene instrucciones, por algo se empieza.</p>
+<section class="console" aria-label="Terminal culinaria"><div class="console-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>status_culinario.log</span><button type="button" id="reloadJoke" aria-label="Mostrar otro mensaje divertido">↻ reload()</button></div><p class="console-message"><span class="console-prompt" aria-hidden="true">&gt; </span><span id="jokeText" aria-live="polite">Compilo código, pero el arroz todavía está en fase de pruebas.</span></p></section>
+<div class="quick-grid" aria-label="Accesos rápidos">
+<button type="button" data-open-view="Recetas" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/></svg><span>Recetas</span><small>Mis algoritmos</small></button>
+<button type="button" data-open-view="Ingredientes" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Zm4 0 4-6m6 6-4-6M9 12v5m6-5v5"/></svg><span>Ingredientes</span><small>Dependencias</small></button>
+<button type="button" data-open-view="Puedo preparar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3c4 0 6-12 12-12h3m-4-4 4 4-4 4"/></svg><span>¿Qué cocino?</span><small>Con mi despensa</small></button>
+<button type="button" data-open-view="Compras" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 0 1 8 0v2H8V7Zm-2 5a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0v-3ZM12 10v11M4 7l3 3m13-3-3 3M3 13h3m12 0h3M4 19l3-2m13 2-3-2"/></svg><span>Revisar compras</span><small>Debug culinario</small></button>
+</div>
+<p class="welcome-footer">Hecho con <strong>♥</strong>, lógica y una sana dosis de improvisación · lelyliliana</p>
+    </div>
+  </dialog>
 <dialog id="ingreso" aria-labelledby="tituloIngreso">
 <h2 id="tituloIngreso">Guarda en tu cocina</h2>
 <p>Entra con Google para guardar tus recetas y listas y consultarlas en otros dispositivos. Solo tú podrás verlas en tu cuenta.</p>
@@ -95,8 +100,8 @@
   </dialog>
   <dialog id="detail"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
   <dialog id="recipeEditor" aria-labelledby="recipeEditorTitle"><button type="button" id="closeRecipeEditor" class="secondary">Cerrar editor</button><div id="recipeEditorContent"></div></dialog>
-  <script src="logica.js?v=parrilla1000"></script>
-  <script src="cocina.js?v=recetas1006"></script>
+  <script src="logica.js?v=recetas-directo-1"></script>
+  <script src="cocina.js?v=recetas-directo-1"></script>
 </body>
 </html>
 

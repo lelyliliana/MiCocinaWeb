@@ -24,22 +24,13 @@ const culinaryJokes = [
   'Si la receta falla, hacemos un rollback y pedimos comida.'
 ];
 let jokeNumber = 0;
-// Tres niveles como máximo: portada, primera ficha y resto del carrusel.
-// Solo se guarda el nivel en el navegador. Los filtros y borradores quedan en memoria.
-const HOME = 0, FIRST = 1, BROWSING = 2;
+// El recetario es la primera pantalla, también al abrir enlaces de colección.
+// Solo se añade una entrada al avanzar en el carrusel.
+const FIRST = 1, BROWSING = 2;
 let lastCard = 0, returningToFirst = false;
-const level = () => history.state?.miCocina ?? HOME;
-function openList() {
-  if (level() !== HOME) return;
-  const listURL = new URL(location.href);
-  const homeURL = new URL(listURL);
-  homeURL.searchParams.delete('coleccion');
-  homeURL.hash = '';
-  history.replaceState({miCocina: HOME},'',homeURL);
-  history.pushState({miCocina: FIRST},'',listURL);
-}
+const level = () => history.state?.miCocina ?? FIRST;
+history.replaceState({...history.state, miCocina: FIRST},'');
 function recordCard(position) {
-  if ($('application').hidden) return;
   if (position > 0) {
     lastCard = position;
     if (level() === FIRST) history.pushState({miCocina: BROWSING},'');
@@ -62,35 +53,29 @@ window.addEventListener('popstate', event => {
   }
   // Algunos navegadores recorren el historial antes de cerrar el diálogo nativo.
   const modal = document.activeElement?.closest('dialog[open]') || document.querySelector('dialog[open]');
-  if (modal && !$('application').hidden && target < (deck.position ? BROWSING : FIRST)) {
+  if (modal && target < (deck.position ? BROWSING : FIRST)) {
     if (modal.requestClose) modal.requestClose();
     else if (modal.dispatchEvent(new Event('cancel',{cancelable:true}))) modal.close();
     history.forward();
     return;
   }
   $('sections').setAttribute('aria-expanded','false');
-  if (target === HOME) { showHome(); return; }
-  $('welcome').hidden = true;
-  $('application').hidden = false;
   deck.goTo(target === BROWSING ? lastCard : 0);
   window.scrollTo(0,0);
   $('results').focus({preventScroll:true});
 });
-function enterApp(target) {
+function openViewFromAbout(target) {
   if (!catalog.recipes.length || !tabs.includes(target)) return;
-  openList();
-  $('welcome').hidden = true; $('application').hidden = false; navigate(target);
-  window.scrollTo(0,0); $('results').focus({preventScroll:true});
-}
-function showHome() {
-  $('application').hidden = true; $('welcome').hidden = false;
-  window.scrollTo(0,0); $('startCooking').focus({preventScroll:true});
+  $('about').close();
+  if (target !== view) navigate(target);
+  window.scrollTo(0,0);
+  $('results').focus({preventScroll:true});
 }
 function returnToHeader() {
   $('appHeading').focus({preventScroll:true});
   window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 }
-function enableWelcome() {
+function enableShortcuts() {
   document.querySelectorAll('[data-open-view]').forEach(node => { node.disabled = false; });
 }
 // Solo se conservan las próximas ilustraciones del carrusel, nunca las fichas ni datos personales.
@@ -99,7 +84,7 @@ function prepareArtwork(kind, rows, index, direction) {
   const network = navigator.connection;
   const limited = network?.saveData || ['slow-2g','2g'].includes(network?.effectiveType);
   const next = new Set();
-  if (!limited && !document.hidden && !$('application').hidden) {
+  if (!limited && !document.hidden) {
     const step = direction || 1;
     const offsets = network?.effectiveType === '3g' ? [step] : [step,2*step];
     for (const offset of offsets) {
@@ -131,8 +116,7 @@ function artwork(item,parent,kind) {
   const prepared = upcomingArt.get(key);
   upcomingArt.delete(key);
   const image = prepared || new Image();
-  const primary = parent.closest('dialog') || (!$('application').hidden &&
-    (deck.compact || !parent.previousElementSibling));
+  const primary = parent.closest('dialog') || deck.compact || !parent.previousElementSibling;
   image.width = 768; image.height = 512;
   image.alt = alt;
   image.loading = primary ? 'eager' : 'lazy';
@@ -187,7 +171,7 @@ function list(parent, title, items, ordered = false) {
   items.forEach(item => el('li',item,node));
 }
 function status(message, error = false) {
-  $('status').textContent = $('homeStatus').textContent = message;
+  $('status').textContent = message;
   $('status').dataset.error = String(error);
   $('status').classList.toggle('idle',message === 'Tu cocina está lista.');
 }
@@ -1553,7 +1537,7 @@ const categoryLinks = new Map([
 let initialCollection = new URLSearchParams(location.search).get('coleccion');
 async function init() {
   if (loading || saving) return;
-  $('retryHome').hidden = true;
+  $('retryCatalog').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
     const response = await fetch('catalogo.json?v=recetas1006');
@@ -1563,24 +1547,18 @@ async function init() {
     catalog.plans = [{"id":"PLAN-002","title":"Siete días de comidas saludables","days":[{"day":"Lunes","meals":[{"meal":"Desayuno","recipeId":"COM-001","servings":1},{"meal":"Almuerzo","recipeId":"COM-002","servings":1},{"meal":"Cena","recipeId":"COM-003","servings":1},{"meal":"Merienda","recipeId":"COM-004","servings":1}]},{"day":"Martes","meals":[{"meal":"Desayuno","recipeId":"COM-005","servings":1},{"meal":"Almuerzo","recipeId":"COM-006","servings":1},{"meal":"Cena","recipeId":"COM-007","servings":1},{"meal":"Merienda","recipeId":"COM-008","servings":1}]},{"day":"Miércoles","meals":[{"meal":"Desayuno","recipeId":"COM-009","servings":1},{"meal":"Almuerzo","recipeId":"COM-010","servings":1},{"meal":"Cena","recipeId":"COM-011","servings":1},{"meal":"Merienda","recipeId":"COM-012","servings":1}]},{"day":"Jueves","meals":[{"meal":"Desayuno","recipeId":"COM-013","servings":1},{"meal":"Almuerzo","recipeId":"COM-014","servings":1},{"meal":"Cena","recipeId":"COM-015","servings":1},{"meal":"Merienda","recipeId":"COM-016","servings":1}]},{"day":"Viernes","meals":[{"meal":"Desayuno","recipeId":"COM-017","servings":1},{"meal":"Almuerzo","recipeId":"COM-018","servings":1},{"meal":"Cena","recipeId":"COM-019","servings":1},{"meal":"Merienda","recipeId":"COM-020","servings":1}]},{"day":"Sábado","meals":[{"meal":"Desayuno","recipeId":"COM-021","servings":1},{"meal":"Almuerzo","recipeId":"COM-022","servings":1},{"meal":"Cena","recipeId":"COM-023","servings":1},{"meal":"Merienda","recipeId":"COM-024","servings":1}]},{"day":"Domingo","meals":[{"meal":"Desayuno","recipeId":"COM-025","servings":1},{"meal":"Almuerzo","recipeId":"COM-026","servings":1},{"meal":"Cena","recipeId":"COM-027","servings":1},{"meal":"Merienda","recipeId":"COM-028","servings":1}]}],"note":"Menú editable de referencia, no prescripción nutricional. Cantidades estimadas."}]; catalog.guides ||= []; catalog.plans ||= [];
     baseRecipes = catalog.recipes;
     byId = new Map(catalog.ingredients.map(i => [i.id,i])); recipeById = new Map(catalog.recipes.map(r => [r.id,r]));
-    enableWelcome();
+    enableShortcuts();
     refreshRecipes();
     if (collections.has(initialCollection) || categoryLinks.has(initialCollection)) {
       if (categoryLinks.has(initialCollection)) $('category').value = categoryLinks.get(initialCollection);
       else $('search').value = collections.get(initialCollection);
       initialCollection=null;
-      openList();
-      $('welcome').hidden=true;
-      $('application').hidden=false;
-    } else if (level() !== HOME) {
-      $('welcome').hidden=true;
-      $('application').hidden=false;
     }
     render();
     try { await restore(); }
     catch (error) { status('No se pudieron cargar tus datos: '+(error.message || error),true); }
     render();
-  } catch (error) { $('retryHome').hidden = false; status('No se pudo cargar el catálogo: '+(error.message || error),true); render(); }
+  } catch (error) { $('retryCatalog').hidden = false; status('No se pudo cargar el catálogo: '+(error.message || error),true); render(); }
   finally { loading = false; updateControls(); }
 }
 $('search').oninput = $('category').onchange = $('allergen').onchange = $('strict').onchange = () => { deck.reset(); page = 0; render(); };
@@ -1594,23 +1572,28 @@ $('reload').onclick = async () => {
 };
 $('close-detail').onclick = () => $('detail').close();
 $('closeRecipeEditor').onclick = () => { if (!saving) $('recipeEditor').close(); };
-$('backHome').onclick = () => {
-  const depth = level();
-  if (depth > HOME) history.go(-depth);
-  else showHome();
+$('openAbout').onclick = () => {
+  $('sections').setAttribute('aria-expanded','false');
+  $('about').showModal();
+  $('about').scrollTop = 0;
+};
+$('closeAbout').onclick = () => $('about').close();
+$('about').onclose = () => {
+  if (document.activeElement === document.body || document.activeElement === $('openAbout')) {
+    $(deck.compact ? 'sections' : 'openAbout').focus({preventScroll:true});
+  }
 };
 document.querySelector('.skip').onclick = event => {
   event.preventDefault();
-  const target = $('application').hidden ? $('startCooking') : $('results');
-  target.focus();
+  $('results').focus();
 };
 $('backToTop').onclick = returnToHeader;
 new IntersectionObserver(([entry]) => {
-  $('backToTop').hidden = $('application').hidden || entry.isIntersecting || entry.boundingClientRect.bottom > 0;
+  $('backToTop').hidden = entry.isIntersecting || entry.boundingClientRect.bottom > 0;
 }).observe($('appHeader'));
-$('retryHome').onclick = init;
+$('retryCatalog').onclick = init;
 $('reloadJoke').onclick = () => { jokeNumber = (jokeNumber+1)%culinaryJokes.length; $('jokeText').textContent = culinaryJokes[jokeNumber]; };
 document.querySelectorAll('[data-open-view]').forEach(node => {
-  node.onclick = () => enterApp(node.dataset.openView);
+  node.onclick = () => openViewFromAbout(node.dataset.openView);
 });
 init();

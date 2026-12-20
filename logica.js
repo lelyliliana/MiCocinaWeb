@@ -494,7 +494,7 @@ function fitEmbeddedPage() {
 
 function createToolbar(deck) {
   fitEmbeddedPage();
-  const trigger = $('sections'), panel = $('sectionsPanel'), home = $('backHome');
+  const trigger = $('sections'), panel = $('sectionsPanel'), about = $('openAbout');
   const filters = $('filterToggle'), search = $('search'), reload = $('reload');
   const actions = panel.querySelector('.menu-actions');
   const placeholder = search.placeholder;
@@ -504,10 +504,10 @@ function createToolbar(deck) {
     expand(filters,false);
     search.placeholder = deck.compact ? 'Buscar' : placeholder;
     if (deck.compact) {
-      if (home) actions.prepend(home);
+      if (about) actions.prepend(about);
       actions.append(reload);
     } else {
-      if (home) $('appHeader').firstElementChild.prepend(home);
+      if (about) $('appHeader').firstElementChild.prepend(about);
       $('status').after(reload);
     }
     // Keep the mobile editor shortcut next to reload across orientation changes.
