@@ -80,6 +80,12 @@ function enableShortcuts() {
 }
 // Solo se conservan las próximas ilustraciones del carrusel, nunca las fichas ni datos personales.
 const upcomingArt = new Map();
+function artworkUrl(key) {
+  const path = 'img/'+key+'.svg';
+  // Usa la misma versión en la precarga y en la ficha para evitar descargas repetidas.
+  const version = catalog.illustrations?.assets?.[key]?.version;
+  return key.startsWith('boc-') && version ? path+'?v='+encodeURIComponent(version) : path;
+}
 function prepareArtwork(kind, rows, index, direction) {
   const network = navigator.connection;
   const limited = network?.saveData || ['slow-2g','2g'].includes(network?.effectiveType);
@@ -103,7 +109,7 @@ function prepareArtwork(kind, rows, index, direction) {
     image.onerror = () => {
       if (upcomingArt.get(key) === image) upcomingArt.delete(key);
     };
-    image.src = 'img/'+key+'.svg';
+    image.src = artworkUrl(key);
     // Un navegador puede rechazar decode() aunque pueda mostrar el SVG normalmente.
     image.decode?.().catch(() => {});
   }
@@ -132,7 +138,7 @@ function artwork(item,parent,kind) {
   };
   figure.append(image);
   el('figcaption','Ilustración IA · '+(kind === 'recipes' ? 'receta' : kind === 'guides' ? 'técnica' : 'ingrediente'),figure);
-  if (!prepared) image.src = 'img/'+key+'.svg';
+  if (!prepared) image.src = artworkUrl(key);
   return true;
 }
 function el(tag, text, parent, className) {
@@ -1543,7 +1549,7 @@ async function init() {
   $('retryCatalog').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=recetas1169');
+    const response = await fetch('catalogo.json?v=fotos-bocaditos-1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
     catalog = await response.json();
     baseCatalog = {...catalog};

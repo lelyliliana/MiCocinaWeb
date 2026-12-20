@@ -1,8 +1,10 @@
 # Bocaditos · 20 de diciembre de 2026
 
-Se cotejaron ocho tomos de *Bocaditos para vender desde casa* aportados al proyecto. Cada código BOC usa el número del tomo y dos dígitos de la ficha. Las instrucciones se adaptaron para uso doméstico y los dibujos vectoriales se hicieron para esta aplicación. No se distribuyen los recetarios ni sus imágenes.
+Se cotejaron ocho tomos de *Bocaditos para vender desde casa* aportados al proyecto. Cada código BOC usa el número del tomo y dos dígitos de la ficha. Las instrucciones se adaptaron para uso doméstico y las 177 ilustraciones de estilo fotográfico se generaron con IA para esta aplicación. No se distribuyen los recetarios ni sus imágenes.
 
 Se incorporaron 143 propuestas sin equivalente claro y 20 variantes que cambian de forma sustancial la preparación, el relleno, el montaje o la cocción. Se conservaron sin duplicar las otras 30 variantes y 7 coincidencias de base. Una referencia indica la receta más próxima y no implica que sean idénticas.
+
+La versión de cada imagen de bocaditos en el catálogo se calcula con los primeros 16 caracteres del SHA-256 del SVG. La precarga y la tarjeta usan la misma URL con esa versión.
 
 Las cantidades de las bases se desglosaron para el cálculo de compras. El baño de aceite se reutiliza entre tandas de una misma preparación y no escala con el número de porciones. Los perfiles de alérgenos dependen de la composición de cada marca. No hay validación en cocina. Para las temperaturas internas se consultó la [tabla de FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
 
