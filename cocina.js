@@ -293,8 +293,19 @@ function validateItems_(name, items, personalRecipes = []) {
   });
 }
 
-let owner=null, baseCatalog, cloud;
+let owner=null, baseCatalog, cloud, stopWatchingSession;
+function clearPersonalView(){
+  stopWatchingSession?.();
+  owner=null;
+  document.body.hidden=true;
+  location.reload();
+}
 function accountLabel(){
+  // Si otra pestaña cierra la sesión o cambia de cuenta, descarta la vista privada.
+  stopWatchingSession?.();
+  stopWatchingSession=owner && cloud.watchSession?.(user=>{
+    if(owner && user?.uid!==owner.uid) clearPersonalView();
+  });
   document.querySelectorAll('.identidad').forEach(n=>n.textContent=owner?'Mi cocina · '+(owner.displayName||'Sesión activa'):'Explora sin iniciar sesión');
   document.querySelectorAll('.acceso').forEach(n=>n.textContent=owner?'Cerrar sesión':'Entrar con Google');
   document.querySelector('.private-badge').textContent=owner?'modo personal':'modo invitado';
@@ -323,7 +334,7 @@ async function restore(){
   ready=true;
   status('Tu cocina está lista.');
   try {
-    const service=await import('./nube.js');
+    const service=await import('./nube.js?v=sesion-1');
     owner=await service.session();
     cloud=service;
   } catch {
@@ -373,7 +384,7 @@ $('copiarEnlace').onclick=async()=>{
 function askLogin(pending=false){
   const dialog=$('ingreso'), submit=$('entrar'), cancel=$('cancelarIngreso'), note=$('avisoIngreso');
   if(dialog.open || loading || saving) return Promise.resolve(false);
-  const help=$('ayudaIngreso');
+  const help=$('ayudaIngreso'), remember=$('recordarSesion');
   help.hidden=true;
   $('enlaceCopiado').textContent='';
   submit.textContent='Continuar con Google';
@@ -389,7 +400,7 @@ function askLogin(pending=false){
     dialog.oncancel=e=>{e.preventDefault();if(!loading) finish(false);};
     cancel.onclick=()=>finish(false);
     submit.onclick=async()=>{
-      loading=true; submit.disabled=cancel.disabled=true; updateControls();
+      loading=true; remember.disabled=submit.disabled=cancel.disabled=true; updateControls();
       help.hidden=true;
       $('enlaceCopiado').textContent='';
       note.textContent='Conectando con Google…';
@@ -406,7 +417,7 @@ function askLogin(pending=false){
             return;
           }
         }else{
-          owner=await cloud.login();
+          owner=await cloud.login(remember.checked);
         }
         ready=false;
         accountLabel();
@@ -422,7 +433,7 @@ function askLogin(pending=false){
           dialog.scrollTop=0;
         }
       }finally{
-        loading=false; submit.disabled=cancel.disabled=false; updateControls();
+        loading=false; remember.disabled=submit.disabled=cancel.disabled=false; updateControls();
       }
       if(owner){
         if($('detail').open) $('detail').close();
@@ -437,8 +448,7 @@ document.querySelectorAll('.acceso').forEach(b=>b.onclick=async()=>{
   loading=true; updateControls();
   try{
     await cloud.logout();
-    document.body.hidden=true;
-    location.reload();
+    if(owner) clearPersonalView();
   }catch{
     loading=false; updateControls(); status('No se pudo cerrar la sesión. Inténtalo de nuevo.',true);
   }

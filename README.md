@@ -716,7 +716,7 @@ Antes de subir cambios, revisa los archivos incluidos con `git diff --cached`. L
 
 ## Cuenta y sincronización
 
-El catálogo admite consultas sin cuenta. Para guardar, se solicita acceso con Google. La sesión se conserva en la pestaña. Cierra sesión al terminar en equipos compartidos. Usa «Recargar datos» para consultar cambios de otro dispositivo.
+El catálogo admite consultas sin cuenta. Para guardar, se solicita acceso con Google. «Mantener mi sesión iniciada» viene marcada. Firebase recuerda la cuenta en el mismo perfil del navegador al volver a abrir Mi Cocina si el navegador conserva los datos del sitio. En equipos compartidos, desmarca la casilla antes de entrar para limitar el acceso a la pestaña y cierra sesión al terminar. «Cerrar sesión» también retira la vista personal en otras pestañas que compartan esa sesión. Usa «Recargar datos» para consultar cambios de otro dispositivo.
 
 El cliente guarda cada sección en usuarios/{uid}/{seccion}/lista-v1 de Firestore. Valida los registros al leer y guardar. Cada documento contiene una revisión y una lista serializada con límite de 950 000 bytes. Una transacción comprueba la revisión para evitar sobrescribir cambios de otro dispositivo. El proyecto requiere autenticación con Google, el dominio de producción autorizado y reglas que limiten las siete secciones al UID autenticado. Los datos históricos de Sheets permanecen separados.
 

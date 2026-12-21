@@ -1,5 +1,5 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import {initializeAuth,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {initializeAuth,browserLocalPersistence,browserSessionPersistence,setPersistence,onAuthStateChanged,browserPopupRedirectResolver,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,runTransaction} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-lite.js';
 
 // Configuración pública de la aplicación web. Firestore comprueba el UID en cada solicitud.
@@ -9,11 +9,16 @@ const app=initializeApp({
   authDomain:'mi-cocina-7c826.firebaseapp.com',
   appId:'1:532263922254:web:f1ca6833693ff0b65ef11f'
 });
-const auth=initializeAuth(app,{persistence:browserSessionPersistence,popupRedirectResolver:browserPopupRedirectResolver});
+const auth=initializeAuth(app,{
+  persistence:[browserLocalPersistence,browserSessionPersistence],
+  popupRedirectResolver:browserPopupRedirectResolver
+});
 auth.languageCode='es';
 const db=getFirestore(app);
 export async function session(){await auth.authStateReady(); return auth.currentUser;}
-export async function login(){
+export function watchSession(listener){return onAuthStateChanged(auth,listener);}
+export async function login(remember=true){
+  await setPersistence(auth,remember ? browserLocalPersistence : browserSessionPersistence);
   const provider=new GoogleAuthProvider();
   provider.setCustomParameters({prompt:'select_account'});
   return (await signInWithPopup(auth,provider)).user;

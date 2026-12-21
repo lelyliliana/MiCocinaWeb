@@ -66,7 +66,8 @@
 <dialog id="ingreso" aria-labelledby="tituloIngreso">
 <h2 id="tituloIngreso">Guarda en tu cocina</h2>
 <p>Entra con Google para guardar tus recetas y listas y consultarlas en otros dispositivos. Solo tú podrás verlas en tu cuenta.</p>
-<p class="muted">Si compartes el equipo, cierra la sesión al terminar.</p>
+<label><input type="checkbox" id="recordarSesion" checked autocomplete="off" aria-describedby="ayudaSesion"> Mantener mi sesión iniciada</label>
+<p class="muted" id="ayudaSesion">Si compartes este equipo, desmarca la casilla y cierra sesión al terminar.</p>
 <p id="avisoIngreso" role="status"></p>
 <div class="acciones-ingreso">
 <button type="button" id="entrar">Continuar con Google</button>
@@ -101,7 +102,7 @@
   <dialog id="detail"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
   <dialog id="recipeEditor" aria-labelledby="recipeEditorTitle"><button type="button" id="closeRecipeEditor" class="secondary">Cerrar editor</button><div id="recipeEditorContent"></div></dialog>
   <script src="logica.js?v=bocaditos-1"></script>
-  <script src="cocina.js?v=diario-1"></script>
+  <script src="cocina.js?v=sesion-1"></script>
 </body>
 </html>
 
