@@ -8,6 +8,15 @@
   <link rel="manifest" href="mi-cocina.webmanifest">
   <link rel="preload" as="fetch" href="catalogo.json?v=diario-1" crossorigin>
   <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=recetas-directo-1">
+  <style>
+    #visitas{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:760px;margin:12px auto;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:#fffdf8;font-size:14px;line-height:1.4}
+    #visitas p{flex:1 1 320px;margin:0}
+    #visitas div{display:flex;gap:10px;flex:1 1 210px}
+    #visitas button{flex:1;padding:8px 10px}
+    #visitas a{color:var(--green)}
+    #preferenciaVisitas{font-size:13px;min-height:44px}
+    @media print{#visitas{display:none}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#results">Ir al contenido</a>
@@ -16,6 +25,13 @@
     <header id="appHeader" class="hero"><div><button type="button" id="openAbout" class="about-button" aria-haspopup="dialog" aria-controls="about">Acerca de Mi Cocina</button><div class="eyebrow">Recetario</div><span class="app-signature">by lelyliliana</span><h1 id="appHeading" tabindex="-1"><img class="brand-name" src="marca/nombre.svg" width="972" height="190" alt="Mi Cocina"></h1><p class="subtitle">Recetas para disfrutar, ingredientes para conocer y un espacio para organizar lo que cocinas.</p></div><img class="hero-art" src="marca/simbolo.svg" width="614" height="782" alt="">
       <button type="button" id="sections" aria-controls="sectionsPanel" aria-expanded="false">Recetas</button>
     </header>
+    <aside id="visitas" hidden aria-label="Estadísticas de visitas" tabindex="-1">
+      <p>¿Nos permites usar cookies de <a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer">Google Analytics</a> para contar las visitas a Mi Cocina? Puedes cambiar tu decisión al final de la página.</p>
+      <div>
+        <button type="button" id="rechazarVisitas">Rechazar</button>
+        <button type="button" id="aceptarVisitas">Aceptar</button>
+      </div>
+    </aside>
     <div class="cuenta"><span class="identidad">Explora sin iniciar sesión</span><button type="button" class="acceso secondary">Entrar con Google</button></div><p id="preview-notice" class="notice" hidden></p>
     <div id="sectionsPanel">
       <nav id="nav" aria-label="Secciones"></nav>
@@ -40,7 +56,7 @@
     </div>
     <section id="results" tabindex="-1" aria-label="Contenido de Mi Cocina" aria-busy="true"></section>
     <button type="button" id="backToTop" class="back-to-top" aria-controls="appHeading" hidden><span aria-hidden="true">↑</span> Volver arriba</button>
-    <footer><details><summary>Hecho por lelyliliana</summary><p>Tu recetario, a tu ritmo. Las cantidades estimadas y las revisiones pendientes se indican en cada ficha. Ilustraciones originales creadas con IA para MiCocina. Cada ilustración corresponde a una ficha. Consulta la lista de ingredientes para conocer la composición.</p></details><leli-cafe recetario></leli-cafe></footer><script defer src="https://lelyliliana.com/assets/js/cafe-v2.js" integrity="sha384-0EBT7tECSTE17wgUopCqtWlYd4viOY2keA2rYOR3eVV3OXpwXP4Fq5Y6vq3JSpcl" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <footer><button type="button" class="link" id="preferenciaVisitas" aria-controls="visitas" hidden>Cookies de estadísticas</button><details><summary>Hecho por lelyliliana</summary><p>Tu recetario, a tu ritmo. Las cantidades estimadas y las revisiones pendientes se indican en cada ficha. Ilustraciones originales creadas con IA para MiCocina. Cada ilustración corresponde a una ficha. Consulta la lista de ingredientes para conocer la composición.</p></details><leli-cafe recetario></leli-cafe></footer><script defer src="https://lelyliliana.com/assets/js/cafe-v2.js" integrity="sha384-0EBT7tECSTE17wgUopCqtWlYd4viOY2keA2rYOR3eVV3OXpwXP4Fq5Y6vq3JSpcl" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </div>
   </main>
   <dialog id="about" aria-labelledby="aboutTitle">
@@ -101,6 +117,74 @@
   </dialog>
   <dialog id="detail"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
   <dialog id="recipeEditor" aria-labelledby="recipeEditorTitle"><button type="button" id="closeRecipeEditor" class="secondary">Cerrar editor</button><div id="recipeEditorContent"></div></dialog>
+  <script>
+  (() => {
+    // Solo en el sitio publicado. La decisión pertenece a este navegador, no a la cuenta.
+    if (location.origin !== 'https://lelyliliana.github.io' || !location.pathname.startsWith('/MiCocinaWeb/')) return;
+    const id = 'G-LT4ED39CZG';
+    const key = 'miCocina.estadisticas.v1';
+    const panel = document.getElementById('visitas');
+    const settings = document.getElementById('preferenciaVisitas');
+    let started = false;
+
+    function measure() {
+      window['ga-disable-' + id] = false;
+      if (started) {
+        window.gtag('consent', 'update', {analytics_storage:'granted'});
+        return;
+      }
+      started = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        analytics_storage:'granted', ad_storage:'denied',
+        ad_user_data:'denied', ad_personalization:'denied'
+      });
+      // No incluir la consulta ni el fragmento de la URL en la visita.
+      window.gtag('set', {
+        page_location:location.origin + location.pathname,
+        cookie_domain:'none', cookie_path:'/MiCocinaWeb/', cookie_prefix:'micocina',
+        allow_google_signals:false, allow_ad_personalization_signals:false
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(tag);
+    }
+
+    function applyChoice(value) {
+      const accepted = value === 'si';
+      panel.hidden = accepted || value === 'no';
+      settings.hidden = !panel.hidden;
+      settings.textContent = 'Cookies de estadísticas: ' + (accepted ? 'aceptadas' : 'rechazadas') + ' · Cambiar';
+      if (accepted) return measure();
+      window['ga-disable-' + id] = true;
+      if (started) window.gtag('consent', 'update', {analytics_storage:'denied'});
+      for (const name of ['micocina_ga', 'micocina_ga_' + id.slice(2)]) {
+        try { document.cookie = name + '=; Max-Age=0; Path=/MiCocinaWeb/; Secure'; } catch {}
+      }
+    }
+
+    function choose(value) {
+      try { localStorage.setItem(key, value); } catch {}
+      applyChoice(value);
+    }
+    settings.onclick = () => {
+      panel.hidden = false;
+      panel.focus();
+    };
+    document.getElementById('aceptarVisitas').onclick = () => choose('si');
+    document.getElementById('rechazarVisitas').onclick = () => choose('no');
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) applyChoice(event.newValue);
+    });
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    applyChoice(saved);
+  })();
+  </script>
   <script src="logica.js?v=bocaditos-1"></script>
   <script src="cocina.js?v=sesion-1"></script>
 </body>
