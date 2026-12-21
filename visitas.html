@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Aperturas diarias · Mi Cocina</title>
+  <link rel="icon" href="marca/icono.svg" type="image/svg+xml">
+  <style>
+    *{box-sizing:border-box}
+    body{background:#f7f3e9;color:#263d30;font:16px/1.45 system-ui,sans-serif;margin:0}
+    main{max-width:730px;margin:auto;padding:24px clamp(15px,4vw,32px) 40px}
+    header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    header{border-bottom:1px solid #d5dccf;padding-bottom:17px}
+    header img{width:110px;height:auto}
+    small,p{color:#536554;font-size:14px}
+    small{font-weight:600}
+    h1,h2{font:normal clamp(31px,6vw,43px)/1.1 Georgia,serif;margin:25px 0 6px}
+    h2{font-size:23px;margin:0}
+    p{margin:6px 0 16px}
+    button{appearance:none;border-radius:11px;border:1px solid #31573e;font:600 14px system-ui,sans-serif;padding:10px 14px;min-height:44px;cursor:pointer;color:white;background:#31573e}
+    button:disabled{opacity:.65}
+    #exit{color:#31573e;background:none}
+    .actions{justify-content:start;flex-wrap:wrap}
+    #summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:20px 0}
+    #summary div{border-radius:15px;border:1px solid #dbdfd4;background:#fffdf8;padding:14px 4px;text-align:center;font-size:13px}
+    #summary div:first-child{background:#31573e;color:white}
+    strong{display:block;font:normal clamp(25px,5vw,38px)/1.25 Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    article{background:#fffdf8;border:1px solid #dbdfd4;padding:17px 14px;border-radius:17px}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+    th,td{text-align:right;font-variant-numeric:tabular-nums;padding:8px 0;border-bottom:1px solid #eeede6}
+    th{text-align:left;font-weight:500;width:94px}
+    td:last-child{width:58px;font-weight:650}
+    .rail{background:#edece2;height:9px;border-radius:9px}
+    .bar{background:#61916e;height:100%;border-radius:9px}
+    tr:first-child .bar{background:#ae542d}
+    tr:first-child th{font-weight:700;color:#964023}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<main>
+  <header><img src="marca/nombre.svg" alt="Mi Cocina"><small>Panel privado</small></header>
+  <h1>Aperturas diarias</h1>
+  <p>Hora de Colombia · Cada apertura o recarga cuenta una vez. Una persona puede sumar varias.</p>
+  <div class="actions">
+    <button id="enter" hidden>Entrar con Google</button>
+    <button id="refresh" hidden>Actualizar</button>
+    <button id="exit" hidden>Cerrar sesión</button>
+  </div>
+  <p id="status" role="status">Comprobando el acceso…</p>
+  <section id="report" hidden>
+    <div id="summary">
+      <div>Hoy<strong id="today"></strong></div>
+      <div>Últimos 7 días<strong id="week"></strong></div>
+      <div>Últimos 30 días<strong id="month"></strong></div>
+    </div>
+    <article>
+      <h2>Detalle por día</h2>
+      <p id="period"></p>
+      <table aria-label="Aperturas por fecha"><tbody id="rows"></tbody></table>
+    </article>
+    <p>El conteo comenzó el 21 de diciembre de 2026. Ese día incluye pruebas de instalación. Consultar este panel no suma aperturas.</p>
+  </section>
+  <noscript>Activa JavaScript para consultar el panel.</noscript>
+</main>
+<script type="module">
+  const el = id => document.getElementById(id);
+  const message = text => el('status').textContent = text;
+  const format = n => n.toLocaleString('es-CO');
+  const label = new Intl.DateTimeFormat('es-CO',{day:'numeric',month:'short',timeZone:'UTC'});
+  const dayKey = d => d.toISOString().slice(0,10).replaceAll('-','');
+  const dateAt = (today,i) => new Date(today - i*86400000);
+  let revision = 0;
+  function clearReport() {
+    revision++;
+    el('report').hidden = true;
+    for (const id of ['today','week','month','rows','period']) el(id).replaceChildren();
+  }
+  function render(today,totals) {
+    const days = [];
+    for(let i=0;i<30;i++){
+      const date = dateAt(today,i);
+      if(dayKey(date) < '20261221') break;
+      days.push({date,n:totals.get(dayKey(date)) ?? 0});
+    }
+    const sum = length => format(days.slice(0,length).reduce((s,d)=>s+d.n,0));
+    el('today').textContent = sum(1);
+    el('week').textContent = sum(7);
+    el('month').textContent = sum(30);
+    el('period').textContent = days.length < 30 ? 'Desde el inicio del conteo, incluido el día de hoy.' : 'Últimos 30 días, incluido el día de hoy.';
+    const max = Math.max(1,...days.map(d=>d.n));
+    for (const {date,n} of days) {
+      const row = el('rows').insertRow();
+      const name = document.createElement('th');
+      name.scope = 'row';
+      name.textContent = label.format(date);
+      row.append(name);
+      const rail = document.createElement('div');
+      rail.className = 'rail';
+      rail.setAttribute('aria-hidden','true');
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.style.width = (100*n/max)+'%';
+      rail.append(bar);
+      row.insertCell().append(rail);
+      row.insertCell().textContent = format(n);
+    }
+    el('report').hidden = false;
+    message('Actualizado a las '+new Date().toLocaleTimeString('es-CO',{timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit'}));
+  }
+  try {
+    const [cloud, app, db] = await Promise.all([
+      import('./nube.js?v=sesion-1'),
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-lite.js')
+    ]);
+    const store = db.getFirestore(app.getApp());
+    async function load(user) {
+      clearReport();
+      const current = revision;
+      el('enter').hidden = !!user;
+      el('refresh').hidden = el('exit').hidden = !user;
+      if (!user) return message('Usa la cuenta administradora de Mi Cocina.');
+      message('Consultando los totales…');
+      el('refresh').disabled = true;
+      try {
+        const today = Date.now()-5*3600000;
+        const q = db.query(db.collection(store,'aperturas'),
+          db.where(db.documentId(),'>=',dayKey(dateAt(today,29))),
+          db.where(db.documentId(),'<=',dayKey(new Date(today))), db.limit(30));
+        const result = await db.getDocs(q);
+        if (current === revision) render(today,new Map(result.docs.map(doc=>[doc.id,doc.data().total])));
+      } catch (error) {
+        if (current === revision) message(error.code === 'permission-denied' ?
+          'Esta cuenta no tiene acceso al panel. Cierra sesión y usa la cuenta administradora.' :
+          'No se pudieron consultar las aperturas. Vuelve a intentar.');
+      } finally {
+        if (current === revision) el('refresh').disabled = false;
+      }
+    }
+    cloud.watchSession(load);
+    el('enter').onclick = async () => {
+      el('enter').disabled = true;
+      try { await cloud.login(false); }
+      catch { message('No se completó el acceso. Abre el panel en Chrome y vuelve a intentar.'); }
+      finally { el('enter').disabled = false; }
+    };
+    el('refresh').onclick = async () => load(await cloud.session());
+    el('exit').onclick = async () => {
+      clearReport();
+      try { await cloud.logout(); } catch { message('No se pudo cerrar la sesión. Intenta de nuevo.'); }
+    };
+    window.addEventListener('pagehide',clearReport);
+    window.addEventListener('pageshow',async event=>{ if(event.persisted) load(await cloud.session()); });
+  } catch {
+    message('No se pudo conectar con Firebase. Revisa la conexión y recarga el panel.');
+  }
+</script>
+</body>
+</html>
