@@ -4,7 +4,7 @@ Recetario familiar en español para consultar recetas, reconocer ingredientes y 
 
 ## Estado
 
-Aplicación unificada con 1.282 recetas, 545 ingredientes y 37 técnicas. Las 1.864 ilustraciones se sirven desde img/ en archivos SVG. Las 177 imágenes de bocaditos y las 117 de Cocina de diario usan imágenes de estilo fotográfico generadas con IA, en WebP de 480 × 320 píxeles dentro de cada SVG. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
+Aplicación unificada con 1.283 recetas, 545 ingredientes y 37 técnicas. Las 1.865 ilustraciones se sirven desde img/ en archivos SVG. Las 177 imágenes de bocaditos y las 117 de Cocina de diario usan imágenes de estilo fotográfico generadas con IA, en WebP de 480 × 320 píxeles dentro de cada SVG. El catálogo y la interfaz se sirven como archivos estáticos. Para probar en este equipo, ejecuta `python3 -m http.server 4173 --bind 127.0.0.1` y abre http://127.0.0.1:4173/.
 
 ## Cocina de diario
 
