@@ -181,11 +181,13 @@ function status(message, error = false) {
   $('status').dataset.error = String(error);
   $('status').classList.toggle('idle',message === 'Tu cocina está lista.');
 }
+const retired=new Set(["BEB-008", "BEB-009", "BEB-013", "BEB-014", "CAF-012", "VIN-001", "VIN-002", "VIN-003", "VIN-004", "VIN-005", "VIN-006", "VIN-007", "VIN-008", "VIN-009", "VIN-010"]);
+const legacyIngredients=[{"id": "mirin", "name": "mirin"}, {"id": "vinagre-de-vino-tinto", "name": "vinagre de vino tinto"}, {"id": "cerveza-rubia", "name": "cerveza rubia"}, {"id": "vino-tinto", "name": "vino tinto seco"}, {"id": "aguardiente", "name": "aguardiente"}, {"id": "ron", "name": "ron"}, {"id": "whisky", "name": "whisky"}, {"id": "kit-para-vino-de-frutas", "name": "kit para vino de frutas"}];
 function normalizeRecipe_(item, catalog) {
   const text = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
   const base = catalog.recipes.find(recipe => recipe.id === item.id);
-  if ((!base && !/^USR-[0-9a-f-]{36}$/i.test(item.id)) || !text(item.title, 150)
-      || !catalog.recipes.some(recipe => recipe.category === item.category)
+  if ((!base && !retired.has(item.id) && !/^USR-[0-9a-f-]{36}$/i.test(item.id)) || !text(item.title, 150)
+      || (item.category!=='Vinos artesanales' && !catalog.recipes.some(recipe => recipe.category === item.category))
       || !Number.isInteger(item.servings) || item.servings < 1 || item.servings > 100)
     throw new Error('Revisa el nombre, la categoría y las porciones de la receta');
   if (!Array.isArray(item.ingredients) || !item.ingredients.length || item.ingredients.length > 60)
@@ -194,7 +196,7 @@ function normalizeRecipe_(item, catalog) {
     throw new Error('Añade entre 1 y 100 pasos de preparación (máximo 2.000 caracteres por paso)');
   const result = Object.assign({}, base || {}, {
     id:item.id, title:item.title.trim(), category:item.category, servings:item.servings,
-    servingsOrigin:'personal', personal:true, kitchenTested:false, nutritionClaimsVerified:false,
+    servingsOrigin:'personal', personal:true, locked:false, kitchenTested:false, nutritionClaimsVerified:false,
     source:base ? 'Adaptación personal.' : 'Receta personal.',
     steps:item.steps.map(step => step.trim())
   });
@@ -257,9 +259,9 @@ function validateItems_(name, items, personalRecipes = []) {
   const validAmount = value => value == null || (typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1000000);
   const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
     && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
-  const catalog = {recipes:baseRecipes,ingredients:baseCatalog.ingredients,ingredientAllergens:baseCatalog.ingredientAllergens};
+  const catalog = {recipes:baseRecipes,ingredients:baseCatalog.ingredients.concat(legacyIngredients),ingredientAllergens:baseCatalog.ingredientAllergens};
   const ingredientIds = new Set(catalog.ingredients.map(i => i.id));
-  const recipeIds = new Set([...catalog.recipes, ...personalRecipes].map(r => r.id));
+  const recipeIds = new Set([...catalog.recipes, ...personalRecipes].map(r => r.id).concat([...retired]));
   return items.map(item => {
     if (!item || !validText(item.id, 500) || /^[=+@\-\t\r\n]/.test(item.id) || ids.has(item.id))
       throw new Error('Identificador inválido o repetido');
@@ -316,8 +318,9 @@ function validate(name,items,recipes){
 async function loadPersonal(){
   if(!owner) return;
   const uid=owner.uid;
-  const pairs=await Promise.all(tables.map(async name=>[name,await cloud.read(uid,name)]));
-  if(owner?.uid!==uid) throw Error('La sesión cambió.');
+  const [pairs,edition]=await Promise.all([Promise.all(tables.map(async name=>[name,await cloud.read(uid,name)])),editionFor(uid)]);
+  if(owner?.uid!==uid || (await cloud.session())?.uid!==uid) throw Error('La sesión cambió.');
+  applyEdition(edition);
   const loaded=Object.fromEntries(pairs);
   const next={}, versions={};
   for(const name of ['Recetas',...tables.filter(n=>n!=='Recetas')]){
@@ -334,7 +337,7 @@ async function restore(){
   ready=true;
   status('Tu cocina está lista.');
   try {
-    const service=await import('./nube.js?v=sesion-1');
+    const service=await import('./nube.js?v=familia-1');
     owner=await service.session();
     cloud=service;
   } catch {
@@ -459,6 +462,7 @@ function updateControls() {
   document.querySelectorAll('.acceso').forEach(b=>b.disabled = loading || saving);
 }
 async function save(name, next) {
+  if (!completeEdition && ['Menu','Compras','Bowls'].includes(name)) {openEdition(); return false;}
   if (!ready || saving || loading) return false;
   if (!owner) {
     const accepted = await askLogin(true);
@@ -705,7 +709,7 @@ function refreshRecipes() {
   }
   const drinks = el('optgroup',null,$('category'));
   drinks.label = 'Bebidas por tipo';
-  for (const type of ['Jugos de frutas','Jugos verdes','Otros jugos mixtos','Cafés','Frappés','Cócteles sin alcohol','Sin alcohol','Alcohol opcional','Con alcohol']) {
+  for (const type of ['Jugos de frutas','Jugos verdes','Otros jugos mixtos','Cafés','Frappés','Cócteles sin alcohol','Sin alcohol']) {
     el('option',type,drinks).value = 'bebidas:'+type;
   }
   $('category').value = category;
@@ -723,6 +727,7 @@ function showIngredient(id) {
 }
 function showRecipe(id, servings) {
   const recipe = recipeById.get(id); if (!recipe) return;
+  if(recipe.locked)return openEdition();
   $('detail-content').replaceChildren(); recipeCard(recipe,$('detail-content'),true,servings);
   $('detail').scrollTop = 0;
   if (!$('detail').open) $('detail').showModal();
@@ -837,6 +842,7 @@ function relatedRecipes(recipe,parent) {
 }
 function openRecipeEditor(recipe) {
   if (!ready || saving) return;
+  if(recipe?.locked)return openEdition();
   $('detail').close();
   const dialog = $('recipeEditor'), container = $('recipeEditorContent'); container.replaceChildren();
   let recipeId = recipe?.id || 'USR-'+crypto.randomUUID();
@@ -962,6 +968,7 @@ function lunchboxNote(box,details) {
   }
 }
 function recipeCard(recipe,parent,open = false,servings) {
+  if(recipe.locked)return lockedPreview(recipe,parent,'recipes');
   const card = el('article',null,parent);
   const illustrated = artwork(recipe,card,'recipes');
   const wine=recipe.wineBatch && !recipe.personal;
@@ -995,13 +1002,11 @@ function recipeCard(recipe,parent,open = false,servings) {
     const next = favorite ? state.Favoritos.filter(i => i.id !== recipe.id) : [...state.Favoritos,{id:recipe.id}];
     if (await save('Favoritos',next)) { render(); if ($('detail').open) showRecipe(recipe.id); }
   },{write:true,secondary:true}); favoriteButton.setAttribute('aria-pressed',String(favorite));
-  button('Planificar',actions,() => { $('detail').close(); menuDraft.recipeId = recipe.id; menuDraft.servings = portions.checkValidity() && Number(portions.value) || Number(recipe.servings) || 2; navigate('Menú'); },{write:true,secondary:true});
+  button('Planificar',actions,() => { if(!completeEdition)return openEdition(); $('detail').close(); menuDraft.recipeId = recipe.id; menuDraft.servings = portions.checkValidity() && Number(portions.value) || Number(recipe.servings) || 2; navigate('Menú'); },{write:true,secondary:true});
   button('Editar receta',actions,() => openRecipeEditor(recipe),{write:true,secondary:true});
   const matchText = el('p',ready ? '' : 'Carga tu despensa para comprobar los ingredientes.',card,'muted');
   const details = el('details',null,card); details.open = open; details.dataset.key = 'recipe-'+recipe.id;
   el('summary','Ingredientes y preparación',details);
-  if (recipe.alcohol === 'Con alcohol') el('p','Contiene alcohol. Solo para adultos.',details,'notice');
-  if (recipe.alcohol === 'Alcohol opcional') el('p','El licor es opcional y solo para adultos. Se omite de las compras salvo que incluyas los ingredientes opcionales.',details,'notice');
   if (recipe.ingredients.some(i => i.quantityMax)) el('small','Para las compras se usa la cantidad menor de cada rango.',details);
   const base = Number(recipe.servings);
   if (wine) {
@@ -1159,6 +1164,7 @@ function recipeCard(recipe,parent,open = false,servings) {
   },{write:true});
 }
 async function addRecipeShopping(recipe,result) {
+  if(!completeEdition)return openEdition();
   const next = result.shortages.map(item => ({...item,ingredientId:item.id,id:JSON.stringify(['recipe',recipe.id,item.id,item.unit]),recipeId:recipe.id,origin:'recipe',checked:false}));
   const belongs = item => {
     if (item.origin !== 'recipe') return false;
@@ -1251,7 +1257,8 @@ function menuView(parent) {
     if (!meals.length) el('p','Sin comidas planificadas',card,'muted');
     meals.forEach(item => {
       const block = el('div',null,card); el('span',item.meal,block,'badge');
-      button(recipeById.get(item.recipeId)?.title || item.recipeId,block,() => showRecipe(item.recipeId),{link:true});
+      if(recipeById.has(item.recipeId)) button(recipeById.get(item.recipeId).title,block,() => showRecipe(item.recipeId),{link:true});
+      else el('p','Ficha retirada del recetario',block);
       const selected=recipeById.get(item.recipeId);
       const unit=selected?.wineBatch && !selected.personal ? (item.servings===1?' lote':' lotes') : ' porciones';
       el('p',item.servings+unit,block);
@@ -1261,7 +1268,7 @@ function menuView(parent) {
   el('p','Las compras excluyen ingredientes opcionales. No se convierten unidades ni estados de preparación automáticamente.',parent,'muted');
   button('Generar compras de la semana',parent,async () => {
     try {
-      const next = Kitchen.weeklyShopping(rows,catalog.recipes,state.Despensa,selectedWeek,state.Compras);
+      const next = Kitchen.weeklyShopping(rows.filter(x=>recipeById.has(x.recipeId)),catalog.recipes,state.Despensa,selectedWeek,state.Compras);
       if (await save('Compras',next)) { navigate('Compras'); status('Compras generadas para la semana del '+selectedWeek+'.'); }
     } catch (error) { status(error.message,true); }
   },{write:true,disabled:!rows.length});
@@ -1305,6 +1312,9 @@ function bowlsView(parent) {
   },{label:'Mis bowls'});
 }
 function render() {
+  editionTools();
+  $('personalFile').hidden=!owner||!ready;
+  $('personalFile').onclick=exportMyKitchen;
   drawView();
   if (level() === BROWSING && !deck.position) recordCard(0);
 }
@@ -1363,6 +1373,7 @@ function drawView() {
   if (!ready && ['Despensa','Favoritos','Puedo preparar','Compras','Menú','Mis bowls'].includes(view)) {
     empty(parent,'Tus datos aún no están disponibles','Recarga los datos personales para continuar. Puedes consultar las recetas, ingredientes y técnicas.'); return;
   }
+  if (!completeEdition && premiumViews.has(view)) return savedPlanView(parent,premiumViews.get(view));
   if (view === 'Compras') return shoppingView(parent);
   if (view === 'Menú') return menuView(parent);
   if (view === 'Mis bowls') return bowlsView(parent);
@@ -1383,6 +1394,7 @@ function drawView() {
   } else {
     const category = $('category').value;
     rows = matchingRecipes().filter(recipe=>exclusions.allows(recipe));
+    if(!completeEdition && (onlySample || view==='Puedo preparar'))rows=rows.filter(r=>!r.locked);
     if (category==='pasabocas' || (!category && /^(sushi|pasabocas|pasabocas estilo sushi)$/.test(Kitchen.norm(query)))) {
       const order = [...snackTypes.values()];
       rows.sort((a,b)=>order.indexOf(a.snackType)-order.indexOf(b.snackType) ||
@@ -1426,14 +1438,20 @@ function drawView() {
     if (view === 'Favoritos') el('h2','Tus recetas favoritas',parent);
     if (view === 'Puedo preparar') {
       el('h2','Empieza con lo que tienes',parent);
+      if(!completeEdition)el('p','Se incluyen las 60 recetas gratis y tus recetas personales.',parent,'notice');
       el('p','Primero aparecen las recetas con menos faltantes. Revisa las cantidades inciertas; no se aplican sustituciones automáticas.',parent,'notice');
       const scores = new Map(rows.map(r => [r.id,Kitchen.match(r,state.Despensa)]));
       rows.sort((a,b) => scores.get(a.id).missing.length-scores.get(b.id).missing.length || scores.get(a.id).uncertain.length-scores.get(b.id).uncertain.length);
     }
     if ($('allergen').value) el('p','Este filtro no garantiza seguridad frente a alergias. Comprueba etiquetas y contaminación cruzada.',parent,'notice');
+    if(!completeEdition && view!=='Puedo preparar'){
+      const order=new Map(publicVersion.sample.map((id,i)=>[id,i]));
+      rows.sort((a,b)=>Number(!!a.locked)-Number(!!b.locked) ||
+        (!query&&!category&&!ingredientFilter?(order.get(a.id)??9999)-(order.get(b.id)??9999):0));
+    }
     draw = recipeCard;
   }
-  if (view === 'Recetas' && !ingredientFilter && !$('category').value) {
+  if (completeEdition && view === 'Recetas' && !ingredientFilter && !$('category').value) {
     const term = Kitchen.norm(query);
     if (term === 'navidad en mi cocina' || term === 'navidad') {
       button('Fiesta sabanera · Arma tu cena',parent,()=>{
@@ -1443,10 +1461,13 @@ function drawView() {
         if (panel) { panel.open=true; panel.querySelector('summary').focus(); }
       },{secondary:true}).classList.add('dinner-entry');
     }
-    if (term === 'fiesta sabanera') dinnerForTen(parent,rows);
+    if (completeEdition && term === 'fiesta sabanera') dinnerForTen(parent,rows);
   }
   if (!deck.compact) el('p',rows.length+(rows.length === 1 ? ' resultado' : ' resultados'),parent,'muted');
-  if (!rows.length && recipeView && exclusions.count) {
+  if (!rows.length && recipeView && !completeEdition && onlySample && view!=='Puedo preparar') {
+    const panel=empty(parent,'Sin resultados en la selección gratuita','Puedes ver los títulos de la edición completa o cambiar los filtros.');
+    button('Ver todas',panel,()=>$('onlySample').click());
+  } else if (!rows.length && recipeView && exclusions.count) {
     empty(parent,'No hay recetas con esos filtros','Quita un ingrediente o cambia la búsqueda para ver más opciones.');
   } else if (!rows.length) empty(parent,'Todavía no hay resultados',view === 'Favoritos' ? 'Guarda tus recetas preferidas con el botón «Guardar favorita».' : 'Prueba otra búsqueda o cambia los filtros.');
   const kind = draw === ingredientCard ? 'ingredients' : 'recipes';
@@ -1547,13 +1568,11 @@ const categoryLinks = new Map([
   ['ensaladas','Ensaladas'], ['comida-arabe','Comida árabe'], ['arabe','Comida árabe'],
   ['burritos','Burritos'], ['burrito','Burritos'],
   ['conservas','Conservas y untables'], ['conservas-y-untables','Conservas y untables'],
-  ['vinos','Vinos artesanales'], ['vinos-artesanales','Vinos artesanales'],
   ['pescados','Pescados'], ['pescado','Pescados'],
   ['arepas','Arepas'],
   ['fritos','Fritos'],['bollos','Bollos'],['bunuelos','Buñuelos'],['tacos','Tacos'], ['pastas','Pastas'], ['sopas','Sopas'], ['cubitos','Cubitos de caldo'],
   ['jugos-y-cocteles','Jugos y cócteles'], ['jugos','bebidas:Jugos de frutas'], ['cocteles-sin-alcohol','bebidas:Cócteles sin alcohol'],
   ['bebidas','Bebidas'], ['bebidas-sin-alcohol','bebidas:Sin alcohol'],
-  ['bebidas-opcionales','bebidas:Alcohol opcional'], ['bebidas-con-alcohol','bebidas:Con alcohol']
 ]);
 let initialCollection = new URLSearchParams(location.search).get('coleccion');
 async function init() {
@@ -1561,9 +1580,9 @@ async function init() {
   $('retryCatalog').hidden = true;
   loading = true; ready = false; updateControls(); status('Cargando tu cocina…');
   try {
-    const response = await fetch('catalogo.json?v=ratatouille-1');
+    const response = await fetch('catalogo.json?v=familia-1');
     if (!response.ok) throw Error('Vuelve a intentarlo con conexión.');
-    catalog = await response.json();
+    catalog = previewCatalog(await response.json());
     baseCatalog = {...catalog};
     catalog.plans = [{"id":"PLAN-002","title":"Siete días de comidas saludables","days":[{"day":"Lunes","meals":[{"meal":"Desayuno","recipeId":"COM-001","servings":1},{"meal":"Almuerzo","recipeId":"COM-002","servings":1},{"meal":"Cena","recipeId":"COM-003","servings":1},{"meal":"Merienda","recipeId":"COM-004","servings":1}]},{"day":"Martes","meals":[{"meal":"Desayuno","recipeId":"COM-005","servings":1},{"meal":"Almuerzo","recipeId":"COM-006","servings":1},{"meal":"Cena","recipeId":"COM-007","servings":1},{"meal":"Merienda","recipeId":"COM-008","servings":1}]},{"day":"Miércoles","meals":[{"meal":"Desayuno","recipeId":"COM-009","servings":1},{"meal":"Almuerzo","recipeId":"COM-010","servings":1},{"meal":"Cena","recipeId":"COM-011","servings":1},{"meal":"Merienda","recipeId":"COM-012","servings":1}]},{"day":"Jueves","meals":[{"meal":"Desayuno","recipeId":"COM-013","servings":1},{"meal":"Almuerzo","recipeId":"COM-014","servings":1},{"meal":"Cena","recipeId":"COM-015","servings":1},{"meal":"Merienda","recipeId":"COM-016","servings":1}]},{"day":"Viernes","meals":[{"meal":"Desayuno","recipeId":"COM-017","servings":1},{"meal":"Almuerzo","recipeId":"COM-018","servings":1},{"meal":"Cena","recipeId":"COM-019","servings":1},{"meal":"Merienda","recipeId":"COM-020","servings":1}]},{"day":"Sábado","meals":[{"meal":"Desayuno","recipeId":"COM-021","servings":1},{"meal":"Almuerzo","recipeId":"COM-022","servings":1},{"meal":"Cena","recipeId":"COM-023","servings":1},{"meal":"Merienda","recipeId":"COM-024","servings":1}]},{"day":"Domingo","meals":[{"meal":"Desayuno","recipeId":"COM-025","servings":1},{"meal":"Almuerzo","recipeId":"COM-026","servings":1},{"meal":"Cena","recipeId":"COM-027","servings":1},{"meal":"Merienda","recipeId":"COM-028","servings":1}]}],"note":"Menú editable de referencia, no prescripción nutricional. Cantidades estimadas."}]; catalog.guides ||= []; catalog.plans ||= [];
     baseRecipes = catalog.recipes;
@@ -1617,4 +1636,4 @@ $('reloadJoke').onclick = () => { jokeNumber = (jokeNumber+1)%culinaryJokes.leng
 document.querySelectorAll('[data-open-view]').forEach(node => {
   node.onclick = () => openViewFromAbout(node.dataset.openView);
 });
-init();
+bindEdition(); init();

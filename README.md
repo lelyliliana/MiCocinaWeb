@@ -1,4 +1,16 @@
-# Mi Cocina Web
+# Mi Cocina Web · Edición familiar
+
+El recetario web muestra 60 recetas completas y 5 técnicas para explorar sin pago. La edición familiar incluye 1.268 recetas, 537 fichas de ingredientes y 36 técnicas en total. Las ventas web están desactivadas en esta etapa. El precio de referencia es $9.900 COP por un único acceso a la web. Google Play funciona por separado.
+
+La muestra incluye búsqueda, exclusiones, ajuste de porciones y sugerencias con la despensa. En una cuenta se pueden guardar favoritos y recetas propias y descargar los datos personales. Los menús, las compras automáticas y la creación de bowls requieren acceso completo. Las listas previas quedan disponibles para consulta.
+
+La publicación en Pages contiene fichas de vista previa. Las cantidades y los pasos exclusivos se recuperan de Firestore tras la verificación de acceso. Publicar aquí archivos privados o el catálogo de trabajo anularía esa separación. Los archivos publicados anteriormente pueden seguir disponibles en copias y en el historial. No deben incluirse datos de usuarios ni exportaciones privadas en este repositorio.
+
+## Archivo de desarrollo previo a la edición familiar
+
+Las secciones siguientes describen la etapa gratuita anterior. Sus cantidades, enlaces y pruebas son referencias históricas.
+
+## Recetario original
 
 Recetario familiar en español para consultar recetas, reconocer ingredientes y aprender técnicas de cocina desde el celular, la tableta o el computador.
 

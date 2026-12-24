@@ -515,7 +515,7 @@ function createToolbar(deck) {
   function layout() {
     expand(trigger,false);
     expand(filters,false);
-    search.placeholder = deck.compact ? 'Buscar' : placeholder;
+    search.placeholder = deck.compact ? 'Buscar plato o ingrediente' : placeholder;
     if (deck.compact) {
       if (about) actions.prepend(about);
       actions.append(reload);
@@ -534,7 +534,7 @@ function createToolbar(deck) {
     }
     trigger.setAttribute('aria-label','Secciones, '+section);
     const first = $('category').options[0];
-    if (first) first.textContent = deck.compact ? 'Categoría' : 'Todas';
+    if (first) first.textContent = deck.compact ? 'Elegir categoría' : 'Todas las categorías';
     filters.hidden = $('categoryLabel').hidden;
     const selected = $('allergen').value;
     const active = [];
@@ -744,17 +744,20 @@ function guidesView(parent) {
   const category = $('techCategory').value;
   const terms = Kitchen.norm($('search').value).split(/\s+/);
   const matches = catalog.guides.filter(g => {
+    if (!completeEdition && onlySample && g.locked) return false;
     if (category && category !== g.category) return false;
-    const text = Kitchen.norm([g.title,g.category,g.aliases,g.summary,g.tools,...g.steps].join(' '));
+    const text = Kitchen.norm([g.title,g.category,g.aliases,g.summary,g.tools,...(g.steps||[])].join(' '));
     return terms.every(term=>text.includes(term));
   });
   if (!matches.length) {
     el('p','No encontramos esa técnica. Prueba con un corte, un ingrediente o un utensilio.',parent,'empty');
     button('Ver todas las técnicas',parent,()=>{ $('techCategory').value=''; navigate('Técnicas'); },{secondary:true});
   }
+  matches.sort((a,b)=>Number(!!a.locked)-Number(!!b.locked));
   deck.show(parent,matches,(g,host)=>techniqueCard(g,host),{label:'Técnicas',prepare:prepareArtwork.bind(null,'guides')});
 }
 function techniqueCard(g,host,popup=false) {
+  if(g.locked)return lockedPreview(g,host,'guides');
   const card=el('article',null,host,'guide technique');
   card.dataset.technique=g.id;
   el('span',g.category,card,'badge');

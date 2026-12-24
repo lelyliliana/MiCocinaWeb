@@ -312,3 +312,44 @@ body:has(#about[open]) { overflow:hidden }
   .hero:has(.about-button) .subtitle { font-size:16px; max-width:calc(100% - 180px) }
   .hero .about-button { position:absolute; right:26px; top:50%; transform:translateY(-50%); margin:0; font-size:15px }
 }
+
+/* Edición familiar */
+[hidden]{display:none!important}
+#edition:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 12px}
+#editionBadge{font-size:.88rem;font-weight:650;color:#275741}
+#edition button,.cuenta #personalFile{min-height:42px;font:600 .87rem/1.2 system-ui;padding:8px 14px;border-radius:25px}
+#edition button:not([aria-pressed=true]){background:#fffdf7;color:#194b36;border:1px solid #aac2ad}
+#edition #moreEdition{color:#913914;background:#fff5e7;border-color:#d5ac8a}
+#editionDialog{padding:28px 24px 22px;max-width:min(430px,94vw);border:1px solid #e0e2d5;border-radius:24px;background:#fffdf7;color:#183d2d;max-height:90dvh}
+#editionDialog::backdrop{background:#09241999}
+#editionDialog h2{font:bold 1.85rem/1.1 Georgia,serif;margin:16px 0}
+#editionDialog button:not(#editionClose){display:block;width:100%;margin:8px 0 0;min-height:46px}
+#editionDialog .price{font-size:1.35em;font-weight:750;padding:12px 14px;background:#e8f0e3;border-radius:14px}
+#editionDialog .price span,#editionState{font-size:.9rem;font-weight:500}
+#editionDialog .editionTag{margin:4px 0;color:#a64019;font-size:.79rem;letter-spacing:.12em;font-weight:bold}
+#editionClose{position:absolute;right:14px;top:10px;width:44px;height:44px;line-height:1;padding:0;background:transparent;color:inherit;font-size:30px}
+button.locked{display:flex!important;gap:10px;align-items:center;justify-content:center;min-height:46px;color:white;background:#21563e}
+.locked::before{content:'';background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='2' fill='none'%3E%3Crect x='4' y='10' width='16' height='12' rx='3'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3M12 14v4'/%3E%3C/svg%3E") center/contain no-repeat;width:19px;height:19px}
+.previewCard{cursor:pointer}
+.previewCard button{width:100%;margin-top:9px}
+.planIntro{max-width:560px;background:white;border-radius:20px;padding:1.3rem;margin:20px auto;overflow-wrap:anywhere}
+.planIntro li{margin:10px auto}
+#filterToggle{gap:6px}
+#filters #category{border:1px solid #739780;background-color:#eaf3e6;font-weight:600;color:#164331}
+@media screen and (max-width:1100px),screen and (any-pointer:coarse) {
+ #filters:not(:has(#categoryLabel[hidden])){grid-template-columns:minmax(0,1fr) max-content}
+ #filters .search-label{grid-column:1/-1}
+ #filters #filterToggle:not([hidden]){display:flex;align-items:center;justify-content:center;border:1px solid #ce9474;color:#8e3516;background:#fff1e6;font-size:15px;font-weight:600;width:auto;padding:8px 15px}
+ #filters #filterToggle:is(.active,[aria-expanded=true]):not([hidden]){background:#994221;color:#fff}
+ #edition{gap:5px!important;margin:0 auto 5px!important}
+ #edition button{font-size:.8rem;padding:7px 10px}
+ #editionBadge{font-size:.82rem}
+}
+@media(max-width:365px){#editionBadge{width:100%;text-align:center}}
+#editionDialog :is(#editionLogin,#checkEdition),.previewCard .locked,.planIntro .locked{background:#21563e;color:#fff;border:1px solid #21563e}
+#editionDialog button.secondary{color:#21563e;background:white;border:1px solid #93aa94}
+.previewCard .locked:focus-visible,#editionDialog button:focus-visible{outline:3px solid #d68443;outline-offset:2px}
+#editionDialog .price span {white-space:nowrap}
+#editionDialog #editionLogin,#editionDialog #checkEdition {background:#21563e!important;color:#fff!important}
+#personalFile {display:block; margin:10px auto}
+#editionDialog #editionClose {border:0;background:transparent;color:#184634}

@@ -6,8 +6,8 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="marca/icono.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="marca/icono-180.png">
   <link rel="manifest" href="mi-cocina.webmanifest">
-  <link rel="preload" as="fetch" href="catalogo.json?v=ratatouille-1" crossorigin>
-  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=recetas-directo-1">
+  <link rel="preload" as="fetch" href="catalogo.json?v=familia-1" crossorigin>
+  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=familia-1">
 </head>
 <body>
   <a class="skip" href="#results">Ir al contenido</a>
@@ -27,7 +27,7 @@
       <label class="search-label"><span>Buscar</span><input id="search" type="search" placeholder="Nombre, ingrediente o categoría"></label>
       <label id="categoryLabel"><span>Categoría</span><select id="category"></select></label>
       <button id="filterToggle" type="button" aria-label="Filtros de alérgenos e ingredientes" title="Filtros de alérgenos e ingredientes" aria-expanded="false" aria-controls="allergyPanel">
-        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Excluir
       </button>
       <div id="allergyPanel">
       <label id="allergenLabel">Excluir alérgeno<select id="allergen"></select></label>
@@ -38,11 +38,28 @@
       </div>
       <div id="activeExclusions" hidden></div>
     </div>
+    <div id="edition" hidden>
+        <span id="editionBadge"></span>
+        <button id="onlySample" type="button" aria-pressed="false">Solo gratis</button>
+        <button id="moreEdition" type="button" aria-haspopup="dialog">Ver acceso completo</button>
+    </div>
     <section id="results" tabindex="-1" aria-label="Contenido de Mi Cocina" aria-busy="true"></section>
     <button type="button" id="backToTop" class="back-to-top" aria-controls="appHeading" hidden><span aria-hidden="true">↑</span> Volver arriba</button>
-    <footer><details><summary>Hecho por lelyliliana</summary><p>Tu recetario, a tu ritmo. Las cantidades estimadas y las revisiones pendientes se indican en cada ficha. Ilustraciones originales creadas con IA para MiCocina. Cada ilustración corresponde a una ficha. Consulta la lista de ingredientes para conocer la composición.</p></details><leli-cafe recetario></leli-cafe></footer><script defer src="https://lelyliliana.com/assets/js/cafe-v2.js" integrity="sha384-0EBT7tECSTE17wgUopCqtWlYd4viOY2keA2rYOR3eVV3OXpwXP4Fq5Y6vq3JSpcl" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <footer><button type="button" id="personalFile" hidden class="secondary">Descargar mis datos</button><details><summary>Hecho por lelyliliana</summary><p>Tu recetario, a tu ritmo. Las cantidades estimadas y las revisiones pendientes se indican en cada ficha. Ilustraciones originales creadas con IA para MiCocina. Cada ilustración corresponde a una ficha. Consulta la lista de ingredientes para conocer la composición.</p></details></footer>
     </div>
   </main>
+  <dialog id="editionDialog" aria-labelledby="editionTitle">
+  <button type="button" id="editionClose" aria-label="Cerrar y seguir explorando">×</button>
+  <p class="editionTag">MI COCINA · WEB</p>
+  <h2 id="editionTitle">Tu semana en la cocina</h2>
+  <p>Elige entre 1.268 recetas ilustradas y 36 técnicas. Planea tus comidas, arma tus bowls y genera la lista de compras con lo que te falta.</p>
+  <p class="price">$9.900 COP <span>· Pago único</span></p>
+  <p>Las ventas aún no están habilitadas. Mientras tanto, puedes disfrutar de 60 recetas y 5 técnicas gratis.</p>
+  <p id="editionState" role="status"></p>
+  <button type="button" id="editionLogin">Entrar con Google</button>
+  <button type="button" id="checkEdition">Actualizar mi acceso</button>
+  <form method="dialog"><button class="secondary">Seguir explorando gratis</button></form>
+</dialog>
   <dialog id="about" aria-labelledby="aboutTitle">
     <div class="about-bar">
       <h2 id="aboutTitle">Acerca de Mi Cocina</h2>
@@ -101,8 +118,9 @@
   </dialog>
   <dialog id="detail"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
   <dialog id="recipeEditor" aria-labelledby="recipeEditorTitle"><button type="button" id="closeRecipeEditor" class="secondary">Cerrar editor</button><div id="recipeEditorContent"></div></dialog>
-  <script src="logica.js?v=bocaditos-1"></script>
-  <script src="cocina.js?v=ratatouille-1"></script>
+  <script src="logica.js?v=familia-1"></script>
+  <script src="edicion.js?v=familia-1"></script>
+  <script src="cocina.js?v=familia-1"></script>
   <script>
   (() => {
     if (location.origin !== 'https://lelyliliana.github.io' ||
@@ -143,4 +161,3 @@
   </script>
 </body>
 </html>
-

@@ -47,3 +47,17 @@ export async function write(uid,name,items,expected){
     return {items,revision};
   });
 }
+
+// Un único documento por edición. Firestore verifica el permiso en el servidor.
+export async function edition(uid){
+  if(!uid || auth.currentUser?.uid!==uid) throw Error('Sesión no válida');
+  try {
+    const edition=await getDoc(doc(db,'ediciones','familiar1'));
+    if(!edition.exists() || auth.currentUser?.uid!==uid) throw Error('Edición no disponible');
+    const packet=edition.get('paquete');
+    return typeof packet==='string' ? Uint8Array.from(atob(packet),c=>c.charCodeAt(0)) : packet.toUint8Array();
+  } catch(error) {
+    if(error.code==='permission-denied')return null;
+    throw error;
+  }
+}
