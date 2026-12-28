@@ -1,126 +1,48 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="marca/icono.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="marca/icono-180.png">
-  <link rel="manifest" href="mi-cocina.webmanifest">
-  <link rel="preload" as="fetch" href="catalogo.json?v=familia-1" crossorigin>
-  <title>Mi Cocina · by lelyliliana</title><link rel="stylesheet" href="estilos.css?v=familia-1">
+  <meta name="theme-color" content="#faf6ed">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Mi Cocina · Solicitar acceso</title>
+  <link rel="icon" href="marca/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="marca/icono-180.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #faf6ed; color: #173d2c; font: 1rem/1.55 system-ui,sans-serif; text-align: center }
+    main { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; padding: 2rem 1.25rem }
+    article { width: min(100%, 29rem); margin: auto }
+    h1 { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 0 0 2.5rem }
+    h1 img { height: auto; display: block }
+    .pot { width: min(15%,3.8rem) }
+    .name { width: min(71%,14rem) }
+    h2 { margin: 0; font: bold clamp(1.8rem,6vw,2.25rem)/1.15 Georgia,serif; text-wrap: balance }
+    p { max-width: 36ch; margin: 1rem auto 1.7rem; color: #485c50; font-size: 1.08rem; text-wrap: pretty }
+    a { color: inherit; text-underline-offset: .22em; overflow-wrap: anywhere }
+    .contact { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; max-width: 100%; background: #17452f; color: #fff; font-weight: 700; padding: .95rem 1.65rem; border-radius: 2rem; text-decoration: none }
+    .contact:hover { background: #0c3020 }
+    .contact svg { flex: none }
+    .email { display: block; margin: .5rem auto 0; width: fit-content; max-width:100%; padding: .6rem 0; color: #95411e }
+    footer { margin-top: 2.75rem; font-size: .84rem; color: #506256 }
+    a:focus-visible { outline: 3px solid #ac481e; outline-offset: 4px }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#results">Ir al contenido</a>
   <main>
-    <div id="application">
-    <header id="appHeader" class="hero"><div><button type="button" id="openAbout" class="about-button" aria-haspopup="dialog" aria-controls="about">Acerca de Mi Cocina</button><div class="eyebrow">Recetario</div><span class="app-signature">by lelyliliana</span><h1 id="appHeading" tabindex="-1"><img class="brand-name" src="marca/nombre.svg" width="972" height="190" alt="Mi Cocina"></h1><p class="subtitle">Recetas para disfrutar, ingredientes para conocer y un espacio para organizar lo que cocinas.</p></div><img class="hero-art" src="marca/simbolo.svg" width="614" height="782" alt="">
-      <button type="button" id="sections" aria-controls="sectionsPanel" aria-expanded="false">Recetas</button>
-    </header>
-    <div class="cuenta"><span class="identidad">Explora sin iniciar sesión</span><button type="button" class="acceso secondary">Entrar con Google</button></div><p id="preview-notice" class="notice" hidden></p>
-    <div id="sectionsPanel">
-      <nav id="nav" aria-label="Secciones"></nav>
-      <div class="menu-actions"></div>
-    </div>
-    <div class="status-row"><p id="status" role="status" aria-live="polite">Preparando tu cocina…</p><button id="reload" type="button" class="secondary">Recargar datos</button></div>
-    <button type="button" id="retryCatalog" class="secondary" hidden>Reintentar carga del recetario</button>
-    <div id="filters" class="filters">
-      <label class="search-label"><span>Buscar</span><input id="search" type="search" placeholder="Nombre, ingrediente o categoría"></label>
-      <label id="categoryLabel"><span>Categoría</span><select id="category"></select></label>
-      <button id="filterToggle" type="button" aria-label="Filtros de alérgenos e ingredientes" title="Filtros de alérgenos e ingredientes" aria-expanded="false" aria-controls="allergyPanel">
-        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Excluir
-      </button>
-      <div id="allergyPanel">
-      <label id="allergenLabel">Excluir alérgeno<select id="allergen"></select></label>
-      <label id="strictLabel" class="check"><input type="checkbox" id="strict"> Excluir también perfiles inciertos</label>
-      <button id="editExclusions" type="button" class="secondary" aria-haspopup="dialog" aria-controls="exclusionDialog">
-        Excluir ingredientes <span aria-hidden="true">＋</span>
-      </button>
-      </div>
-      <div id="activeExclusions" hidden></div>
-    </div>
-    <div id="edition" hidden>
-        <span id="editionBadge"></span>
-        <button id="onlySample" type="button" aria-pressed="false">Solo gratis</button>
-        <button id="moreEdition" type="button" aria-haspopup="dialog">Ver acceso completo</button>
-    </div>
-    <section id="results" tabindex="-1" aria-label="Contenido de Mi Cocina" aria-busy="true"></section>
-    <button type="button" id="backToTop" class="back-to-top" aria-controls="appHeading" hidden><span aria-hidden="true">↑</span> Volver arriba</button>
-    <footer><button type="button" id="personalFile" hidden class="secondary">Descargar mis datos</button><details><summary>Hecho por lelyliliana</summary><p>Tu recetario, a tu ritmo. Las cantidades estimadas y las revisiones pendientes se indican en cada ficha. Ilustraciones originales creadas con IA para MiCocina. Cada ilustración corresponde a una ficha. Consulta la lista de ingredientes para conocer la composición.</p></details></footer>
-    </div>
+    <article>
+      <h1><img class="pot" src="marca/simbolo.svg" alt=""><img class="name" src="marca/nombre.svg" alt="Mi Cocina"></h1>
+      <h2>¿Quieres seguir cocinando conmigo?</h2>
+      <p>La versión gratuita de Mi Cocina ya no está disponible en esta página. Escríbeme y te cuento cómo acceder al recetario.</p>
+      <a class="contact" href="mailto:lelyliliana@gmail.com?subject=Acceso%20a%20Mi%20Cocina&amp;body=Hola%2C%20Leli.%20Me%20interesa%20saber%20c%C3%B3mo%20acceder%20a%20Mi%20Cocina.">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        Escribirle a Leli
+      </a>
+      <a class="email" href="mailto:lelyliliana@gmail.com">lelyliliana@gmail.com</a>
+      <footer><a href="privacidad-android.html">Privacidad de Mi Cocina para Android</a></footer>
+    </article>
   </main>
-  <dialog id="editionDialog" aria-labelledby="editionTitle">
-  <button type="button" id="editionClose" aria-label="Cerrar y seguir explorando">×</button>
-  <p class="editionTag">MI COCINA · WEB</p>
-  <h2 id="editionTitle">Tu semana en la cocina</h2>
-  <p>Elige entre 1.268 recetas ilustradas y 36 técnicas. Planea tus comidas, arma tus bowls y genera la lista de compras con lo que te falta.</p>
-  <p class="price">$9.900 COP <span>· Pago único</span></p>
-  <p>Las ventas aún no están habilitadas. Mientras tanto, puedes disfrutar de 60 recetas y 5 técnicas gratis.</p>
-  <p id="editionState" role="status"></p>
-  <button type="button" id="editionLogin">Entrar con Google</button>
-  <button type="button" id="checkEdition">Actualizar mi acceso</button>
-  <form method="dialog"><button class="secondary">Seguir explorando gratis</button></form>
-</dialog>
-  <dialog id="about" aria-labelledby="aboutTitle">
-    <div class="about-bar">
-      <h2 id="aboutTitle">Acerca de Mi Cocina</h2>
-      <button type="button" id="closeAbout" class="secondary" autofocus>Cerrar</button>
-    </div>
-    <div class="welcome">
-<div class="welcome-top"><span class="repo-badge">● ~/lelyliliana/mi-cocina</span><span class="private-badge">modo invitado</span></div>
-<img class="brand-logo" src="marca/mi-cocina.svg" width="980" height="1100" loading="lazy" alt="Mi Cocina by lelyliliana">
-<button type="button" class="welcome-primary" data-open-view="Recetas" disabled>Ver recetas</button>
-<p class="welcome-description">No soy chef. Soy ingeniera de sistemas. Pero si la cocina tiene instrucciones, por algo se empieza.</p>
-<section class="console" aria-label="Terminal culinaria"><div class="console-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>status_culinario.log</span><button type="button" id="reloadJoke" aria-label="Mostrar otro mensaje divertido">↻ reload()</button></div><p class="console-message"><span class="console-prompt" aria-hidden="true">&gt; </span><span id="jokeText" aria-live="polite">Compilo código, pero el arroz todavía está en fase de pruebas.</span></p></section>
-<div class="quick-grid" aria-label="Accesos rápidos">
-<button type="button" data-open-view="Recetas" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1zM12 6v14"/></svg><span>Recetas</span><small>Mis algoritmos</small></button>
-<button type="button" data-open-view="Ingredientes" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Zm4 0 4-6m6 6-4-6M9 12v5m6-5v5"/></svg><span>Ingredientes</span><small>Dependencias</small></button>
-<button type="button" data-open-view="Puedo preparar" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c4 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3c4 0 6-12 12-12h3m-4-4 4 4-4 4"/></svg><span>¿Qué cocino?</span><small>Con mi despensa</small></button>
-<button type="button" data-open-view="Compras" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 0 1 8 0v2H8V7Zm-2 5a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0v-3ZM12 10v11M4 7l3 3m13-3-3 3M3 13h3m12 0h3M4 19l3-2m13 2-3-2"/></svg><span>Revisar compras</span><small>Debug culinario</small></button>
-</div>
-<p class="welcome-footer">Hecho con <strong>♥</strong>, lógica y una sana dosis de improvisación · lelyliliana</p>
-    </div>
-  </dialog>
-<dialog id="ingreso" aria-labelledby="tituloIngreso">
-<h2 id="tituloIngreso">Guarda en tu cocina</h2>
-<p>Entra con Google para guardar tus recetas y listas y consultarlas en otros dispositivos. Solo tú podrás verlas en tu cuenta.</p>
-<label><input type="checkbox" id="recordarSesion" checked autocomplete="off" aria-describedby="ayudaSesion"> Mantener mi sesión iniciada</label>
-<p class="muted" id="ayudaSesion">Si compartes este equipo, desmarca la casilla y cierra sesión al terminar.</p>
-<p id="avisoIngreso" role="status"></p>
-<div class="acciones-ingreso">
-<button type="button" id="entrar">Continuar con Google</button>
-<button type="button" class="secondary" id="cancelarIngreso">Seguir sin guardar</button>
-</div>
-<div id="ayudaIngreso" hidden>
-<p id="consejoIngreso"></p>
-<a id="abrirChrome" hidden href="intent://lelyliliana.github.io/MiCocinaWeb/#Intent;scheme=https;package=com.android.chrome;end">Abrir Mi Cocina en Chrome</a>
-<button type="button" class="secondary" id="copiarEnlace">Copiar enlace de Mi Cocina</button>
-<span id="enlaceCopiado" role="status"></span>
-</div>
-</dialog>
-  <dialog id="exclusionDialog" aria-labelledby="exclusionTitle" aria-describedby="exclusionHelp">
-    <div class="exclusion-head">
-      <div class="exclusion-heading">
-        <h2 id="exclusionTitle">Excluir ingredientes</h2>
-        <button id="cancelExclusions" type="button" class="secondary" aria-label="Cancelar y cerrar" autofocus>×</button>
-      </div>
-      <p id="exclusionHelp">Se ocultará toda receta que lleve alguno de los ingredientes que marques, incluso si es opcional o está en una preparación vinculada.</p>
-      <input type="search" id="exclusionSearch" aria-label="Buscar ingredientes para excluir" autocomplete="off" placeholder="Buscar aceite, azúcar, cebolla…">
-      <div class="exclusion-actions">
-        <button type="button" id="onlyChosen" aria-pressed="false">Elegidos (0)</button>
-        <button type="button" id="clearDraft" class="link">Limpiar selección</button>
-      </div>
-    </div>
-    <div id="exclusionChoices" role="group" aria-label="Ingredientes y grupos"></div>
-    <div class="exclusion-footer">
-      <small>El filtro usa el recetario. Revisa las etiquetas de los productos envasados.</small>
-      <button type="button" id="applyExclusions">Aplicar</button>
-    </div>
-  </dialog>
-  <dialog id="detail"><button type="button" id="close-detail" class="secondary">Cerrar ficha</button><div id="detail-content"></div></dialog>
-  <dialog id="recipeEditor" aria-labelledby="recipeEditorTitle"><button type="button" id="closeRecipeEditor" class="secondary">Cerrar editor</button><div id="recipeEditorContent"></div></dialog>
-  <script src="logica.js?v=familia-1"></script>
-  <script src="edicion.js?v=familia-1"></script>
-  <script src="cocina.js?v=familia-1"></script>
   <script>
   (() => {
     if (location.origin !== 'https://lelyliliana.github.io' ||

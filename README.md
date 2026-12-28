@@ -1,4 +1,10 @@
-# Mi Cocina Web · Edición familiar
+# Mi Cocina Web
+
+Desde el 28 de diciembre de 2026, GitHub Pages muestra una página de contacto para solicitar acceso. La versión publicada ya no incluye el catálogo de muestra. Los enlaces anteriores apuntan a la misma portada. La política de privacidad de Android sigue en [privacidad-android.html](privacidad-android.html).
+
+No publiques catálogos privados ni datos de usuarios en este repositorio. El historial público puede conservar versiones anteriores. El contador de visitas se mantiene en la portada.
+
+## Archivo de la edición familiar anterior al cierre de la muestra
 
 El recetario web muestra 60 recetas completas y 5 técnicas para explorar sin pago. La edición familiar incluye 1.268 recetas, 537 fichas de ingredientes y 36 técnicas en total. Las ventas web están desactivadas en esta etapa. El precio de referencia es $9.900 COP por un único acceso a la web. Google Play funciona por separado.
 
